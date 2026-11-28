@@ -1,33 +1,33 @@
 {
- "stand": "2026-11-28T10:20:50Z",
+ "stand": "2026-11-28T18:53:49Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "anlagen": [
   {
    "name": "Rehden",
    "firma": "SEFE Storage GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 21.78,
-   "gas_twh": 7.7848,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 21.63,
+   "gas_twh": 7.7309,
    "kapazitaet_twh": 35.741,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 36.7
+   "ausspeicherung_gwh": 53.9
   },
   {
    "name": "Epe Uniper H-Gas",
    "firma": "Uniper Energy Storage GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 79.37,
-   "gas_twh": 12.2056,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 79.34,
+   "gas_twh": 12.2008,
    "kapazitaet_twh": 15.3788,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 7.2
+   "ausspeicherung_gwh": 4.8
   },
   {
    "name": "Breitbrunn",
    "firma": "Uniper Energy Storage GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 6.09,
-   "gas_twh": 0.692,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 5.96,
+   "gas_twh": 0.6771,
    "kapazitaet_twh": 11.3584,
    "einspeicherung_gwh": 0.0,
    "ausspeicherung_gwh": 14.8
@@ -35,87 +35,97 @@
   {
    "name": "Etzel ESE (Uniper Energy Storage)",
    "firma": "Uniper Energy Storage GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 64.95,
-   "gas_twh": 7.0472,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 64.26,
+   "gas_twh": 6.9726,
    "kapazitaet_twh": 10.8509,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 111.6
+   "ausspeicherung_gwh": 74.6
   },
   {
    "name": "Etzel EKB",
    "firma": "Etzel-Kavernenbetriebsgesellschaft GmbH & Co. KG",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 67.94,
-   "gas_twh": 7.1295,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 66.66,
+   "gas_twh": 6.9953,
    "kapazitaet_twh": 10.4935,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 171.2
+   "ausspeicherung_gwh": 134.2
   },
   {
    "name": "Etzel Erdgas Lager EGL",
    "firma": "Uniper Energy Storage GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 95.11,
-   "gas_twh": 9.9673,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 93.97,
+   "gas_twh": 9.8481,
    "kapazitaet_twh": 10.4801,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 20.2
+   "ausspeicherung_gwh": 119.2
   },
   {
    "name": "Uelsen",
    "firma": "Storengy Deutschland GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 46.99,
-   "gas_twh": 4.6395,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 46.1,
+   "gas_twh": 4.552,
    "kapazitaet_twh": 9.874,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 86.3
+   "ausspeicherung_gwh": 87.5
   },
   {
    "name": "Jemgum H (SEFE Storage)",
    "firma": "SEFE Storage GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 60.64,
-   "gas_twh": 5.73,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 58.49,
+   "gas_twh": 5.5266,
    "kapazitaet_twh": 9.4491,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 193.6
+   "ausspeicherung_gwh": 203.4
   },
   {
    "name": "Bierwang",
    "firma": "Uniper Energy Storage GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 78.25,
-   "gas_twh": 7.3466,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 77.81,
+   "gas_twh": 7.3055,
    "kapazitaet_twh": 9.389,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 24.6
+   "ausspeicherung_gwh": 41.1
+  },
+  {
+   "name": "STASSFURT-RWEGSWEST",
+   "firma": "RWE Gas Storage West GmbH",
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 80.11,
+   "gas_twh": 5.122,
+   "kapazitaet_twh": 6.3936,
+   "einspeicherung_gwh": 0.0,
+   "ausspeicherung_gwh": 62.2
   },
   {
    "name": "Inzenham-West",
    "firma": "NAFTA Speicher Inzenham GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 4.09,
-   "gas_twh": 0.1965,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 4.03,
+   "gas_twh": 0.1935,
    "kapazitaet_twh": 4.8025,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 0.0
+   "ausspeicherung_gwh": 3.0
   },
   {
    "name": "Etzel ESE (OMV)",
    "firma": "OMV Gas Storage Germany GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 36.53,
-   "gas_twh": 1.7317,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 35.91,
+   "gas_twh": 1.7023,
    "kapazitaet_twh": 4.74,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 76.0
+   "ausspeicherung_gwh": 45.2
   },
   {
    "name": "Wolfersberg",
    "firma": "bayernugs GmbH",
-   "gastag": "2026-11-26",
+   "gastag": "2026-11-27",
    "fuellstand_prozent": 1.15,
    "gas_twh": 0.0469,
    "kapazitaet_twh": 4.088,
@@ -125,27 +135,27 @@
   {
    "name": "Peckensen",
    "firma": "Storengy Deutschland GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 84.06,
-   "gas_twh": 3.2623,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 83.73,
+   "gas_twh": 3.2497,
    "kapazitaet_twh": 3.881,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 1.4
+   "ausspeicherung_gwh": 12.7
   },
   {
    "name": "Jemgum H (EWE)",
    "firma": "EWE Gasspeicher GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 41.06,
-   "gas_twh": 1.3948,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 40.09,
+   "gas_twh": 1.3617,
    "kapazitaet_twh": 3.3968,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 29.2
+   "ausspeicherung_gwh": 33.0
   },
   {
    "name": "Ronnenberg-Empelde",
    "firma": "enercity Speichervermarktungsgesellschaft mbH",
-   "gastag": "2026-11-26",
+   "gastag": "2026-11-27",
    "fuellstand_prozent": 98.15,
    "gas_twh": 3.0941,
    "kapazitaet_twh": 3.1523,
@@ -155,29 +165,29 @@
   {
    "name": "Enschede - Epe (Nuon)",
    "firma": "NUON Epe Gasspeicher GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 71.5,
-   "gas_twh": 1.9394,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 68.94,
+   "gas_twh": 1.8699,
    "kapazitaet_twh": 2.7123,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 69.2
+   "ausspeicherung_gwh": 57.3
   },
   {
    "name": "Epe-DE-RWEGSWEST (Epe-L prior to 1 April 2026)",
    "firma": "RWE Gas Storage West GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 87.62,
-   "gas_twh": 2.2208,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 85.85,
+   "gas_twh": 2.1759,
    "kapazitaet_twh": 2.5346,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 17.8
+   "ausspeicherung_gwh": 44.9
   },
   {
    "name": "Nüttermoor H-3",
    "firma": "EWE Gasspeicher GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 84.6,
-   "gas_twh": 2.1306,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 81.35,
+   "gas_twh": 2.0487,
    "kapazitaet_twh": 2.5184,
    "einspeicherung_gwh": 0.0,
    "ausspeicherung_gwh": 81.8
@@ -185,9 +195,9 @@
   {
    "name": "Nüttermoor H-2",
    "firma": "EWE Gasspeicher GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 11.59,
-   "gas_twh": 0.2906,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 11.62,
+   "gas_twh": 0.2915,
    "kapazitaet_twh": 2.5085,
    "einspeicherung_gwh": 0.84,
    "ausspeicherung_gwh": 0.0
@@ -195,77 +205,87 @@
   {
    "name": "Kraak",
    "firma": "Energiespeicher Kraak GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 78.85,
-   "gas_twh": 1.7899,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 78.15,
+   "gas_twh": 1.774,
    "kapazitaet_twh": 2.27,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 27.7
+   "ausspeicherung_gwh": 16.0
   },
   {
    "name": "Etzel EGL (Equinor Storage Deutschland)",
    "firma": "Equinor Storage Deutschland GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 69.97,
-   "gas_twh": 1.494,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 68.23,
+   "gas_twh": 1.4568,
    "kapazitaet_twh": 2.1352,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 67.0
+   "ausspeicherung_gwh": 37.2
   },
   {
    "name": "Epe Trianel",
    "firma": "Trianel Gasspeicher Epe GmbH & Co. KG",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 67.77,
-   "gas_twh": 1.4217,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 64.87,
+   "gas_twh": 1.3608,
    "kapazitaet_twh": 2.0978,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 81.3
+   "ausspeicherung_gwh": 60.9
   },
   {
    "name": "Nüttermoor H-5",
    "firma": "EWE Gasspeicher GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 26.29,
-   "gas_twh": 0.534,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 25.88,
+   "gas_twh": 0.5255,
    "kapazitaet_twh": 2.0308,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 2.8
+   "ausspeicherung_gwh": 8.5
   },
   {
    "name": "Epe (MET Epe Speicher)",
    "firma": "MET Epe Speicher GmbH & Co. KG",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 39.21,
-   "gas_twh": 0.796,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 35.75,
+   "gas_twh": 0.7257,
    "kapazitaet_twh": 2.03,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 57.1
+   "ausspeicherung_gwh": 70.4
   },
   {
    "name": "Schmidhausen",
    "firma": "Storengy Deutschland GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 32.82,
-   "gas_twh": 0.5858,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 31.68,
+   "gas_twh": 0.5655,
    "kapazitaet_twh": 1.785,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 21.6
+   "ausspeicherung_gwh": 20.3
+  },
+  {
+   "name": "Epe-NL-RWEGSWEST",
+   "firma": "RWE Gas Storage West GmbH",
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 85.96,
+   "gas_twh": 1.4573,
+   "kapazitaet_twh": 1.6954,
+   "einspeicherung_gwh": 0.01,
+   "ausspeicherung_gwh": 13.4
   },
   {
    "name": "Lesum",
    "firma": "Storengy Deutschland GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 58.41,
-   "gas_twh": 0.9894,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 57.23,
+   "gas_twh": 0.9694,
    "kapazitaet_twh": 1.694,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 24.5
+   "ausspeicherung_gwh": 20.0
   },
   {
    "name": "Reckrod",
    "firma": "MET Speicher GmbH",
-   "gastag": "2026-11-26",
+   "gastag": "2026-11-27",
    "fuellstand_prozent": 74.23,
    "gas_twh": 1.1951,
    "kapazitaet_twh": 1.61,
@@ -275,17 +295,17 @@
   {
    "name": "Epe Uniper L-Gas",
    "firma": "Uniper Energy Storage GmbH",
-   "gastag": "2026-11-26",
+   "gastag": "2026-11-27",
    "fuellstand_prozent": 82.36,
    "gas_twh": 1.322,
    "kapazitaet_twh": 1.6052,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 4.3
+   "ausspeicherung_gwh": 0.0
   },
   {
    "name": "Etzel ESE (MET)",
    "firma": "MET Speicher GmbH",
-   "gastag": "2026-11-26",
+   "gastag": "2026-11-27",
    "fuellstand_prozent": 21.47,
    "gas_twh": 0.3251,
    "kapazitaet_twh": 1.514,
@@ -295,27 +315,27 @@
   {
    "name": "Enschede - Epe (Eneco)",
    "firma": "Eneco Gasspeicher BV",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 65.44,
-   "gas_twh": 0.9392,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 65.75,
+   "gas_twh": 0.9437,
    "kapazitaet_twh": 1.4352,
-   "einspeicherung_gwh": 8.47,
-   "ausspeicherung_gwh": 7.8
+   "einspeicherung_gwh": 12.7,
+   "ausspeicherung_gwh": 8.2
   },
   {
    "name": "Harsefeld",
    "firma": "Storengy Deutschland GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 61.45,
-   "gas_twh": 0.7602,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 60.99,
+   "gas_twh": 0.7545,
    "kapazitaet_twh": 1.237,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 14.8
+   "ausspeicherung_gwh": 5.7
   },
   {
    "name": "Frankenthal",
    "firma": "Enovos Storage GmbH",
-   "gastag": "2026-11-26",
+   "gastag": "2026-11-27",
    "fuellstand_prozent": 0.0,
    "gas_twh": 0.0,
    "kapazitaet_twh": 1.0,
@@ -325,17 +345,17 @@
   {
    "name": "Rüdersdorf H",
    "firma": "EWE Gasspeicher GmbH",
-   "gastag": "2026-11-26",
-   "fuellstand_prozent": 87.65,
-   "gas_twh": 0.8756,
+   "gastag": "2026-11-27",
+   "fuellstand_prozent": 85.57,
+   "gas_twh": 0.8548,
    "kapazitaet_twh": 0.999,
-   "einspeicherung_gwh": 0.66,
-   "ausspeicherung_gwh": 1.4
+   "einspeicherung_gwh": 0.0,
+   "ausspeicherung_gwh": 20.8
   },
   {
    "name": "Kiel-Rönne",
    "firma": "SWKiel Speicher GmbH",
-   "gastag": "2026-11-26",
+   "gastag": "2026-11-27",
    "fuellstand_prozent": 22.55,
    "gas_twh": 0.1179,
    "kapazitaet_twh": 0.523,
