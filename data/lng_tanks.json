@@ -1,13 +1,13 @@
 {
- "stand": "2026-12-01T10:51:02Z",
+ "stand": "2026-12-01T21:56:55Z",
  "quelle": "GIE ALSI (alsi.gie.eu)",
  "deutschland": {
   "name": "Deutschland gesamt",
   "firma": "",
-  "gastag": "2026-11-29",
+  "gastag": "2026-11-30",
   "fuellstand_prozent": null,
-  "inhalt_gwh": 1215.84,
-  "ausspeisung_gwh": 214.5,
+  "inhalt_gwh": 1735.94,
+  "ausspeisung_gwh": 351.6,
   "anlieferung_schiffe": null,
   "verlauf": [
    [
@@ -45,6 +45,10 @@
    [
     "2026-11-29",
     null
+   ],
+   [
+    "2026-11-30",
+    null
    ]
   ]
  },
@@ -52,43 +56,43 @@
   {
    "name": "Wilhelmshaven LNG Terminal 1 (FSRU Hoegh Esperanza)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-11-29",
+   "gastag": "2026-11-30",
    "fuellstand_prozent": null,
-   "inhalt_gwh": 456.24,
-   "ausspeisung_gwh": 51.6,
+   "inhalt_gwh": 315.96,
+   "ausspeisung_gwh": 136.5,
    "anlieferung_schiffe": null
   },
   {
    "name": "Brunsbuettel LNG Terminal 1 (FSRU Hoegh Gannet)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-11-29",
+   "gastag": "2026-11-30",
    "fuellstand_prozent": null,
-   "inhalt_gwh": 168.11,
-   "ausspeisung_gwh": 79.5,
+   "inhalt_gwh": 466.42,
+   "ausspeisung_gwh": 91.1,
    "anlieferung_schiffe": null
   },
   {
    "name": "Stade LNG Terminal 1 (FSRU Energos Force)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-11-29",
+   "gastag": "2026-11-30",
    "fuellstand_prozent": null,
-   "inhalt_gwh": 239.84,
+   "inhalt_gwh": 238.91,
    "ausspeisung_gwh": 0.0,
    "anlieferung_schiffe": null
   },
   {
    "name": "Wilhelmshaven LNG Terminal 2 (FSRU Excelerate Excelsior)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-11-29",
+   "gastag": "2026-11-30",
    "fuellstand_prozent": null,
-   "inhalt_gwh": 208.69,
-   "ausspeisung_gwh": 81.4,
+   "inhalt_gwh": 571.69,
+   "ausspeisung_gwh": 122.1,
    "anlieferung_schiffe": null
   },
   {
    "name": "Mukran LNG Terminal (FSRU Neptune / FSRU Energos Power)",
    "firma": "Deutsche ReGas GmbH & Co. KGaA",
-   "gastag": "2026-11-29",
+   "gastag": "2026-11-30",
    "fuellstand_prozent": null,
    "inhalt_gwh": 142.95,
    "ausspeisung_gwh": 1.9,
