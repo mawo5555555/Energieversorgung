@@ -1,10 +1,10 @@
 {
- "stand": "2026-11-30T21:23:29Z",
+ "stand": "2026-12-01T10:51:02Z",
  "quelle": "ENTSOG Transparency Platform, Urgent Market Messages (Deutschland)",
- "anzahl": 7,
+ "anzahl": 6,
  "geplant": 3,
- "ungeplant": 4,
- "summe_nicht_verfuegbar_gwh": 82.1,
+ "ungeplant": 3,
+ "summe_nicht_verfuegbar_gwh": 81.2,
  "meldungen": [
   {
    "betreiber": "GRTgaz Deutschland",
@@ -18,20 +18,6 @@
    "richtung": "Entry",
    "grund": "Due to the current transport situation or maintenance, the day-ahead auction regarding the mentioned entry/exit points will take place with a reduced capacity offer or will be suspended on the mentioned days.",
    "hinweis": "Due to the current transport situation or maintenance, the day-ahead auction regarding the mentioned entry/exit points will take place with a reduced capacity offer or will be suspended on the mention",
-   "aktiv_jetzt": true
-  },
-  {
-   "betreiber": "Thyssengas GmbH",
-   "anlage": "Emden EMS/ EPT",
-   "art": "Unplanned",
-   "ereignis": "Compressor station unavailability",
-   "von": "2026-11-01",
-   "bis": "2026-12-01",
-   "nicht_verfuegbar_gwh": 0.9,
-   "technisch_gwh": 3.1,
-   "richtung": "Entry",
-   "grund": "maintenance at CS Hünxe",
-   "hinweis": "maintenance at CS Hünxe",
    "aktiv_jetzt": true
   },
   {
