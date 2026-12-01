@@ -1,14 +1,14 @@
 {
- "geprueft": "2026-11-19",
- "kurz": "Die Vorhersagen der letzten Woche lagen sehr nah am tatsächlichen Füllstand. Das Modell wurde bewusst nicht verändert.",
+ "geprueft": "2026-12-01",
+ "kurz": "Die Vorhersagen seit der letzten Prüfung lagen sehr nah am tatsächlichen Füllstand, auch als die Entnahme Ende November deutlich zunahm. Das Modell wurde nicht verändert.",
  "gegenprobe": {
-  "bis3": 0.3,
-  "bis7": 0.5
+  "bis3": 0.1,
+  "bis7": 0.2
  },
- "richtung": "Der Füllstand sank etwas langsamer als vorhergesagt (im Mittel 0,5 Prozentpunkte zu schnell gerechnet)",
+ "richtung": "Keine erkennbare Richtung: im Mittel lagen die Vorhersagen bis 7 Tage nur 0,02 Prozentpunkte über dem tatsächlichen Füllstand (am 19.11. noch 0,5 Prozentpunkte zu schnell gerechnet, also kein gleichbleibendes Vorzeichen)",
  "aenderungen": [
-  "Keine. Nur 16 Vergleichswerte aus einer milden Herbstwoche; eine Abweichung von 0,5 Prozentpunkten liegt weit unter dem Rückrechnungsfehler von etwa 7,8 Prozentpunkten und rechtfertigt keinen Eingriff."
+  "Keine. 36 Vergleichswerte (Zieltage 20. bis 28.11.2026, nur 9 Tage Daten). Der mittlere absolute Fehler nach 7 Tagen liegt mit 0,2 Prozentpunkten weit unter der Eingriffsschwelle von 1,5 Prozentpunkten und unter dem Rückrechnungsfehler von etwa 7,8 Prozentpunkten; die Richtung wechselte gegenüber der letzten Prüfung. Keine Bedingung für eine automatische Anpassung erfüllt."
  ],
- "technik": "Verglichen wurden die Zwei-Tages-Punkte der gespeicherten Vorhersagen (prognose_verlauf.json) mit den Tageswerten der Speicherstände (GIE). Der Test sagt nichts über den Winter aus, weil die Heizlast jetzt noch niedrig ist und Fehler dann größer werden können. Die Prüfung wurde von Claude selbst durchgeführt, nicht unabhängig.",
- "naechste": "Mitte Januar 2027, wenn mehrere kalte Wochen vorliegen"
+ "technik": "Verglichen wurden die Zwei-Tages-Punkte der gespeicherten Vorhersagen (prognose_verlauf.json) mit den Tageswerten der Speicherstände (GIE, gas_historie.json) für Zieltage nach dem 19.11.2026. Nach 3 Tagen: mittlerer Fehler +0,03, mittlerer absoluter Fehler 0,11 Prozentpunkte (18 Werte); nach 7 Tagen: +0,02 und 0,19 Prozentpunkte (36 Werte). Weiter voraus (9 bis 15 Tage) wächst der Fehler auf etwa 0,8 bis 1,2 Prozentpunkte, mit leichter Neigung zu zu niedrigen Werten (Füllstand sinkt langsamer als gerechnet). Der Füllstand fiel von 57,0 auf 52,5 Prozent; der eigentliche Winter mit hoher Heizlast steht noch aus, dann können Fehler größer werden. Die Prüfung wurde von Claude selbst durchgeführt, nicht unabhängig.",
+ "naechste": "Mitte Dezember 2026 (um den 15.12.)"
 }
