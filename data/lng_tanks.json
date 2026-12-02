@@ -1,19 +1,15 @@
 {
- "stand": "2026-12-01T21:56:55Z",
+ "stand": "2026-12-02T08:57:34Z",
  "quelle": "GIE ALSI (alsi.gie.eu)",
  "deutschland": {
   "name": "Deutschland gesamt",
   "firma": "",
   "gastag": "2026-11-30",
   "fuellstand_prozent": null,
-  "inhalt_gwh": 1735.94,
+  "inhalt_gwh": 1733.91,
   "ausspeisung_gwh": 351.6,
   "anlieferung_schiffe": null,
   "verlauf": [
-   [
-    "2026-11-21",
-    null
-   ],
    [
     "2026-11-22",
     null
@@ -94,8 +90,8 @@
    "firma": "Deutsche ReGas GmbH & Co. KGaA",
    "gastag": "2026-11-30",
    "fuellstand_prozent": null,
-   "inhalt_gwh": 142.95,
-   "ausspeisung_gwh": 1.9,
+   "inhalt_gwh": 140.93,
+   "ausspeisung_gwh": 1.8,
    "anlieferung_schiffe": null
   }
  ]
