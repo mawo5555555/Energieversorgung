@@ -948,10 +948,10 @@
   {
    "tag": "2026-12-01",
    "fuellstand": 50.9,
-   "mild_feb": 23.8,
-   "normal_feb": 20.5,
+   "mild_feb": 23.9,
+   "normal_feb": 20.6,
    "kalt_feb": 18.2,
-   "normal_ende": 0.6,
+   "normal_ende": 0.7,
    "normal_unter30": "2027-01-15",
    "normal_unter20": "2027-02-03",
    "pfad14": [
@@ -988,7 +988,7 @@
      41.6
     ]
    ],
-   "stand": "2026-12-03T03:06:07Z"
+   "stand": "2026-12-03T11:28:54Z"
   }
  ]
 }
