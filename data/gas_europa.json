@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-04T04:48:07Z",
+ "stand": "2026-12-04T07:52:19Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "laender": [
   {
@@ -93,16 +93,6 @@
    "ausspeicherung_gwh": 551.2
   },
   {
-   "code": "ES",
-   "name": "Spanien",
-   "gastag": "2026-12-02",
-   "fuellstand_prozent": 76.82,
-   "gas_twh": 27.5265,
-   "kapazitaet_twh": 35.8318,
-   "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 149.3
-  },
-  {
    "code": "BE",
    "name": "Belgien",
    "gastag": "2026-12-02",
@@ -143,5 +133,7 @@
    "ausspeicherung_gwh": 227.0
   }
  ],
- "ohne_daten": []
+ "ohne_daten": [
+  "ES"
+ ]
 }
