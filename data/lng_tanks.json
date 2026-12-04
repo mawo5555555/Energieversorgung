@@ -1,13 +1,13 @@
 {
- "stand": "2026-12-04T16:57:15Z",
+ "stand": "2026-12-04T23:53:03Z",
  "quelle": "GIE ALSI (alsi.gie.eu)",
  "deutschland": {
   "name": "Deutschland gesamt",
   "firma": "",
-  "gastag": "2026-12-02",
+  "gastag": "2026-12-04",
   "fuellstand_prozent": null,
-  "inhalt_gwh": 2332.33,
-  "ausspeisung_gwh": 443.8,
+  "inhalt_gwh": 3630.95,
+  "ausspeisung_gwh": 356.1,
   "anlieferung_schiffe": null,
   "verlauf": [
    [
@@ -45,6 +45,14 @@
    [
     "2026-12-02",
     null
+   ],
+   [
+    "2026-12-03",
+    null
+   ],
+   [
+    "2026-12-04",
+    null
    ]
   ]
  },
@@ -52,46 +60,46 @@
   {
    "name": "Wilhelmshaven LNG Terminal 1 (FSRU Hoegh Esperanza)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-12-02",
+   "gastag": "2026-12-04",
    "fuellstand_prozent": null,
-   "inhalt_gwh": 324.95,
-   "ausspeisung_gwh": 130.5,
+   "inhalt_gwh": 933.26,
+   "ausspeisung_gwh": 135.7,
    "anlieferung_schiffe": null
   },
   {
    "name": "Brunsbuettel LNG Terminal 1 (FSRU Hoegh Gannet)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-12-02",
+   "gastag": "2026-12-04",
    "fuellstand_prozent": null,
-   "inhalt_gwh": 983.2,
-   "ausspeisung_gwh": 91.2,
+   "inhalt_gwh": 892.54,
+   "ausspeisung_gwh": 90.3,
    "anlieferung_schiffe": null
   },
   {
    "name": "Stade LNG Terminal 1 (FSRU Energos Force)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-12-02",
+   "gastag": "2026-12-04",
    "fuellstand_prozent": null,
-   "inhalt_gwh": 128.46,
-   "ausspeisung_gwh": 106.5,
+   "inhalt_gwh": 1037.37,
+   "ausspeisung_gwh": 115.8,
    "anlieferung_schiffe": null
   },
   {
    "name": "Wilhelmshaven LNG Terminal 2 (FSRU Excelerate Excelsior)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-12-02",
+   "gastag": "2026-12-04",
    "fuellstand_prozent": null,
-   "inhalt_gwh": 757.1,
-   "ausspeisung_gwh": 113.7,
+   "inhalt_gwh": 633.25,
+   "ausspeisung_gwh": 12.6,
    "anlieferung_schiffe": null
   },
   {
    "name": "Mukran LNG Terminal (FSRU Neptune / FSRU Energos Power)",
    "firma": "Deutsche ReGas GmbH & Co. KGaA",
-   "gastag": "2026-12-02",
+   "gastag": "2026-12-04",
    "fuellstand_prozent": null,
-   "inhalt_gwh": 138.62,
-   "ausspeisung_gwh": 1.9,
+   "inhalt_gwh": 134.53,
+   "ausspeisung_gwh": 1.7,
    "anlieferung_schiffe": null
   }
  ]
