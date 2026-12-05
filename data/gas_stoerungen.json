@@ -1,10 +1,10 @@
 {
- "stand": "2026-12-04T23:53:03Z",
+ "stand": "2026-12-05T07:38:50Z",
  "quelle": "ENTSOG Transparency Platform, Urgent Market Messages (Deutschland)",
- "anzahl": 7,
+ "anzahl": 6,
  "geplant": 3,
- "ungeplant": 4,
- "summe_nicht_verfuegbar_gwh": 85.1,
+ "ungeplant": 3,
+ "summe_nicht_verfuegbar_gwh": 81.2,
  "meldungen": [
   {
    "betreiber": "GRTgaz Deutschland",
@@ -18,20 +18,6 @@
    "richtung": "Entry",
    "grund": "Due to the current transport situation or maintenance, the day-ahead auction regarding the mentioned entry/exit points will take place with a reduced capacity offer or will be suspended on the mentioned days.",
    "hinweis": "Due to the current transport situation or maintenance, the day-ahead auction regarding the mentioned entry/exit points will take place with a reduced capacity offer or will be suspended on the mention",
-   "aktiv_jetzt": true
-  },
-  {
-   "betreiber": "Fluxys TENP GmbH",
-   "anlage": "VIP Germany-CH",
-   "art": "Unplanned",
-   "ereignis": "Transmission system unavailability",
-   "von": "2026-12-04",
-   "bis": "2026-12-05",
-   "nicht_verfuegbar_gwh": 3.9,
-   "technisch_gwh": 16.8,
-   "richtung": "Exit",
-   "grund": "Düsseldorf, 04.12.2026- 13:00. “Due to a high transport situation, at VIP Germany-CH Exit Fluxys TENP has to reduce transports at VIP Germany-CH Exit for gas day 04.12.2026, starting from 13:00",
-   "hinweis": "Düsseldorf, 04.12.2026- 13:00. “Due to a high transport situation, at VIP Germany-CH Exit Fluxys TENP has to reduce transports at VIP Germany-CH Exit for gas day 04.12.2026, starting from 13:00",
    "aktiv_jetzt": true
   },
   {
