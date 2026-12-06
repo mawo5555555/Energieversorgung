@@ -1,38 +1,38 @@
 {
- "stand": "2026-12-06T03:56:10Z",
+ "stand": "2026-12-06T12:36:23Z",
  "einheit": "GWh/Tag",
- "tag": "2026-12-04",
- "neuester_tag_in_daten": "2026-12-05",
+ "tag": "2026-12-05",
+ "neuester_tag_in_daten": "2026-12-06",
  "gruppen": [
   {
    "name": "Norwegen",
-   "einspeisung": 729.2,
+   "einspeisung": 720.9,
    "ausfuhr": 0.0,
-   "netto": 729.2
+   "netto": 720.9
   },
   {
    "name": "Niederlande",
-   "einspeisung": 632.2,
-   "ausfuhr": 518.1,
-   "netto": 114.1
+   "einspeisung": 659.8,
+   "ausfuhr": 552.7,
+   "netto": 107.1
   },
   {
    "name": "Belgien",
-   "einspeisung": 643.1,
-   "ausfuhr": 643.1,
+   "einspeisung": 688.1,
+   "ausfuhr": 688.1,
    "netto": 0.0
   },
   {
    "name": "Tschechien",
-   "einspeisung": 83.5,
-   "ausfuhr": 83.5,
-   "netto": 0.0
+   "einspeisung": 68.0,
+   "ausfuhr": 68.1,
+   "netto": -0.1
   },
   {
    "name": "Österreich",
-   "einspeisung": 283.3,
-   "ausfuhr": 110.2,
-   "netto": 173.1
+   "einspeisung": 132.0,
+   "ausfuhr": 8.6,
+   "netto": 123.4
   },
   {
    "name": "Polen",
@@ -42,8 +42,8 @@
   },
   {
    "name": "Dänemark",
-   "einspeisung": 11.2,
-   "ausfuhr": 11.2,
+   "einspeisung": 23.7,
+   "ausfuhr": 23.7,
    "netto": 0.0
   },
   {
@@ -53,16 +53,12 @@
    "netto": null
   }
  ],
- "summe_einspeisung": 2431.4,
- "summe_netto": 1016.4,
+ "summe_einspeisung": 2341.4,
+ "summe_netto": 951.3,
  "verlauf": [
   [
-   "2026-11-25",
-   859.6
-  ],
-  [
    "2026-11-26",
-   947.3
+   947.4
   ],
   [
    "2026-11-27",
@@ -95,9 +91,15 @@
   [
    "2026-12-04",
    1016.5
+  ],
+  [
+   "2026-12-05",
+   951.4
   ]
  ],
- "ohne_daten": [],
+ "ohne_daten": [
+  "Frankreich"
+ ],
  "quelle": "ENTSOG Transparency Platform",
  "hinweis": "ENTSOG-Messpunkte (Physical Flow). Pro Punkt, Richtung und Tag gilt der höchste gemeldete Wert, weil beide Netzbetreiber dieselbe Menge melden. Es werden virtuelle Handelspunkte (VIP) genutzt, wo es sie gibt, und keine Speicheranbindungen. Netto = Einspeisung nach Deutschland minus Ausfuhr aus Deutschland an denselben Punkten. Norwegen kommt über den Punkt Dornum GASPOOL, die alten Punkte Emden/Dornum EPT melden nichts mehr."
 }
