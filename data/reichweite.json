@@ -1,152 +1,152 @@
 {
- "stand": "2026-12-05T23:14:01Z",
+ "stand": "2026-12-06T03:56:10Z",
  "annahmen": "Reine Schätzung nur für die Gasspeicher, ohne Importe, LNG und Verbrauchsänderungen. Grundlage: mittlere Ein- und Ausspeicherung der letzten 7 Tage. Mit Wetter: Die Ausspeicherung folgt dem Heizbedarf (Heizgradtage, Basis 15 °C) der Temperaturvorhersage.",
  "deutschland": {
   "name": "Deutschland",
-  "inhalt_twh": 117.891,
+  "inhalt_twh": 119.789,
   "kapazitaet_twh": 247.356,
-  "fuellstand_prozent": 47.7,
-  "ausspeicherung_7t_gwh": 1630.8,
-  "einspeicherung_7t_gwh": 26.5,
-  "netto_7t_gwh": 1604.2,
-  "tage_aktuell": 73,
+  "fuellstand_prozent": 48.4,
+  "ausspeicherung_7t_gwh": 1524.7,
+  "einspeicherung_7t_gwh": 30.4,
+  "netto_7t_gwh": 1494.3,
+  "tage_aktuell": 80,
   "projektion": [
    [
     "2026-12-06",
-    46.9
+    47.7
    ],
    [
     "2026-12-07",
-    46.1
+    47.0
    ],
    [
     "2026-12-08",
-    45.5
+    46.4
    ],
    [
     "2026-12-09",
-    45.0
+    45.9
    ],
    [
     "2026-12-10",
-    44.5
+    45.5
    ],
    [
     "2026-12-11",
-    43.8
+    44.9
    ],
    [
     "2026-12-12",
-    43.1
+    44.1
    ],
    [
     "2026-12-13",
-    42.3
+    43.4
    ],
    [
     "2026-12-14",
-    41.7
+    42.8
    ],
    [
     "2026-12-15",
-    41.1
+    42.3
    ],
    [
     "2026-12-16",
-    40.3
+    41.6
    ],
    [
     "2026-12-17",
-    39.5
+    40.9
    ],
    [
     "2026-12-18",
-    38.8
+    40.2
    ],
    [
     "2026-12-19",
-    38.2
+    39.6
    ]
   ],
-  "tage_wetter": 78,
+  "tage_wetter": 80,
   "ziel": {
    "prozent": 30,
    "datum": "2027-02-01",
-   "tage_bis_stichtag": 58,
-   "tage_bis_marke": 27,
-   "marke_ca_datum": "2027-01-01"
+   "tage_bis_stichtag": 57,
+   "tage_bis_marke": 31,
+   "marke_ca_datum": "2027-01-06"
   }
  },
  "ziel_quelle": "Bundesnetzagentur, Seite „Aktuelle Lage der Gasversorgung“ (Füllstandsvorgabe 30 % zum 1. Februar 2027)",
  "brandenburg": [
   {
    "name": "Rüdersdorf H (EWE)",
-   "inhalt_twh": 0.776,
+   "inhalt_twh": 0.788,
    "kapazitaet_twh": 0.999,
-   "fuellstand_prozent": 77.7,
-   "ausspeicherung_7t_gwh": 10.2,
+   "fuellstand_prozent": 78.8,
+   "ausspeicherung_7t_gwh": 9.6,
    "einspeicherung_7t_gwh": 0.0,
-   "netto_7t_gwh": 10.2,
-   "tage_aktuell": 76,
+   "netto_7t_gwh": 9.6,
+   "tage_aktuell": 82,
    "projektion": [
     [
      "2026-12-06",
-     76.4
+     77.7
     ],
     [
      "2026-12-07",
-     75.4
+     76.7
     ],
     [
      "2026-12-08",
-     74.6
+     76.0
     ],
     [
      "2026-12-09",
-     73.9
+     75.3
     ],
     [
      "2026-12-10",
-     73.1
+     74.5
     ],
     [
      "2026-12-11",
-     72.1
+     73.6
     ],
     [
      "2026-12-12",
-     71.0
+     72.6
     ],
     [
      "2026-12-13",
-     69.8
+     71.5
     ],
     [
      "2026-12-14",
-     68.9
+     70.6
     ],
     [
      "2026-12-15",
-     68.2
+     69.9
     ],
     [
      "2026-12-16",
-     67.3
+     69.1
     ],
     [
      "2026-12-17",
-     66.3
+     68.2
     ],
     [
      "2026-12-18",
-     65.4
+     67.3
     ],
     [
      "2026-12-19",
-     64.6
+     66.6
     ]
    ],
-   "tage_wetter": 95
+   "tage_wetter": 109
   }
  ]
 }
