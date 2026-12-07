@@ -1,20 +1,20 @@
 {
- "stand": "2026-12-06T03:56:10Z",
+ "stand": "2026-12-07T03:26:37Z",
  "quelle": "ENTSOG (Importe), Open-Meteo (Wetter)",
- "n": 420,
- "r2": 0.02,
- "koeff_nachbarn": -33.9,
- "t_nachbarn": -3.1,
- "koeff_de": 27.5,
+ "n": 331,
+ "r2": 0.03,
+ "koeff_nachbarn": -39.3,
+ "t_nachbarn": -2.6,
+ "koeff_de": 36.7,
  "t_de": 3.0,
  "belegt": true,
  "winter": [
   {
    "winter": "2022/23",
-   "netto_gwh": 633,
-   "hdd_de": 10.3,
-   "hdd_nachbarn": 9.1,
-   "tage": 90
+   "netto_gwh": 574,
+   "hdd_de": 10.4,
+   "hdd_nachbarn": 8.9,
+   "tage": 151
   },
   {
    "winter": "2023/24",
@@ -24,20 +24,13 @@
    "tage": 61
   },
   {
-   "winter": "2024/25",
-   "netto_gwh": 803,
-   "hdd_de": 11.3,
-   "hdd_nachbarn": 9.5,
-   "tage": 90
-  },
-  {
    "winter": "2025/26",
-   "netto_gwh": 1115,
-   "hdd_de": 11.2,
-   "hdd_nachbarn": 9.3,
-   "tage": 151
+   "netto_gwh": 1143,
+   "hdd_de": 11.7,
+   "hdd_nachbarn": 9.7,
+   "tage": 90
   }
  ],
  "kaltwelle_delta_hdd": 5.0,
- "effekt_kaltwelle_gwh": -169.0
+ "effekt_kaltwelle_gwh": -196.0
 }

@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-06T21:50:16Z",
+ "stand": "2026-12-07T03:26:37Z",
  "quelle": "GIE ALSI (alsi.gie.eu)",
  "deutschland": {
   "name": "Deutschland gesamt",
@@ -10,10 +10,6 @@
   "ausspeisung_gwh": 356.1,
   "anlieferung_schiffe": null,
   "verlauf": [
-   [
-    "2026-11-26",
-    null
-   ],
    [
     "2026-11-27",
     null
