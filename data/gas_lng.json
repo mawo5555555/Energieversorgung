@@ -1,34 +1,30 @@
 {
- "stand": "2026-12-08T04:20:32Z",
+ "stand": "2026-12-08T14:54:07Z",
  "einheit": "GWh/Tag",
- "tag": "2026-12-06",
- "neuester_tag_in_daten": "2026-12-07",
+ "tag": "2026-12-07",
+ "neuester_tag_in_daten": "2026-12-08",
  "terminals": [
   {
    "name": "Wilhelmshaven",
-   "einspeisung": 256.4,
+   "einspeisung": 256.5,
    "ausfuhr": null,
-   "netto": 256.4
+   "netto": 256.5
   },
   {
    "name": "Brunsbüttel",
-   "einspeisung": 90.7,
+   "einspeisung": 62.0,
    "ausfuhr": null,
-   "netto": 90.7
+   "netto": 62.0
   },
   {
    "name": "Stade",
-   "einspeisung": 126.1,
+   "einspeisung": 120.8,
    "ausfuhr": null,
-   "netto": 126.1
+   "netto": 120.8
   }
  ],
- "summe": 473.2,
+ "summe": 439.3,
  "verlauf": [
-  [
-   "2026-11-27",
-   337.2
-  ],
   [
    "2026-11-28",
    209.5
@@ -64,6 +60,10 @@
   [
    "2026-12-06",
    473.1
+  ],
+  [
+   "2026-12-07",
+   439.4
   ]
  ],
  "ohne_daten": [],
