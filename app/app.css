@@ -1,4 +1,4 @@
-/* Energie Brandenburg · v1.1.0 · Design nach Maggie-App / Blackout-Kieker: dunkel, Glas, schwebende Leiste.
+/* Energie Brandenburg · v1.1.1 · Design nach Maggie-App / Blackout-Kieker: dunkel, Glas, schwebende Leiste.
  * Keine externen Schriften (läuft offline). Animationen nur transform/opacity (und stroke-dashoffset bei Linien). */
 :root {
   --ui: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
@@ -251,7 +251,7 @@ main { padding: 6px 14px calc(var(--unten) + 112px); max-width: 1180px; margin: 
 .statisch .zeichnen { animation: none; stroke-dashoffset: 0; }
 .hero.statisch .verlauf .zeichnen { animation: none; stroke-dashoffset: 0; }
 
-/* ---------- v1.1.0: Frequenz, Messpunkte, Risiko, Treffsicherheit ---------- */
+/* ---------- v1.1.1: Frequenz, Messpunkte, Risiko, Treffsicherheit ---------- */
 .sicht .segment { margin: 0 0 10px; }
 .sicht > .segment { margin-bottom: 12px; }
 .sicht .gross { display: block; margin: 8px 0 0; }

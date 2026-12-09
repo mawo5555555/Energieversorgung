@@ -1,21 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs>
-<radialGradient id="g" cx="50%" cy="58%" r="62%"><stop offset="0" stop-color="#ff8a3a" stop-opacity=".55"/><stop offset=".55" stop-color="#c2410c" stop-opacity=".18"/><stop offset="1" stop-color="#07090c" stop-opacity="0"/></radialGradient>
-<linearGradient id="f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset=".55" stop-color="#ff9a3c"/><stop offset="1" stop-color="#ffe08a"/></linearGradient>
-<linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#ffa21f"/></linearGradient>
-<filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
-<filter id="b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4"/></filter>
-</defs>
-<rect width="512" height="512" fill="#07090c"/>
-<rect width="512" height="512" fill="url(#g)"/>
-<g transform="rotate(-90 256 256)" fill="none" stroke-linecap="round">
-<circle cx="256" cy="256" r="168" stroke="#ffffff1f" stroke-width="28"/>
-<circle cx="256" cy="256" r="168" stroke="#ffb22e" stroke-width="28" stroke-dasharray="492 1056" opacity=".55" filter="url(#b)"/>
-<circle cx="256" cy="256" r="168" stroke="url(#r)" stroke-width="28" stroke-dasharray="492 1056"/>
-</g>
-<g transform="translate(256 262) scale(11.2) translate(-12 -10.5)">
-<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 .8 1.5 1.5 2 2.5 2.2C11 8 11 5.5 12 3z" fill="#ff7a2f" opacity=".6" filter="url(#b2)"/>
-<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 .8 1.5 1.5 2 2.5 2.2C11 8 11 5.5 12 3z" fill="url(#f)"/>
-<path d="M12 11.2c.5 1.5 2.2 2.3 2.2 4.1a2.2 2.2 0 0 1-4.4 0c0-1.1.7-1.6.9-2.3.4.7.7.9 1.3 1 -.3-.9-.3-2 0-2.8z" fill="#fff3c4" opacity=".92"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><defs>
+<radialGradient id="bg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#2f9bff" stop-opacity=".38"/><stop offset=".6" stop-color="#2f9bff" stop-opacity=".06"/><stop offset="1" stop-color="#2f9bff" stop-opacity="0"/></radialGradient>
+<linearGradient id="blau" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1668e3"/><stop offset="1" stop-color="#6fe3ff"/></linearGradient>
+<linearGradient id="feuer" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4d2e"/><stop offset=".6" stop-color="#ff9a1f"/><stop offset="1" stop-color="#ffe37a"/></linearGradient>
+<linearGradient id="gruen" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#12b886"/><stop offset="1" stop-color="#b6ff6a"/></linearGradient>
+<linearGradient id="glas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".04"/></linearGradient>
+<filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="512" height="512" fill="#07090c"/><rect width="512" height="512" fill="url(#bg)"/><rect x="72" y="72" width="368" height="368" rx="76" fill="url(#glas)" stroke="#33465e" stroke-width="6"/>
+<path d="M110 170 C170 180 200 230 252 262 L252 400 L110 400Z" fill="url(#blau)" opacity=".35"/>
+<path d="M252 262 C300 292 340 330 402 340 L402 384 C340 380 292 330 252 262Z" fill="#ffb02e" opacity=".35"/>
+<g filter="url(#g)" fill="none" stroke-width="24" stroke-linecap="round"><path d="M110 170 C170 180 200 230 252 262" stroke="url(#blau)"/><path d="M252 262 C300 295 336 355 402 362" stroke="#ffb02e" stroke-dasharray="4 40"/></g>
+<circle cx="252" cy="262" r="24" fill="#fff"/><g transform="translate(356,168) scale(0.62)"><path d="M0,-110 C10,-60 72,-30 72,36 C72,80 40,110 0,110 C-40,110 -72,80 -72,38 C-72,4 -52,-20 -34,-36 C-32,-8 -20,6 -6,8 C-24,-38 -12,-82 0,-110Z" fill="url(#feuer)"/><path d="M2,20 C26,44 36,58 36,76 C36,96 20,108 0,108 C-20,108 -36,96 -36,76 C-36,56 -14,46 2,20Z" fill="#fff3b0" opacity=".9"/></g></svg>
