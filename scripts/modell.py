@@ -12,7 +12,7 @@ import math
 from datetime import date, datetime, timedelta
 
 # Ab 1.12. (bis Ende März) gilt das Netto-Modell, davor das bisherige Modell (Rückrechnung: nur ab Dezember belegt besser).
-SIGMA_NEU, SIGMA_ALT = 0.08, 0.11  # Modellfehler in Prozentpunkten je Tag Horizont (aus der Rückrechnung)
+SIGMA_NEU, SIGMA_ALT = 0.10, 0.13  # Modellfehler in Prozentpunkten je Tag Horizont (Rückrechnung mit AGSI-Historie 2018-2026: Trefferquote P10-P90 88 %)
 
 
 def d2s(d):
