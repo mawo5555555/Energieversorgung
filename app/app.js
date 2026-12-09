@@ -1,10 +1,10 @@
-/* Energie Brandenburg · App v1.0.0
+/* Energie Brandenburg · App v1.1.0
  * Rahmen, Navigation, Lage-Seite (Hero, Ampel, Mini-Kacheln, Hinweise), Sheets, Logbuch.
  * Die Detail-Kacheln (render*-Funktionen der alten Seite) kommen aus legacy-render.js (window.LegacyRender).
  * Daten: ../data/*.json (DATA_PFAD ist die einzige Stelle, die beim Umzug von app/ in die Wurzel angepasst wird). */
 (function () {
   "use strict";
-  var VERSION = "1.0.0";
+  var VERSION = "1.1.0";
   var DATA_PFAD = "../data/";
   var L = window.LegacyRender;
   var esc = L.esc, nf = L.nf, nf0 = L.nf0, nf2 = L.nf2, nf3 = L.nf3;
@@ -39,7 +39,7 @@
   function toast(t) { var el = $("#toast"); el.textContent = t; el.classList.add("an"); clearTimeout(toastT); toastT = setTimeout(function () { el.classList.remove("an"); }, 2200); }
 
   /* ============================== Daten ============================== */
-  var ALLE = ["meta", "gas_speicher", "gas_lng", "gas_pipeline", "strom", "frequenz", "kraftstoff", "rohoel", "reichweite", "gas_historie", "wetter", "gas_europa", "gas_anlagen", "gaspreis", "lng_tanks", "gas_umfeld", "gas_vorausschau", "gas_umfeld_vorausschau", "gas_stoerungen", "gas_preisanalyse", "prognose_verlauf", "faktoren_extra", "auslandseinfluss", "massnahmen", "modellpruefung", "verbraucherpreise", "bnetza_gas", "prognose_rueckblick"];
+  var ALLE = ["meta", "gas_speicher", "gas_lng", "gas_pipeline", "strom", "frequenz", "kraftstoff", "rohoel", "reichweite", "gas_historie", "wetter", "gas_europa", "gas_anlagen", "gaspreis", "lng_tanks", "gas_umfeld", "gas_vorausschau", "gas_umfeld_vorausschau", "gas_stoerungen", "gas_preisanalyse", "prognose_verlauf", "faktoren_extra", "auslandseinfluss", "massnahmen", "modellpruefung", "verbraucherpreise", "bnetza_gas", "prognose_rueckblick", "netz_umfeld", "pruefschleife", "kalibrierung"];
   var D = {}, TXT = {}, geladen = {}, offlineDat = {}, ladefehler = {};
   function holen(n) {
     return fetch(DATA_PFAD + n + ".json", { cache: "no-store" }).then(function (r) {
@@ -240,8 +240,8 @@
     zaehle($("#hero-zahl", el), sp, 1000);
   }
 
-  var rzT, rzB = 0;
-  window.addEventListener("resize", function () { clearTimeout(rzT); rzT = setTimeout(function () { var w = Math.round($("#hero") ? $("#hero").clientWidth / 40 : 0); if (w && w !== rzB && aktuell === "lage") { rzB = w; var h = heroAnim; heroAnim = false; renderHero(); heroAnim = h; } }, 250); });
+  var rzT, rzB = 0, breiteAlt = window.innerWidth;
+  window.addEventListener("resize", function () { clearTimeout(rzT); rzT = setTimeout(function () { if (window.innerWidth === breiteAlt) return; breiteAlt = window.innerWidth; var w = Math.round($("#hero") ? $("#hero").clientWidth / 40 : 0); if (sicht && sicht.breite) sicht.breite(); if (w && w !== rzB && aktuell === "lage") { rzB = w; var h = heroAnim; heroAnim = false; renderHero(); heroAnim = h; } }, 250); });
 
   /* ---------- Mini-Kacheln ---------- */
   function miniSpark(vals) {
@@ -281,8 +281,8 @@
     var fq = D.frequenz;
     if (fq && fq.hz != null) {
       var dv = Math.abs(fq.hz - 50), pos = Math.max(0, Math.min(100, (fq.hz - 49.8) / 0.4 * 100));
-      h.push(mk("Netzfrequenz", nf3.format(fq.hz), "Hz", dv < 0.05 ? "im Normalbereich" : dv < 0.1 ? "leichte Abweichung" : "deutliche Abweichung", dv < 0.05 ? "gut" : dv < 0.1 ? "mittel" : "schlecht", '<span class="skala" aria-hidden="true"><i style="left:' + pos.toFixed(1) + '%"></i></span>', 'data-s="strom"'));
-    } else h.push(mk("Netzfrequenz", "–", "", "keine Daten", "", "", 'data-s="strom"'));
+      h.push(mk("Netzfrequenz", nf3.format(fq.hz), "Hz", dv < 0.05 ? "im Normalbereich" : dv < 0.1 ? "leichte Abweichung" : "deutliche Abweichung", dv < 0.05 ? "gut" : dv < 0.1 ? "mittel" : "schlecht", '<span class="skala" aria-hidden="true"><i style="left:' + pos.toFixed(1) + '%"></i></span>', 'data-sicht="frequenz"'));
+    } else h.push(mk("Netzfrequenz", "–", "", "keine Daten", "", "", 'data-sicht="frequenz"'));
     el.innerHTML = h.join("");
     $$(".mk", el).forEach(function (b, i) { b.style.setProperty("--i", i + 2); });
   }
@@ -296,17 +296,17 @@
     var fk = S.ok && S.sz.kalt.konstant.erreicht && S.sz.kalt.konstant.erreicht.leer;
     if (S.ok && fk && A.stufe !== "rot") l.push({ p: 4, k: "warn", t: "Im kalten Winter wäre der Speicher ca. " + datLang(fk) + " leer.", o: "cUeberblick" });
     var sg = D.gas_stoerungen; if (!S.bb && sg && sg.ungeplant > 0) l.push({ p: 5, k: "", t: sg.ungeplant + " ungeplante Netzmeldungen (eingeschränkte Transportkapazität, zusammen " + nf0.format(sg.summe_nicht_verfuegbar_gwh) + " GWh/Tag).", o: "cStoerungen" });
-    var fq = D.frequenz; if (fq && fq.hz != null && Math.abs(fq.hz - 50) >= 0.1) l.push({ p: 3, k: "warn", t: "Netzfrequenz weicht deutlich ab: " + nf3.format(fq.hz) + " Hz.", s: "strom" });
+    var fq = D.frequenz; if (fq && fq.hz != null && Math.abs(fq.hz - 50) >= 0.1) l.push({ p: 3, k: "warn", t: "Netzfrequenz weicht deutlich ab: " + nf3.format(fq.hz) + " Hz.", v: "frequenz" });
     var w = D.wetter, tt = w && (S.bb ? w.brandenburg : w.deutschland);
     if (tt && w.heute_index != null) { var sl = tt.slice(w.heute_index, w.heute_index + 7).filter(function (x) { return x != null; }); if (sl.length) { var av = sl.reduce(function (a, b) { return a + b; }, 0) / sl.length; if (av < 0) l.push({ p: 4, k: "warn", t: "Frost in den nächsten 7 Tagen (Ø " + nf0.format(av) + " °C): mehr Heizbedarf, höhere Ausspeicherung.", o: "cWetter" }); } }
     l.sort(function (a, b) { return a.p - b.p; }); l = l.slice(0, 3);
     if (!l.length) l.push({ p: 9, k: "", t: "Keine besonderen Hinweise.", leer: 1 });
     el.innerHTML = '<div class="hw-kopf">Heute wichtig</div>' + l.map(function (x) {
-      var att = x.o ? ' data-oeffne="' + x.o + '"' : x.s ? ' data-s="' + x.s + '"' : "";
+      var att = x.o ? ' data-oeffne="' + x.o + '"' : x.v ? ' data-sicht="' + x.v + '"' : x.s ? ' data-s="' + x.s + '"' : "";
       return '<button type="button" class="hw ' + x.k + '"' + att + (x.leer ? ' tabindex="0"' : "") + ">" + (x.k ? IC_WARN : IC_INFO) + '<span class="hw-t">' + esc(x.t) + "</span></button>";
     }).join("");
   }
-  function renderLage() { renderHero(); renderMini(); renderHinweise(); }
+  function renderLage() { renderHero(); renderMini(); renderHinweise(); window.Risiko.kachel(); }
 
   /* ============================== Seiten ============================== */
   var SEITEN = ["lage", "gas", "strom", "preise", "mehr"], aktuell = null, seitenGebaut = {};
@@ -336,16 +336,18 @@
   };
   var SEITENBAU = {
     lage: function (s) {
-      s.innerHTML = '<div class="lage"><section class="kachel hero st" id="hero" data-ampel="grau" style="--i:0"></section><div class="seitlich"><div class="mini" id="mini"></div><div class="hinweise st" id="hinweise" style="--i:6"></div></div></div>';
+      s.innerHTML = '<div class="lage"><section class="kachel hero st" id="hero" data-ampel="grau" style="--i:0"></section><div class="seitlich"><button type="button" class="risiko-kachel st" id="risiko-kachel" data-sicht="risiko" data-ampel="grau" style="--i:1"></button><div class="mini" id="mini"></div><div class="hinweise st" id="hinweise" style="--i:6"></div></div></div>';
     },
     gas: function (s) {
       s.innerHTML = "<h2 class=\"st\">Gas</h2><p class=\"unter st\">Speicher, Angebot und Hintergründe.</p>";
       slot(s, "cSpeicherDE"); slot(s, "cSpeicherBB"); slot(s, "cHist");
       var r = div("raster zwei"); s.appendChild(r); slot(r, "cLng"); slot(r, "cPipe");
+      s.appendChild(abschn("Prognosegüte")); sichtZeilen(s, [["treffsicherheit", "Treffsicherheit", "Wie gut waren die Vorhersagen?"]]);
       s.appendChild(abschn("Details")); zeilen(s, ["europa", "anlagen", "lngtanks", "umfeld", "umfeldvor", "reichde", "reichbb", "einsp", "risiko", "bilanz", "ausland", "stoerungen", "verstromung"]);
     },
     strom: function (s) {
       s.innerHTML = "<h2 class=\"st\">Strom</h2><p class=\"unter st\">Börse, Erzeugung und Netzfrequenz.</p>";
+      sichtZeilen(s, [["frequenz", "Netzfrequenz", "Verlauf über 7 Tage, Sprünge und Ereignisse"], ["messpunkte", "Meine Messpunkte", "Eigene Wechselrichter aus Home Assistant"], ["risiko", "Blackout-Risiko", "Stufe mit Gründen je Anzeige"]]);
       var r = div("raster zwei"); s.appendChild(r); slot(r, "cPreis"); slot(r, "cFreq");
       var n = div("kachel st nur-de"); n.setAttribute("data-scope", "bb"); n.innerHTML = "<span>Strompreis und Erzeugungsmix gibt es nur für Deutschland insgesamt, nicht für Brandenburg.</span>"; n.appendChild(knopf("Zu Deutschland wechseln", function () { setzeScope("de"); })); r.insertBefore(n, r.firstChild);
       slot(s, "cMix"); s.appendChild(abschn("Details", "de")); zeilen(s, ["verstromung"]);
@@ -358,8 +360,9 @@
     },
     mehr: function (s) {
       s.innerHTML = "<h2 class=\"st\">Mehr</h2><p class=\"unter st\">Wetter, Modell, Quellen und Einstellungen.</p>";
+      s.appendChild(abschn("Blackout-Vorsorge")); sichtZeilen(s, [["vorsorge", "Vorsorge-Checkliste", "Vorräte und Ausrüstung abhaken"], ["region", "Region", "Oberhavel, Brandenburg, Deutschland"], ["messpunkte", "Home Assistant", "Eigene Messpunkte verbinden"]]);
       s.appendChild(abschn("Wetter")); zeilen(s, ["wetter"]);
-      s.appendChild(abschn("Prognose und Modell")); zeilen(s, ["tabelle", "szenarien", "faktoren", "modell", "pruefung", "rueckblick", "massnahmen"]);
+      s.appendChild(abschn("Prognose und Modell")); sichtZeilen(s, [["treffsicherheit", "Treffsicherheit", "Fehler, Band und Selbstkorrektur"]]); zeilen(s, ["tabelle", "szenarien", "faktoren", "modell", "pruefung", "rueckblick", "massnahmen"]);
       s.appendChild(abschn("Quellen und Lizenzen")); s.appendChild(quellenKachel());
       s.appendChild(abschn("Optionen")); s.appendChild(optionenKachel());
       s.appendChild(abschn("Logbuch")); s.appendChild(logKachel());
@@ -379,6 +382,14 @@
     var scs = keys.map(function (k) { return ZEILEN[k][3]; }); if (scs[0] && scs.every(function (x) { return x === scs[0]; })) w.setAttribute("data-scope", scs[0]);
     parent.appendChild(w);
   }
+  function sichtZeilen(parent, liste) {
+    var w = div("zeilen st");
+    liste.forEach(function (z) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "zeile"; b.setAttribute("data-sicht", z[0]);
+      b.innerHTML = '<span class="z-t">' + esc(z[1]) + "<small>" + esc(z[2]) + "</small></span>" + IC_WEITER; w.appendChild(b);
+    });
+    parent.appendChild(w);
+  }
   function kachelHtml(inner, extra) { var d = div("kachel st" + (extra ? " " + extra : "")); d.innerHTML = inner; return d; }
   function quellenKachel() {
     return kachelHtml('<ul class="plain quellen">' +
@@ -387,7 +398,9 @@
       '<li><strong>Strom:</strong> <a href="https://www.smard.de" rel="noopener">Bundesnetzagentur | SMARD.de</a>, Lizenz CC BY 4.0</li>' +
       '<li><strong>Kraftstoffpreise:</strong> <a href="https://www.tankerkoenig.de" rel="noopener">Tankerkönig.de</a>, Lizenz CC BY 4.0</li>' +
       '<li><strong>Wetter:</strong> <a href="https://open-meteo.com" rel="noopener">Open-Meteo.com</a>, Lizenz CC BY 4.0</li>' +
-      '<li><strong>Netzfrequenz:</strong> netzfrequenz.info (inoffiziell)</li>' +
+      '<li><strong>Netzfrequenz:</strong> <a href="https://www.energy-charts.info" rel="noopener">Energy-Charts.info</a> (Fraunhofer ISE), Lizenz CC BY 4.0, für Verlauf und Ereignisse; Momentwert: netzfrequenz.info (inoffiziell)</li>' +
+      '<li><strong>Stromflüsse, installierte Leistung:</strong> Energy-Charts.info, CC BY 4.0</li>' +
+      '<li><strong>Blackout-Anzeigen:</strong> NOAA SWPC (Sonnensturm), Deutscher Wetterdienst (Warnungen), Open-Meteo und SMARD (Dunkelflaute); diese fragt dein Browser direkt ab</li>' +
       '<li><strong>Rohöl und Erdgaspreis:</strong> Yahoo Finance (verzögert)</li>' +
       '<li><strong>Offizielle Lage und Vorgaben:</strong> <a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/aktuelle_gasversorgung/" rel="noopener">Bundesnetzagentur: Aktuelle Lage der Gasversorgung</a></li>' +
       '</ul><p class="meta">Diese App zeigt Rechenbeispiele und Schätzungen auf Basis offener Daten. Verbindlich sind die Bewertungen der Behörden. Alle Angaben ohne Gewähr, keine Handels- oder Versorgungsempfehlung. Die Ampel folgt einer eigenen Annahme (Grün: Prognose am 1. Februar über 30 %, Gelb: 15 bis 30 %, Rot: unter 15 % oder kalter Winter mit leerem Speicher vor dem 1. April), keine amtliche Schwelle.</p>');
@@ -411,7 +424,9 @@
     return k;
   }
   function versionKachel() {
-    var k = kachelHtml('<dl class="kv" id="version-kv"></dl>'); return k;
+    var k = kachelHtml('<dl class="kv" id="version-kv"></dl><details><summary>Was ist neu?</summary><ul class="plain">' +
+      '<li><strong>1.1.0</strong> (09.12.2026): Netzfrequenz-Seite mit 7 Tagen, Ereignissen und Sekunden-Lupe; eigene Messpunkte aus Home Assistant; Blackout-Risiko mit Vorsorge und Region; Treffsicherheit der Gasprognose mit begrenzter Selbstkorrektur.</li>' +
+      '<li><strong>1.0.0</strong> (09.12.2026): Neue Oberfläche, Prognoseband, Ampel.</li></ul></details>'); return k;
   }
   function renderVersion() {
     var el = $("#version-kv"); if (!el) return;
@@ -425,6 +440,7 @@
     return $$(".kachel[id]", $("#s-" + s)).filter(function (a) { var d = a.getAttribute("data-scope"); return !d || d === sc; }).map(function (a) { return a.id; });
   }
   function ladeSeite(s) {
+    if (s === "lage") window.Risiko.laden();
     if (s === "lage") return sicher(["meta", "gas_speicher", "gas_vorausschau", "gas_umfeld_vorausschau", "reichweite", "strom", "frequenz", "kraftstoff", "wetter", "gas_stoerungen"]).then(function () { renderLage(); renderStandPille(); });
     var ids = pageIds(s).filter(function (i) { return KAT[i]; });
     return sorge(ids).then(function () { if (s === "mehr") { renderVersion(); zeigeLog(); } });
@@ -468,7 +484,8 @@
 
   /* ---------- Delegierte Klicks: Szenario, Sheets, Sprünge ---------- */
   document.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("[data-k],[data-oeffne],[data-zeile],[data-s]"); if (!t || t.closest("#leiste")) return;
+    var t = e.target.closest && e.target.closest("[data-k],[data-oeffne],[data-zeile],[data-sicht],[data-s]"); if (!t || t.closest("#leiste")) return;
+    if (t.hasAttribute("data-sicht")) { oeffneSicht(t.getAttribute("data-sicht"), t); return; }
     if (t.hasAttribute("data-k") && t.closest("#hero")) {
       sel = t.getAttribute("data-k"); L.state.sel = sel; ls("energie.szenario", sel); log("bedienung", "Szenario " + NAMEN[sel]);
       heroAnim = false; var al = $("#hero"); renderHero(); $("#hero").classList.remove("statisch"); renderMini(); return;
@@ -479,7 +496,7 @@
   });
 
   /* ============================== Sheet ============================== */
-  var sheet = $("#sheet"), sheetInhalt = $("#sheet-inhalt"), sheetOffen = null, sheetAuf = null, sheetHistorie = false;
+  var sheet = $("#sheet"), sheetInhalt = $("#sheet-inhalt"), sheetOffen = null, sheetAuf = null, sheetHistorie = false, sicht = null;
   function inertSetzen(an) { ["main", ".kopf", "#leiste"].forEach(function (s) { var e = $(s); if (e) { if (an) e.setAttribute("inert", ""); else e.removeAttribute("inert"); } }); if (an) sheet.removeAttribute("inert"); else sheet.setAttribute("inert", ""); }
   function oeffneSheet(ids, titel, ausloeser) {
     if (sheetOffen) return;
@@ -494,13 +511,29 @@
       ids.forEach(function (i) { var a = document.getElementById(i); a.classList.toggle("mehrfach", ids.length > 1); sheetInhalt.appendChild(a); });
       sheetInhalt.scrollTop = 0;
     });
+    zeigeSheet();
+  }
+  function zeigeSheet() {
     inertSetzen(true); sheet.classList.add("offen");
     try { history.pushState({ sheet: 1 }, "", location.hash || "#" + (aktuell || "lage")); sheetHistorie = true; } catch (e) { sheetHistorie = false; }
     setTimeout(function () { $("#sheet-zu").focus({ preventScroll: true }); }, 60);
   }
+  /* Eigene Detailseiten (window.Sichten). Ist schon ein Blatt offen, wird nur der Inhalt getauscht. */
+  function oeffneSicht(name, ausloeser) {
+    var v = window.Sichten[name]; if (!v) return;
+    var warOffen = !!sheetOffen;
+    if (warOffen) { if (sicht) sicht.zu(); sheetOffen.forEach(function (i) { vorrat.appendChild(document.getElementById(i)); }); }
+    else sheetAuf = ausloeser || null;
+    sheetOffen = []; sicht = v;
+    $("#sheet-titel").textContent = v.titel; sheetInhalt.innerHTML = ""; sheetInhalt.scrollTop = 0;
+    log("bedienung", "Seite: " + v.titel);
+    if (!warOffen) zeigeSheet(); else $("#sheet-zu").focus({ preventScroll: true });
+    try { v.auf(sheetInhalt); } catch (e) { log("fehler", v.titel + ": " + e.message); }
+  }
   function schliesseSheet(ausHistorie) {
     if (!sheetOffen) return;
     var ids = sheetOffen; sheetOffen = null;
+    if (sicht) { sicht.zu(); sicht = null; }
     sheet.classList.remove("offen"); inertSetzen(false);
     setTimeout(function () { if (sheetOffen) return; ids.forEach(function (i) { var a = document.getElementById(i); a.classList.remove("mehrfach"); vorrat.appendChild(a); }); sheetInhalt.innerHTML = ""; }, 480);
     if (sheetHistorie && !ausHistorie) { sheetHistorie = false; try { history.back(); } catch (e) { } } else sheetHistorie = false;
@@ -532,6 +565,7 @@
         heroAnim = false; renderLage(); Object.keys(gerendert).forEach(rendern); renderVersion();
       }
       renderStandPille(); renderHinweise();
+      if (sicht && sicht.tick) sicht.tick(); else if (aktuell === "lage") window.Risiko.laden(manuell);
       if (manuell) toast(geaendert ? "Daten aktualisiert" : "Daten sind aktuell");
     }).catch(function (e) { log("fehler", "Aktualisieren: " + e.message); }).then(function () { laeuft = false; });
   }
@@ -555,8 +589,13 @@
   document.body.classList.toggle("scope-bb", sc0 === "bb"); document.body.classList.toggle("scope-de", sc0 === "de");
   $$(".ebene button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-ansicht") === sc0 ? "true" : "false"); });
   L.setScope(sc0);
-  zeige(SEITEN.indexOf(start) >= 0 ? start : "lage", true, true);
-  window.addEventListener("hashchange", function () { var h = location.hash.replace("#", ""); if (SEITEN.indexOf(h) >= 0 && h !== aktuell && !sheetOffen) zeige(h); });
+  window.EnergieApp = { version: VERSION, daten: D, log: log, toast: toast, reduce: reduce, DATA_PFAD: DATA_PFAD, sicher: sicher };
+  var HEIMAT = { frequenz: "strom", messpunkte: "strom", risiko: "lage", vorsorge: "mehr", region: "mehr", treffsicherheit: "gas" };
+  var vonAnmeldung = window.HAVerbindung.start();
+  if (vonAnmeldung) start = "messpunkte";
+  zeige(SEITEN.indexOf(start) >= 0 ? start : HEIMAT[start] || "lage", true, true);
+  if (HEIMAT[start]) oeffneSicht(start);
+  window.HAVerbindung.beiAenderung(function (was) { if (was === "verbunden") window.Risiko.kachel(); });
+  window.addEventListener("hashchange", function () { var h = location.hash.replace("#", ""); if (HEIMAT[h]) { zeige(HEIMAT[h]); oeffneSicht(h); return; } if (SEITEN.indexOf(h) >= 0 && h !== aktuell && !sheetOffen) zeige(h); });
   setTimeout(function () { heroAnim = false; }, 2500);
-  window.EnergieApp = { version: VERSION, daten: D, log: log };
 })();

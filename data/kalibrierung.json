@@ -1,0 +1,11 @@
+{
+ "sigma_neu": 0.1,
+ "sigma_alt": 0.13,
+ "faktor": 1.0,
+ "pruefungen": [],
+ "protokoll": [],
+ "naechste_pruefung": "2026-12-23",
+ "faktor_seit": null,
+ "sigma_seit": null,
+ "stand": "2026-12-09"
+}

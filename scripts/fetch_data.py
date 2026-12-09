@@ -14,6 +14,7 @@ import io
 import json
 import os
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -108,6 +109,192 @@ def frequenz():
     verlauf = [p for p in old.get("verlauf", []) if p[0] > (NOW - timedelta(hours=24)).timestamp()]
     verlauf.append([int(NOW.timestamp()), hz])
     return {"stand": stamp(), "hz": hz, "quelle": "netzfrequenz.info (inoffiziell)", "verlauf": verlauf[-300:]}
+
+
+# ---------- Netzfrequenz-Historie (Energy-Charts, Fraunhofer ISE, CC BY 4.0) ----------
+# 1-s-Werte werden zu Minutenwerten verdichtet: eine Datei je UTC-Tag in data/netzfrequenz/ (abgeschlossene Tage
+# ändern sich nicht mehr, das hält das Repository klein). Werte als Abweichung von 50 Hz in mHz.
+EC_FREQ = "https://api.energy-charts.info/frequency?region=DE-Freiburg"
+EC_QUELLE = "Energy-Charts (Fraunhofer ISE), CC BY 4.0, Messpunkt Freiburg"
+FREQ_TAGE = 7            # abgeschlossene Tage zusätzlich zum laufenden
+EREIGNIS_TAGE = 30
+
+
+def ec_hole(url, versuche=3):
+    for i in range(versuche):
+        try:
+            d = get_json(url, timeout=90)
+            time.sleep(3)  # Energy-Charts antwortet bei schneller Folge mit 429
+            return d
+        except Exception:  # noqa: BLE001
+            if i + 1 >= versuche:
+                raise
+            time.sleep(15 * (i + 1))
+
+
+def kompakt_schreiben(name, obj):
+    pfad = os.path.join(DATA, name)
+    os.makedirs(os.path.dirname(pfad), exist_ok=True)
+    zeilen = ",\n".join(json.dumps(k) + ":" + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for k, v in obj.items())
+    with open(pfad + ".tmp", "w", encoding="utf-8") as f:
+        f.write("{\n" + zeilen + "\n}\n")
+    os.replace(pfad + ".tmp", pfad)
+
+
+def freq_ereignisse(sek):
+    """sek: {unix: Abweichung in mHz}. Liefert (Ausschläge über ±100 mHz, größte Änderungen innerhalb von 5 s)."""
+    aus, lauf = [], None
+    for t in sorted(sek):
+        d = sek[t]
+        if abs(d) <= 100:
+            continue
+        if lauf and t - lauf["ende"] <= 60:
+            lauf["ende"], lauf["dauer"] = t, lauf["dauer"] + 1
+            if abs(d) > abs(lauf["extrem"]):
+                lauf["extrem"], lauf["t_extrem"] = d, t
+        else:
+            lauf = {"t": t, "ende": t, "dauer": 1, "extrem": d, "t_extrem": t}
+            aus.append(lauf)
+    aus = sorted(aus, key=lambda a: -abs(a["extrem"]))[:40]
+    for a in aus:
+        a["grenze"] = 150 if abs(a["extrem"]) > 150 else 100
+        a["extrem"] = round(a["extrem"], 1)
+        a.pop("ende")
+    kand = sorted(((abs(sek[t] - sek[t - 5]), t - 5) for t in sek if t - 5 in sek), reverse=True)
+    spr = []
+    for _, t in kand:
+        if len(spr) >= 5:
+            break
+        if all(abs(t - s["t"]) >= 600 for s in spr):
+            spr.append({"t": t, "sek": 5, "delta": round(sek[t + 5] - sek[t], 1), "von": round(sek[t], 1), "nach": round(sek[t + 5], 1)})
+    return sorted(aus, key=lambda a: a["t"]), sorted(spr, key=lambda a: a["t"])
+
+
+def freq_tag(tag, roh):
+    """Verdichtet die 1-s-Werte eines UTC-Tages. Liefert (Tagesobjekt, Ausschläge, Sprünge) oder None."""
+    t0 = int(datetime(tag.year, tag.month, tag.day, tzinfo=timezone.utc).timestamp())
+    sek = {}
+    for t, v in zip(roh.get("unix_seconds") or [], roh.get("data") or []):
+        if v is not None and 45 < v < 55 and t0 <= t < t0 + 86400:
+            sek[int(t)] = (v - 50) * 1000
+    if not sek:
+        return None
+    minuten = {}
+    for t, d in sek.items():
+        minuten.setdefault((t - t0) // 60, []).append(d)
+    laenge = max(minuten) + 1
+    reihen = {k: [None] * laenge for k in ("m", "lo", "hi", "sd", "n", "a05", "a10", "a15")}
+    for i, w in minuten.items():
+        mittel = sum(w) / len(w)
+        reihen["m"][i] = round(mittel, 1)
+        reihen["lo"][i] = round(min(w), 1)
+        reihen["hi"][i] = round(max(w), 1)
+        reihen["sd"][i] = round((sum((x - mittel) ** 2 for x in w) / len(w)) ** 0.5, 1)
+        reihen["n"][i] = len(w)
+        for k, grenze in (("a05", 50), ("a10", 100), ("a15", 150)):
+            reihen[k][i] = sum(1 for x in w if abs(x) > grenze)
+    aus, spr = freq_ereignisse(sek)
+    schnipsel = {}  # 1-s-Ausschnitte (±45 s) zu den Ereignissen, für die Lupe in der App
+    for mitte in [a["t_extrem"] for a in sorted(aus, key=lambda a: -abs(a["extrem"]))[:12]] + [s["t"] + 2 for s in spr]:
+        schnipsel[str(mitte)] = [round(sek[t]) if t in sek else None for t in range(mitte - 45, mitte + 46)]
+    letzte = max(sek)
+    obj = {"tag": tag.isoformat(), "t0": t0, "werte": len(sek), "letzter": [letzte, round(50 + sek[letzte] / 1000, 4)], "quelle": EC_QUELLE,
+           "einheit": "Abweichung von 50 Hz in mHz je Minute (m Mittel, lo/hi 1-s-Extreme, sd Streuung, a05/a10/a15 Sekunden außerhalb)",
+           **reihen, "schnipsel": schnipsel}
+    return obj, aus, spr
+
+
+def netzfrequenz():
+    heute = NOW.date()
+    tage = [heute - timedelta(days=i) for i in range(FREQ_TAGE, -1, -1)]
+    ereig = read("frequenz_ereignisse.json", {}) or {}
+    aus, spr, abgedeckt = ereig.get("ausschlaege", []), ereig.get("spruenge", []), set(ereig.get("tage", []))
+    fehl, geholt = [], 0
+    for tag in tage:
+        iso = tag.isoformat()
+        alt = read(f"netzfrequenz/{iso}.json")
+        if alt and alt.get("fertig") and iso in abgedeckt:
+            continue
+        try:
+            url = EC_FREQ if tag == heute else f"{EC_FREQ}&start={iso}&end={iso}"
+            erg = freq_tag(tag, ec_hole(url))
+        except Exception as e:  # noqa: BLE001  ein Tag darf die anderen nicht aufhalten
+            fehl.append(f"{iso}: {type(e).__name__}: {e}")
+            continue
+        if not erg:
+            continue
+        obj, a, s = erg
+        if alt and alt.get("werte", 0) > obj["werte"]:
+            continue  # nie einen vollständigeren Stand überschreiben
+        # abgeschlossen, wenn der Tag vorbei und praktisch vollständig ist (oder zwei Tage alt)
+        obj["fertig"] = tag < heute and (obj["werte"] >= 86000 or (heute - tag).days >= 2)
+        kompakt_schreiben(f"netzfrequenz/{iso}.json", obj)
+        t0, t1 = obj["t0"], obj["t0"] + 86400
+        aus = [x for x in aus if not t0 <= x["t"] < t1] + a
+        spr = [x for x in spr if not t0 <= x["t"] < t1] + s
+        abgedeckt.add(iso)
+        geholt += 1
+
+    ordner = os.path.join(DATA, "netzfrequenz")
+    vorhanden = []
+    for datei in sorted(os.listdir(ordner)) if os.path.isdir(ordner) else []:
+        if not datei.endswith(".json"):
+            continue
+        if datei[:-5] < tage[0].isoformat():
+            os.remove(os.path.join(ordner, datei))
+        else:
+            vorhanden.append(datei[:-5])
+    grenze = NOW.timestamp() - EREIGNIS_TAGE * 86400
+    ab = (heute - timedelta(days=EREIGNIS_TAGE)).isoformat()
+    kompakt_schreiben("frequenz_ereignisse.json", {
+        "stand": stamp(), "quelle": EC_QUELLE, "einheit": "mHz Abweichung von 50 Hz",
+        "tage": sorted(t for t in abgedeckt if t >= ab),
+        "ausschlaege": sorted((x for x in aus if x["t"] >= grenze), key=lambda x: x["t"]),
+        "spruenge": sorted((x for x in spr if x["t"] >= grenze), key=lambda x: x["t"]),
+    })
+    if not geholt and fehl:
+        raise RuntimeError("; ".join(fehl))
+    letzter = None
+    for iso in reversed(vorhanden):
+        d = read(f"netzfrequenz/{iso}.json")
+        if d:
+            letzter = {"t": d["letzter"][0], "hz": d["letzter"][1]}
+            break
+    out = {"stand": stamp(), "quelle": EC_QUELLE, "tage": vorhanden, "letzter": letzter}
+    if fehl:
+        out["hinweis"] = "; ".join(fehl)[:500]
+    return out
+
+
+# ---------- Stromflüsse zu den Nachbarn und installierte Leistung (Energy-Charts, CC BY 4.0) ----------
+def netz_umfeld():
+    old = read("netz_umfeld.json", {}) or {}
+    out = {"stand": stamp(), "quelle": "Energy-Charts (Fraunhofer ISE), CC BY 4.0", "fluesse": old.get("fluesse"), "installiert": old.get("installiert")}
+    fehl = []
+    try:
+        heute = NOW.date()
+        d = ec_hole("https://api.energy-charts.info/cbpf?country=de&start=%s&end=%s" % (heute - timedelta(days=2), heute + timedelta(days=1)), versuche=2)
+        ts, cs = d["unix_seconds"], d["countries"]
+        # letzter Zeitpunkt mit mindestens 3 Grenzen ungleich 0 (die jüngsten Viertelstunden sind oft unvollständig)
+        idx = max(i for i in range(len(ts)) if sum(1 for c in cs if c["name"] != "sum" and c["data"][i] not in (None, 0)) >= 3)
+        out["fluesse"] = {"zeit": ts[idx], "laender": [{"name": c["name"], "gw": c["data"][idx]} for c in cs]}
+    except Exception as e:  # noqa: BLE001
+        fehl.append(f"Flüsse: {type(e).__name__}: {e}")
+    try:
+        d = ec_hole("https://api.energy-charts.info/installed_power?country=de&time_step=monthly&installation_decommission=false", versuche=2)
+        werte = {}
+        for p in d["production_types"]:
+            w = [v for v in p["data"] if v is not None]
+            if w:
+                werte[p["name"]] = w[-1]
+        out["installiert"] = {"monat": d["time"][-1], "gw": werte}
+    except Exception as e:  # noqa: BLE001
+        fehl.append(f"Installierte Leistung: {type(e).__name__}: {e}")
+    if len(fehl) == 2:
+        raise RuntimeError("; ".join(fehl))
+    if fehl:
+        out["hinweis"] = fehl[0][:500]
+    return out
 
 
 # ---------- Strom (SMARD, Bundesnetzagentur) ----------
@@ -1244,7 +1431,18 @@ def gas_vorausschau():
         eintrag = {"tag": tag, "fuellstand": res["ausgangslage"]["fuellstand_prozent"], "mild_feb": sz["mild"]["konstant"]["fuellstand_ziel_tag"],
                    "normal_feb": sz["normal"]["konstant"]["fuellstand_ziel_tag"], "kalt_feb": sz["kalt"]["konstant"]["fuellstand_ziel_tag"],
                    "normal_ende": sz["normal"]["konstant"]["fuellstand_ende"], "normal_unter30": sz["normal"]["konstant"]["erreicht"].get(30), "normal_unter20": sz["normal"]["konstant"]["erreicht"].get(20),
-                   "pfad14": sz["normal"]["konstant"]["verlauf"][:8], "stand": stamp()}
+                   "pfad14": sz["normal"]["konstant"]["verlauf"][:8], "stand": stamp(), "version": res["modell_version"]}
+        try:  # Vorhersage und Band nach 3/7/14/30 Tagen für die Prüfschleife
+            import pruefschleife
+            pfad_n = sz["normal"]["konstant"]["verlauf"]
+            band_h = (res.get("band") or {}).get("horizonte") or {}
+            eintrag["h"] = {}
+            for h_ in pruefschleife.HORIZONTE:
+                p_ = pruefschleife.im_pfad(pfad_n, (datetime.strptime(tag, "%Y-%m-%d").date() + timedelta(days=h_)).isoformat())
+                if p_ is not None:
+                    eintrag["h"][str(h_)] = dict({"p": round(p_, 2)}, **{k_: v_ for k_, v_ in band_h.get(str(h_), {}).items() if k_ != "p50"})
+        except Exception as e3:  # noqa: BLE001
+            print("FEHL prognose_horizonte", e3, file=sys.stderr)
         pv = [e for e in pv if e.get("tag") != tag] + [eintrag]
         write("prognose_verlauf.json", {"eintraege": sorted(pv, key=lambda e: e["tag"])[-120:]})
         # Gegenprobe: frühere Vorhersagen gegen den tatsächlichen Verlauf
@@ -1466,7 +1664,7 @@ def bnetza_gas():
 def main():
     nur = set(sys.argv[1:])
     jobs = [
-        ("frequenz.json", frequenz), ("strom.json", strom), ("gas_pipeline.json", gas_pipeline),
+        ("frequenz.json", frequenz), ("netzfrequenz.json", netzfrequenz), ("netz_umfeld.json", netz_umfeld), ("strom.json", strom), ("gas_pipeline.json", gas_pipeline),
         ("gas_lng.json", gas_lng), ("gas_speicher.json", gas_speicher), ("kraftstoff.json", kraftstoff), ("rohoel.json", rohoel),
         ("wetter.json", wetter), ("gas_historie.json", gas_historie), ("reichweite.json", reichweite),
         ("gas_europa.json", gas_europa), ("gas_anlagen.json", gas_anlagen),
@@ -1476,6 +1674,12 @@ def main():
         if nur and name.split(".")[0] not in nur:
             continue
         keep_on_error(name, fn)
+    if not nur or "pruefschleife" in nur:
+        try:
+            import pruefschleife
+            pruefschleife.lauf(DATA, immer="pruefschleife" in nur)
+        except Exception as e:  # noqa: BLE001
+            print("FEHL pruefschleife", e, file=sys.stderr)
     meta = read("meta.json", {})
     meta["letzter_lauf"] = stamp()
     write("meta.json", meta)

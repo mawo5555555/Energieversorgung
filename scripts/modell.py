@@ -8,11 +8,45 @@ niedrigem Füllstand sinken. Dafür gibt es zwei Varianten:
 Die zweite Variante ist eine Annahme, die sich an Beobachtungen anlehnt, aber nicht aus ihnen bewiesen werden kann.
 Reine Standardbibliothek.
 """
+import json
 import math
+import os
 from datetime import date, datetime, timedelta
 
 # Ab 1.12. (bis Ende März) gilt das Netto-Modell, davor das bisherige Modell (Rückrechnung: nur ab Dezember belegt besser).
 SIGMA_NEU, SIGMA_ALT = 0.10, 0.13  # Modellfehler in Prozentpunkten je Tag Horizont (Rückrechnung mit AGSI-Historie 2018-2026: Trefferquote P10-P90 88 %)
+
+
+# Grenzen der Selbstkorrektur (scripts/pruefschleife.py schreibt data/kalibrierung.json)
+SIGMA_GRENZEN, FAKTOR_GRENZEN = (0.08, 0.16), (0.90, 1.10)
+KALIBRIERUNG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "kalibrierung.json")
+
+
+def lade_kalibrierung(pfad=None):
+    """Liest die Selbstkorrektur. Fehlt die Datei oder ist ein Wert unbrauchbar, gilt der eingebaute Wert."""
+    aus = {"sigma_neu": SIGMA_NEU, "sigma_alt": SIGMA_ALT, "faktor": 1.0}
+    grenzen = {"sigma_neu": SIGMA_GRENZEN, "sigma_alt": SIGMA_GRENZEN, "faktor": FAKTOR_GRENZEN}
+    try:
+        with open(pfad or KALIBRIERUNG, encoding="utf-8") as f:
+            d = json.load(f)
+        if not isinstance(d, dict):
+            d = {}
+    except Exception:  # noqa: BLE001
+        d = {}
+    for k, (unten, oben) in grenzen.items():
+        v = d.get(k)
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v):
+            aus[k] = max(unten, min(oben, float(v)))
+    for k in ("pruefungen", "protokoll"):
+        aus[k] = d[k] if isinstance(d.get(k), list) else []
+    for k in ("naechste_pruefung", "faktor_seit", "sigma_seit"):
+        aus[k] = d[k] if isinstance(d.get(k), str) else None
+    return aus
+
+
+def mit_faktor(fit, bedarf):
+    """Korrekturfaktor der Entnahme; Netto-Einspeicherung (negativer Bedarf) bleibt unverändert."""
+    return bedarf * fit.get("faktor", 1.0) if bedarf > 0 else bedarf
 
 
 def d2s(d):
@@ -380,11 +414,11 @@ def simuliere(start, stock, kap, i_tag, tmap, bis, fit, cap, basis=15.0, extra=0
         f = stock / kap * 100
         einsp = 0.0
         if netto:
-            bedarf = fit["a"] + fit["b"] * hdd(tmap(d), basis) + (extra_fn(d) if extra_fn else 0.0) + extra
+            bedarf = mit_faktor(fit, fit["a"] + fit["b"] * hdd(tmap(d), basis) + (extra_fn(d) if extra_fn else 0.0)) + extra
             if bedarf < 0.0:
                 einsp, bedarf = -bedarf, 0.0
         else:
-            bedarf = max(0.0, max(0.0, fit["a"] + fit["b"] * hdd(tmap(d), basis) + (extra_fn(d) if extra_fn else 0.0)) + extra)
+            bedarf = max(0.0, mit_faktor(fit, max(0.0, fit["a"] + fit["b"] * hdd(tmap(d), basis) + (extra_fn(d) if extra_fn else 0.0))) + extra)
         c = cap(f)
         w = min(bedarf, c)
         if bedarf > c + 1e-9:
@@ -447,7 +481,7 @@ def rueckrechnung(hist, temp, fit, cap, basis=15.0, extra_fn=None):
     return out
 
 
-def rueckrechnung_lowo(hist, temp, strom, basis=15.0, netto=True, stichtage=((11, 1), (12, 1), (1, 1), (2, 1)), horizonte=(7, 14, 30, 60, 90)):
+def rueckrechnung_lowo(hist, temp, strom, basis=15.0, netto=True, stichtage=((11, 1), (12, 1), (1, 1), (2, 1)), horizonte=(7, 14, 30, 60, 90), faktor=1.0):
     """Ehrliche Rückrechnung: je Winter wird das Modell ohne diesen Winter angepasst (auch Klima und Leistungsgrenze).
 
     Stichtage 1.11., 1.12., 1.1., 1.2.; Fehler nach 7 bis 90 Tagen und am 1.4. in Prozentpunkten, einmal mit den echten
@@ -472,7 +506,7 @@ def rueckrechnung_lowo(hist, temp, strom, basis=15.0, netto=True, stichtage=((11
         normal = klima({t: v for t, v in temp.items() if wj[t] != W}, 9999)
         wclim = klima({t: v[0] for t, v in wind.items() if wj[t] != W}, 9999)
         rclim = klima({t: v[1] for t, v in wind.items() if wj[t] != W}, 9999)
-        fit = {"a": f2["a"], "b": f2["b"]}
+        fit = {"a": f2["a"], "b": f2["b"], "faktor": faktor}
         if netto:
             fit["netto"] = True
         for mo, ta in stichtage:
@@ -503,7 +537,7 @@ def rueckrechnung_lowo(hist, temp, strom, basis=15.0, netto=True, stichtage=((11
                         z += f2["jan"] * hochwinter(d)
                     return z
                 nt, nf, nm = (14, 0.5, 4) if netto else (7, 1.0, 4)
-                nach, _ = nachfuehrung(hist, S - timedelta(days=1), lambda dd, tm=tm, rest=rest: fit["a"] + fit["b"] * hdd(tm(dd), basis) + rest(dd), nt, nf, nm, netto)
+                nach, _ = nachfuehrung(hist, S - timedelta(days=1), lambda dd, tm=tm, rest=rest: mit_faktor(fit, fit["a"] + fit["b"] * hdd(tm(dd), basis) + rest(dd)), nt, nf, nm, netto)
                 i7 = 0.0
                 if not netto:
                     l7 = [hist[d2s(S - timedelta(days=k))]["i"] for k in range(1, 8) if d2s(S - timedelta(days=k)) in hist]
@@ -820,6 +854,8 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
     if not (verstr.get("aktiv") and modell2 and fit.get("netto")):
         neu_aktiv = False
     i_sim = 0.0 if neu_aktiv else i_tag  # Netto-Modell: Einspeicherung steckt schon im Modell
+    kal = lade_kalibrierung()
+    fit = dict(fit, faktor=kal["faktor"])
     # Nachführung: Weicht die tatsächliche Entnahme der letzten Tage vom Modell ab, wird die Abweichung auf die Vorschau übertragen (klingt über 4 Wochen ab)
     # Altmodell: 7 Tage, volles Gewicht. Netto-Modell: 14 Tage, halbes Gewicht (ruhiger, in der Rückrechnung besser).
     nach_wert, nach_n = 0.0, 0
@@ -834,7 +870,7 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
                 w_a = strom["wind"].get(d2s(dd))
                 return (w_a[0], w_a[1]) if w_a else modell2["wetter_tag"](dd)
             fn_v = modell2["rest_fn"](t_verg, w_verg)
-            nach_wert, nach_n = nachfuehrung(hist, start_tag, lambda dd: fit["a"] + fit["b"] * hdd(t_verg(dd), basis) + fn_v(dd), nach_tage, nach_faktor, 7, True)
+            nach_wert, nach_n = nachfuehrung(hist, start_tag, lambda dd: mit_faktor(fit, fit["a"] + fit["b"] * hdd(t_verg(dd), basis) + fn_v(dd)), nach_tage, nach_faktor, 7, True)
         except Exception:  # noqa: BLE001
             nach_wert, nach_n = 0.0, 0
     if extra_fn_fuer and verstr.get("aktiv") and modell2:
@@ -848,7 +884,7 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
                 dd = start_tag - timedelta(days=k)
                 sd = d2s(dd)
                 if sd in hist and sd in fc:
-                    pred = max(0.0, fit["a"] + fit["b"] * hdd(tm0(dd), basis) + fn0(dd))
+                    pred = max(0.0, mit_faktor(fit, fit["a"] + fit["b"] * hdd(tm0(dd), basis) + fn0(dd)))
                     res_l.append(hist[sd]["w"] - pred)
             if len(res_l) >= 4:
                 nach_wert, nach_n = sum(res_l) / len(res_l), len(res_l)
@@ -1210,7 +1246,7 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
                          "kaeltester": noetig(sortiert[0]["_tm"], sortiert[0]["_wf"], ziel_pct), "kaeltester_name": sortiert[0]["winter"]}
                 spar.append(zeile)
             # Unsicherheitsband: Wetterläufe plus Modellfehler (wächst mit dem Horizont), je zweiter Tag
-            sig = SIGMA_NEU if neu_aktiv else SIGMA_ALT
+            sig = kal["sigma_neu"] if neu_aktiv else kal["sigma_alt"]
             zq = (-1.645, -1.036, -0.674, -0.385, -0.126, 0.126, 0.385, 0.674, 1.036, 1.645)
             tage_b = [t for t, _ in lj[0]["_v"]]
 
@@ -1226,6 +1262,8 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
                 b90.append(q90)
             band = {"tage": btage, "p10": b10, "p50": b50, "p90": b90, "sigma_pp_je_tag": sig, "wetterjahre": n,
                     "von": lj[0]["winter"], "bis": lj[-1]["winter"]}
+            # Bandwerte nach 3/7/14/30 Tagen, damit die Prüfschleife sie später mit dem Ist vergleichen kann
+            band["horizonte"] = {str(h): dict(zip(("p10", "p50", "p90"), quantile_tag(h - 1))) for h in (3, 7, 14, 30) if h <= len(tage_b)}
             if cfg["ziel"]["datum"] in tage_b:
                 q = quantile_tag(tage_b.index(cfg["ziel"]["datum"]))
                 band["ziel"] = {"datum": cfg["ziel"]["datum"], "p10": q[0], "p50": q[1], "p90": q[2]}
@@ -1320,7 +1358,7 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
     except Exception as e:  # noqa: BLE001
         ampel = {"stufe": None, "grund": f"nicht berechenbar ({type(e).__name__})"}
     modell_info = {"variante": "netto" if neu_aktiv else "alt", "umschaltung": "1.12. bis 31.3. Netto-Modell, sonst bisheriges Modell",
-                   "nachfuehrung_tage": nach_tage if nach_n else 0, "nachfuehrung_faktor": nach_faktor, "sigma_pp_je_tag": SIGMA_NEU if neu_aktiv else SIGMA_ALT}
+                   "nachfuehrung_tage": nach_tage if nach_n else 0, "nachfuehrung_faktor": nach_faktor, "sigma_pp_je_tag": kal["sigma_neu"] if neu_aktiv else kal["sigma_alt"], "entnahme_faktor": kal["faktor"]}
     kontext = {"fit": fit, "tmaps": tmaps, "start": start_sim, "bis": bis, "basis": basis}
     ergebnis = {
         "ausgangslage": {"gastag": stand_tag, "fuellstand_prozent": round(r0["full"], 1), "gas_twh": round(r0["twh"], 1), "kapazitaet_twh": round(r0["kap"], 1),

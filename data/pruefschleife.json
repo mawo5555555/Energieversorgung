@@ -1,0 +1,91 @@
+{
+ "stand": "2026-12-09T21:54:31Z",
+ "datum": "2026-12-09",
+ "einheit": "Prozentpunkte Füllstand, Vorhersage minus Ist (plus = zu optimistisch)",
+ "alle": {
+  "3": {
+   "n": 26,
+   "mae": 0.32,
+   "bias": -0.0,
+   "unabhaengig": 9,
+   "trefferquote": null,
+   "treffer_n": 0
+  },
+  "7": {
+   "n": 22,
+   "mae": 0.59,
+   "bias": -0.1,
+   "unabhaengig": 4,
+   "trefferquote": null,
+   "treffer_n": 0
+  },
+  "14": {
+   "n": 15,
+   "mae": 0.86,
+   "bias": 0.01,
+   "unabhaengig": 2,
+   "trefferquote": null,
+   "treffer_n": 0
+  },
+  "30": {
+   "n": 0,
+   "mae": null,
+   "bias": null,
+   "unabhaengig": 0,
+   "trefferquote": null,
+   "treffer_n": 0
+  }
+ },
+ "seit_modell_11": {
+  "3": {
+   "n": 0,
+   "mae": null,
+   "bias": null,
+   "unabhaengig": 0,
+   "trefferquote": null,
+   "treffer_n": 0
+  },
+  "7": {
+   "n": 0,
+   "mae": null,
+   "bias": null,
+   "unabhaengig": 0,
+   "trefferquote": null,
+   "treffer_n": 0
+  },
+  "14": {
+   "n": 0,
+   "mae": null,
+   "bias": null,
+   "unabhaengig": 0,
+   "trefferquote": null,
+   "treffer_n": 0
+  },
+  "30": {
+   "n": 0,
+   "mae": null,
+   "bias": null,
+   "unabhaengig": 0,
+   "trefferquote": null,
+   "treffer_n": 0
+  }
+ },
+ "band": {
+  "trefferquote": null,
+  "n": 0,
+  "soll": 0.8
+ },
+ "unabhaengig": 0,
+ "noetig": 14,
+ "naechste_pruefung": "2026-12-23",
+ "verlauf": [
+  {
+   "datum": "2026-12-09",
+   "mae3": null,
+   "mae7": null,
+   "bias7": null,
+   "trefferquote": null,
+   "n": 0
+  }
+ ]
+}
