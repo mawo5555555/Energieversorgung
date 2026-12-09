@@ -1,22 +1,18 @@
 {
- "stand": "2026-12-09T02:33:53Z",
+ "stand": "2026-12-09T16:32:42Z",
  "rhein": {
   "pegel_cm": 75.0,
   "zustand": "normal",
   "min_30t": 11.0,
   "max_30t": 242.0,
-  "zeit": "2026-12-09T03:30:00+01:00",
+  "zeit": "2026-12-09T17:30:00+01:00",
   "quelle": "Pegelonline (WSV), Pegel Kaub"
  },
  "industrie": {
-  "monat": "2026-09",
-  "index": 92.2,
-  "vorjahr": 91.4,
+  "monat": "2026-10",
+  "index": 89.4,
+  "vorjahr": 91.8,
   "verlauf": [
-   [
-    "2025-10",
-    91.8
-   ],
    [
     "2025-11",
     92.7
@@ -59,7 +55,11 @@
    ],
    [
     "2026-09",
-    92.2
+    92.4
+   ],
+   [
+    "2026-10",
+    89.4
    ]
   ],
   "quelle": "Eurostat, Produktion im produzierenden Gewerbe (saisonbereinigt, 2021=100)"
@@ -67,27 +67,27 @@
  "nachbarn_wetter": [
   {
    "land": "Frankreich",
-   "temp_naechste_7": 10.1,
+   "temp_naechste_7": 10.0,
    "temp_letzte_7": 5.0
   },
   {
    "land": "Polen",
-   "temp_naechste_7": -0.7,
+   "temp_naechste_7": -0.9,
    "temp_letzte_7": 0.0
   },
   {
    "land": "Niederlande",
-   "temp_naechste_7": 7.3,
+   "temp_naechste_7": 7.9,
    "temp_letzte_7": 7.4
   },
   {
    "land": "Österreich",
-   "temp_naechste_7": 4.1,
+   "temp_naechste_7": 4.6,
    "temp_letzte_7": -2.0
   },
   {
    "land": "Italien",
-   "temp_naechste_7": 7.6,
+   "temp_naechste_7": 7.5,
    "temp_letzte_7": 4.5
   }
  ]
