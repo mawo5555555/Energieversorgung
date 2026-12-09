@@ -55,6 +55,34 @@ def stamp():
     return NOW.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def write_tage(name, kopf, tage):
+    """Schreibt eine Tagesreihe platzsparend: eine Zeile je Tag (bleibt in Git gut vergleichbar)."""
+    os.makedirs(DATA, exist_ok=True)
+    teile = [json.dumps(k, ensure_ascii=False) + ": " + json.dumps(v, ensure_ascii=False, separators=(",", ":")) for k, v in kopf.items()]
+    zeilen = ",\n".join(f'  "{t}": ' + json.dumps(tage[t], separators=(",", ":")) for t in sorted(tage))
+    with open(os.path.join(DATA, name), "w", encoding="utf-8") as f:
+        f.write("{\n " + ",\n ".join(teile) + ',\n "tage": {\n' + zeilen + "\n }\n}\n")
+
+
+def merke_nettoimport(quelle, werte, beschreibung):
+    """Hält Tageswerte des Nettoimports (GWh/Tag) dauerhaft fest; vorhandene Tage anderer Quellen bleiben erhalten."""
+    try:
+        alt = read("nettoimport_historie.json", {}) or {}
+        tage = alt.get("tage", {})
+        idx = {"entsog": 0, "bnetza": 1}[quelle]
+        for t, v in werte.items():
+            if v is None:
+                continue
+            z = tage.get(t) or [None, None]
+            z[idx] = round(float(v), 1)
+            tage[t] = z
+        quellen = alt.get("quellen", {})
+        quellen[quelle] = beschreibung
+        write_tage("nettoimport_historie.json", {"stand": stamp(), "einheit": "GWh pro Tag", "spalten": ["entsog", "bnetza"], "quellen": quellen}, tage)
+    except Exception as e:  # noqa: BLE001
+        print("FEHL nettoimport_historie", e, file=sys.stderr)
+
+
 def keep_on_error(name, fn):
     """Führt eine Quelle aus; bei Fehler bleibt der alte Stand, nur "fehler" wird gesetzt."""
     try:
@@ -979,6 +1007,7 @@ def auslandseinfluss():
             n += e - a
         lng = sum(best.get((p, "entry", t), 0) for pts in cfg["lng"].values() for p in pts) / 1e6
         netto[t] = n + lng
+    merke_nettoimport("entsog", netto, "ENTSOG Transparency Platform: Pipeline netto (Einspeisung minus Ausfuhr) plus LNG, nur Tage mit vollständigen Hauptpunkten")
     tempde = read("temp_historie.json", {}).get("tage", {})
     nb = nachbarn_temp_historie()
     X, y, zeilen = [], [], {}
@@ -1142,12 +1171,20 @@ def gas_vorausschau():
     old = read("gas_vorausschau.json", {})
     try:
         alt = datetime.strptime(old["stand"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-        if NOW - alt < timedelta(hours=5) and old.get("szenarien") and old.get("einspeicherung") and old.get("importausfall") and "abweichung_letzte_tage_gwh" in (old.get("verstromung") or {}) and old.get("modell_version") == 10 and read("gas_preisanalyse.json", {}).get("jahre") and read("gas_umfeld_vorausschau.json", {}).get("anlagen") and not old.get("fehler"):
+        if NOW - alt < timedelta(hours=5) and old.get("szenarien") and old.get("einspeicherung") and old.get("importausfall") and "abweichung_letzte_tage_gwh" in (old.get("verstromung") or {}) and old.get("modell_version") == 11 and read("gas_preisanalyse.json", {}).get("jahre") and read("gas_umfeld_vorausschau.json", {}).get("anlagen") and not old.get("fehler"):
             return None  # aufwendig (Historie seit 2018), deshalb nur alle paar Stunden
     except (KeyError, ValueError):
         pass
     import modell
     hist = agsi_de_historie(key)
+    # Tageshistorie dauerhaft festhalten (für Rückrechnungen ohne Schlüssel); Fehler hier dürfen die Vorausschau nicht stoppen
+    try:
+        if len(hist) > 1000:
+            write_tage("agsi_historie.json", {"stand": stamp(), "quelle": "GIE AGSI+ (agsi.gie.eu), Deutschland gesamt",
+                                              "spalten": ["full_prozent", "injection_gwh", "withdrawal_gwh", "gasInStorage_twh", "workingGasVolume_twh"]},
+                       {t: [round(r["full"], 2), round(r["i"], 1), round(r["w"], 1), round(r["twh"], 3), round(r["kap"], 3)] for t, r in hist.items()})
+    except Exception as e:  # noqa: BLE001
+        print("FEHL agsi_historie", e, file=sys.stderr)
     temp = temp_historie()
     pipe, lng = read("gas_pipeline.json", {}), read("gas_lng.json", {})
     ausl = read("auslandseinfluss.json", {})
@@ -1190,7 +1227,15 @@ def gas_vorausschau():
                                    "kaelte_ausland_gwh": (-ausl["effekt_kaltwelle_gwh"] if ausl.get("effekt_kaltwelle_gwh") and ausl["effekt_kaltwelle_gwh"] < 0 else None),
                                    "kaelte_ausland_beleg": bool(ausl.get("belegt"))}, strom_daten, extrem_daten)
     res["stand"] = stamp()
-    res["modell_version"] = 10
+    res["modell_version"] = 11
+    # Ehrliche Rückrechnung (ohne den jeweiligen Testwinter angepasst) für die 14-tägige Modellprüfung
+    try:
+        if strom_daten.get("gas_mwh") and strom_daten.get("wind"):
+            res["rueckrechnung_lowo"] = {"netto": modell.rueckrechnung_lowo(hist, temp, strom_daten, ctx["basis"], True),
+                                         "alt": modell.rueckrechnung_lowo(hist, temp, strom_daten, ctx["basis"], False),
+                                         "hinweis": "Je Winter ohne diesen Winter angepasst. Stichtage 1.11., 1.12., 1.1., 1.2.; Schlüssel = Tage Horizont bzw. 1. April."}
+    except Exception as e:  # noqa: BLE001
+        res["rueckrechnung_lowo"] = {"fehler": f"{type(e).__name__}: {e}"[:200]}
     # Verlauf der Prognose festhalten, damit sichtbar wird, wie sie sich mit dem tatsächlichen Verlauf ändert
     try:
         pv = read("prognose_verlauf.json", {"eintraege": []}).get("eintraege", [])
@@ -1393,6 +1438,7 @@ def bnetza_gas():
         if d in xe and d in xf and imp["Deutschland Import"][k] is not None and exp["Deutschland Exporte"][xe.index(d)] is not None:
             verlauf.append([tag_von(d), round(imp["Deutschland Import"][k] - exp["Deutschland Exporte"][xe.index(d)] + (foe["Produktion"][xf.index(d)] or 0))])
     out["verlauf_netto"] = verlauf
+    merke_nettoimport("bnetza", {t: v for t, v in verlauf}, "Bundesnetzagentur: Import minus Export plus Förderung (Tageswerte aus den Grafiken)")
     # Verbrauch (Wochenmittel in GWh/Tag): laufendes Jahr gegen 2025, 2024 und Mittel/Minimum/Maximum 2018 bis 2021
     ver = {}
     for k in ("gesamt_w", "industrie_w", "haushalt_w", "temp_w"):

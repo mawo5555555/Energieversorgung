@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Energie Brandenburg v1.0.0</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
+<meta name="description" content="Wie lange reicht das Gas? Gasspeicher Deutschland und Brandenburg mit Ampel, Szenarien, Strom, Preisen und Netzfrequenz.">
+<meta name="theme-color" content="#07090c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Energie">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="app.css?v=1.0.0">
+</head>
+<body class="scope-de">
+<header class="kopf">
+  <div class="kopf-zeile">
+    <h1>Energie <span class="version" id="version">v1.0.0</span></h1>
+    <button type="button" class="stand-pille warte" id="stand-pille" aria-label="Datenstand, tippen zum Neuladen"><i></i><span>lädt …</span></button>
+    <div class="ebene" role="group" aria-label="Ansicht">
+      <button type="button" data-ansicht="de" aria-pressed="true" aria-label="Deutschland"><span class="lang">Deutschland</span><span class="kurz">DE</span></button>
+      <button type="button" data-ansicht="bb" aria-pressed="false" aria-label="Brandenburg"><span class="lang">Brandenburg</span><span class="kurz">BB</span></button>
+    </div>
+  </div>
+</header>
+
+<div class="hw neu-version" id="neu-version" hidden role="status"><span class="hw-t">Neue Version geladen.</span><button type="button" class="knopf" id="neu-laden">Neu laden</button></div>
+
+<main id="inhalt">
+  <section class="seite" id="s-lage" data-s="lage"></section>
+  <section class="seite" id="s-gas" data-s="gas" hidden></section>
+  <section class="seite" id="s-strom" data-s="strom" hidden></section>
+  <section class="seite" id="s-preise" data-s="preise" hidden></section>
+  <section class="seite" id="s-mehr" data-s="mehr" hidden></section>
+  <noscript><p class="leer">Diese App braucht JavaScript.</p></noscript>
+</main>
+
+<!-- Vorrat: alle Detail-Kacheln der alten Seite; werden in Seiten oder Sheets gehängt -->
+<div id="vorrat" hidden></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-titel" inert>
+  <div class="sheet-kopf">
+    <button type="button" class="sheet-zurueck" id="sheet-zu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button>
+    <h2 id="sheet-titel"></h2>
+  </div>
+  <div class="sheet-inhalt" id="sheet-inhalt"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<nav class="leiste" id="leiste" aria-label="Bereiche">
+  <span class="zeiger" id="zeiger" aria-hidden="true"></span>
+  <button type="button" data-s="lage"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.4"/><path d="M4 19h16"/></svg>Lage</button>
+  <button type="button" data-s="gas"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 .8 1.5 1.5 2 2.5 2.2C11 8 11 5.5 12 3z"/></svg>Gas</button>
+  <button type="button" data-s="strom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 13.5h6L10 22l9-12.5h-6.5z"/></svg>Strom</button>
+  <button type="button" data-s="preise"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>Preise</button>
+  <button type="button" data-s="mehr"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>Mehr</button>
+</nav>
+
+<script src="legacy-render.js?v=1.0.0"></script>
+<script src="app.js?v=1.0.0"></script>
+<!-- tv-nav.js liegt im Repo-Wurzelordner (unverändert); beim Umzug von app/ in die Wurzel Pfad auf "tv-nav.js" ändern -->
+<script src="../tv-nav.js?v=2"></script>
+</body>
+</html>

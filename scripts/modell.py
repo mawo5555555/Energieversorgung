@@ -8,7 +8,11 @@ niedrigem Füllstand sinken. Dafür gibt es zwei Varianten:
 Die zweite Variante ist eine Annahme, die sich an Beobachtungen anlehnt, aber nicht aus ihnen bewiesen werden kann.
 Reine Standardbibliothek.
 """
+import math
 from datetime import date, datetime, timedelta
+
+# Ab 1.12. (bis Ende März) gilt das Netto-Modell, davor das bisherige Modell (Rückrechnung: nur ab Dezember belegt besser).
+SIGMA_NEU, SIGMA_ALT = 0.08, 0.11  # Modellfehler in Prozentpunkten je Tag Horizont (aus der Rückrechnung)
 
 
 def d2s(d):
@@ -175,6 +179,63 @@ def mean_hdd_lag(temp_fn, d, basis):
     return sum(v) / 2.0
 
 
+def winterjahr(d):
+    """Jahr, in dem der Winter beginnt (Juli bis Juni)."""
+    return d.year if d.month >= 7 else d.year - 1
+
+
+def hochwinter(d):
+    """Glocke um Mitte Januar (Tag 76 seit 1.11., Breite 25 Tage): im Hochwinter wird mehr entnommen, als Kälte und Kalender erklären."""
+    return math.exp(-(((d - date(winterjahr(d), 11, 1)).days - 76) / 25.0) ** 2)
+
+
+def neues_modell_aktiv(tag):
+    """Datumsumschaltung: Netto-Modell für Stichtage vom 1.12. bis 31.3."""
+    return tag.month in (12, 1, 2, 3)
+
+
+def fit_netto(hist, temp, wind, gas_mwh, eta, basis):
+    """Netto-Abfluss (Entnahme minus Einspeicherung) ~ Kälte + Nachwirkung + Wind + Gaskraftwerke + Kalender + Hochwinter.
+
+    Nov-Mär, alle Füllstände, alle Winter gleich gewichtet, nicht bei 0 abgeschnitten.
+    """
+    X, y = [], []
+    for t, r in hist.items():
+        m = int(t[5:7])
+        if not ((m >= 11 or m <= 3) and t in temp and t in wind and t in gas_mwh):
+            continue
+        d = s2d(t)
+        t1, t2 = d2s(d - timedelta(days=1)), d2s(d - timedelta(days=2))
+        if t1 not in temp or t2 not in temp:
+            continue
+        sat, sun, hol = kalender(d)
+        lag = (hdd(temp[t1], basis) + hdd(temp[t2], basis)) / 2.0
+        X.append([1.0, hdd(temp[t], basis), lag, wind[t][0], gas_mwh[t] / 1000.0 / eta, sat, sun, hol, hochwinter(d)])
+        y.append(r["w"] - r["i"])
+    if len(y) < 150:
+        raise ValueError("zu wenig Daten")
+    coef, r2 = ols(X, y)
+    return {"a": coef[0], "b": coef[1], "lag": coef[2], "wind": coef[3], "e": coef[4], "sat": coef[5], "sun": coef[6], "hol": coef[7], "jan": coef[8],
+            "ttf": None, "r2": r2, "n": len(y), "netto": True}
+
+
+def nachfuehrung(hist, start_tag, pred_fn, tage, faktor, mindestens, netto):
+    """Mittlere Abweichung Ist minus Modell der letzten Tage, mit Faktor gedämpft. Gibt (Wert, Anzahl Tage) zurück."""
+    res = []
+    for k in range(0, tage):
+        dd = start_tag - timedelta(days=k)
+        sd = d2s(dd)
+        if sd in hist:
+            p = pred_fn(dd)
+            if p is None:
+                continue
+            ist = hist[sd]["w"] - (hist[sd]["i"] if netto else 0.0)
+            res.append(ist - (p if netto else max(0.0, p)))
+    if len(res) >= mindestens:
+        return faktor * sum(res) / len(res), len(res)
+    return 0.0, 0
+
+
 def fit_strom_voll(gas_mwh, temp, wind, kohle, preis, basis, eta):
     """Gas-Stromerzeugung (GWh Strom/Tag) ~ Kälte + Wind + Sonne + Kohlestrom + Strompreis + Kalender, Heizperiode Okt-Mär."""
     X, y = [], []
@@ -213,8 +274,11 @@ def gas_strom_voll(fv, T, wind, rad, kohle_el, preis, d, basis):
     return max(0.0, el) / fv["eta"]
 
 
-def fit_entnahme_voll(hist, temp, wind, gas_mwh, ttf, eta, basis, jahr_jetzt):
-    """Entnahme ~ Kälte + Kältenachwirkung + Wind + Gaskraftwerke + Kalender + Gaspreis, gewichtet nach Aktualität."""
+def fit_entnahme_voll(hist, temp, wind, gas_mwh, ttf, eta, basis, winter_jetzt):
+    """Entnahme ~ Kälte + Kältenachwirkung + Wind + Gaskraftwerke + Kalender + Gaspreis, gewichtet nach Aktualität.
+
+    winter_jetzt: Startjahr des laufenden Winters. Gewicht 0,7 je Winter zurück (ein ganzer Winter zählt gleich).
+    """
     X, y, w = [], [], []
     for t, r in hist.items():
         m = int(t[5:7])
@@ -234,7 +298,7 @@ def fit_entnahme_voll(hist, temp, wind, gas_mwh, ttf, eta, basis, jahr_jetzt):
             row.append(sum(vals) / len(vals))
         X.append(row)
         y.append(r["w"])
-        w.append(0.7 ** max(0, jahr_jetzt - d.year - (0 if m >= 11 else 1)))
+        w.append(0.7 ** max(0, winter_jetzt - winterjahr(d)))
     if len(y) < 150:
         raise ValueError("zu wenig Daten")
     coef, r2 = wols(X, y, w)
@@ -303,7 +367,10 @@ def simuliere(start, stock, kap, i_tag, tmap, bis, fit, cap, basis=15.0, extra=0
     """Tagesweise Simulation. tmap(datum) -> Temperatur. extra = zusätzlicher Entnahmebedarf je Tag (GWh), z. B. bei Importausfall.
 
     Fehlmenge = Bedarf, den die Speicher nicht liefern können (wegen Leistungsgrenze oder weil sie leer sind).
+    fit["netto"] = True: Das Modell liefert den Netto-Abfluss. Negative Werte sind Netto-Einspeicherung, i_tag ist dann nur
+    eine zusätzliche Einspeicherung (sonst 0).
     """
+    netto = bool(fit.get("netto"))
     verlauf, ungedeckt, engpass = [], 0.0, 0
     erreicht = {}
     erster_engpass = None
@@ -311,7 +378,13 @@ def simuliere(start, stock, kap, i_tag, tmap, bis, fit, cap, basis=15.0, extra=0
     d = start
     while d <= bis:
         f = stock / kap * 100
-        bedarf = max(0.0, max(0.0, fit["a"] + fit["b"] * hdd(tmap(d), basis) + (extra_fn(d) if extra_fn else 0.0)) + extra)
+        einsp = 0.0
+        if netto:
+            bedarf = fit["a"] + fit["b"] * hdd(tmap(d), basis) + (extra_fn(d) if extra_fn else 0.0) + extra
+            if bedarf < 0.0:
+                einsp, bedarf = -bedarf, 0.0
+        else:
+            bedarf = max(0.0, max(0.0, fit["a"] + fit["b"] * hdd(tmap(d), basis) + (extra_fn(d) if extra_fn else 0.0)) + extra)
         c = cap(f)
         w = min(bedarf, c)
         if bedarf > c + 1e-9:
@@ -319,7 +392,7 @@ def simuliere(start, stock, kap, i_tag, tmap, bis, fit, cap, basis=15.0, extra=0
             if erster_engpass is None:
                 erster_engpass = d2s(d)
             ungedeckt += (bedarf - c) / 1000.0
-        zu = i_tag if f < 99.5 else 0.0
+        zu = (i_tag + einsp) if f < 99.5 else 0.0
         verfuegbar = stock * 1000.0 + zu
         w_eff = min(w, verfuegbar)
         fehl = bedarf - w_eff
@@ -352,7 +425,7 @@ def wert_am(verlauf, tag):
 def rueckrechnung(hist, temp, fit, cap, basis=15.0, extra_fn=None):
     """Prüft das Modell an vergangenen Wintern: Start 12.11. mit tatsächlicher Lage, echte Temperaturen, Ergebnis am 1.2. und 31.3."""
     out = []
-    for y in range(2018, 2026):
+    for y in range(2018, datetime.utcnow().year):
         start = date(y, 11, 12)
         t0 = d2s(start - timedelta(days=1))
         if t0 not in hist:
@@ -360,6 +433,8 @@ def rueckrechnung(hist, temp, fit, cap, basis=15.0, extra_fn=None):
         r = hist[t0]
         letzte = [hist[d2s(start - timedelta(days=k))]["i"] for k in range(1, 8) if d2s(start - timedelta(days=k)) in hist]
         i_tag = sum(letzte) / len(letzte) if letzte else 0.0
+        if fit.get("netto"):
+            i_tag = 0.0
         sim = simuliere(start, r["twh"], r["kap"], i_tag, lambda d: temp.get(d2s(d), 5.0), date(y + 1, 3, 31), fit, cap, basis, 0.0, extra_fn)
         feb, mrz = d2s(date(y + 1, 2, 1)), d2s(date(y + 1, 3, 31))
         if feb in hist and mrz in hist:
@@ -370,6 +445,89 @@ def rueckrechnung(hist, temp, fit, cap, basis=15.0, extra_fn=None):
         o["fehler_1_feb"] = round(o["modell_1_feb"] - o["ist_1_feb"], 1)
         o["fehler_31_maerz"] = round(o["modell_31_maerz"] - o["ist_31_maerz"], 1)
     return out
+
+
+def rueckrechnung_lowo(hist, temp, strom, basis=15.0, netto=True, stichtage=((11, 1), (12, 1), (1, 1), (2, 1)), horizonte=(7, 14, 30, 60, 90)):
+    """Ehrliche Rückrechnung: je Winter wird das Modell ohne diesen Winter angepasst (auch Klima und Leistungsgrenze).
+
+    Stichtage 1.11., 1.12., 1.1., 1.2.; Fehler nach 7 bis 90 Tagen und am 1.4. in Prozentpunkten, einmal mit den echten
+    Temperaturen ("echt") und einmal mit 14 Tagen echtem Wetter und danach Klima ("vorhersage14", nahe am Betrieb).
+    netto=True prüft das Netto-Modell (ab 1.12. im Einsatz), netto=False das bisherige Modell.
+    """
+    eta = strom.get("eta", 0.5)
+    wind, gas = strom["wind"], strom["gas_mwh"]
+    wj = {t: winterjahr(s2d(t)) for t in set(hist) | set(temp) | set(gas) | set(wind)}
+    letzter = min(max(hist), max(temp), max(wind))
+    fehler = {"echt": {}, "vorhersage14": {}}
+    je_stichtag = {}
+    winter_n = set()
+    for W in sorted({wj[t] for t in hist}):
+        tr = {t: r for t, r in hist.items() if wj[t] != W}
+        try:
+            fv = fit_strom_voll({t: v for t, v in gas.items() if wj[t] != W}, temp, wind, None, None, basis, eta)
+            f2 = fit_netto(tr, temp, wind, gas, eta, basis) if netto else fit_entnahme_voll(tr, temp, wind, gas, None, eta, basis, W)
+            cap = cap_fn("konstant", cap_hoch(tr), None)
+        except (ValueError, IndexError):
+            continue
+        normal = klima({t: v for t, v in temp.items() if wj[t] != W}, 9999)
+        wclim = klima({t: v[0] for t, v in wind.items() if wj[t] != W}, 9999)
+        rclim = klima({t: v[1] for t, v in wind.items() if wj[t] != W}, 9999)
+        fit = {"a": f2["a"], "b": f2["b"]}
+        if netto:
+            fit["netto"] = True
+        for mo, ta in stichtage:
+            S = date(W if mo >= 7 else W + 1, mo, ta)
+            s0 = d2s(S - timedelta(days=1))
+            if s0 not in hist or d2s(S - timedelta(days=8)) not in hist or d2s(S + timedelta(days=6)) > letzter:
+                continue
+            ziel = date(W + 1, 4, 1)
+            bis = min(ziel, s2d(letzter))
+            r = hist[s0]
+            for modus in ("echt", "vorhersage14"):
+                def bekannt(d, modus=modus, S=S):
+                    return d2s(d) in temp and d2s(d) in wind and (modus == "echt" or (d - S).days < 14)
+
+                def tm(d, bekannt=bekannt):
+                    return temp[d2s(d)] if bekannt(d) else normal.get(d2s(d)[5:], 5.0)
+
+                def wf(d, bekannt=bekannt):
+                    sd = d2s(d)
+                    return (wind[sd][0], wind[sd][1]) if bekannt(d) else (wclim.get(sd[5:], 12.0), rclim.get(sd[5:], 3.0))
+
+                def rest(d, tm=tm, wf=wf):
+                    w_, r_ = wf(d)
+                    sat, sun, hol = kalender(d)
+                    z = f2["e"] * gas_strom_voll(fv, tm(d), w_, r_, None, None, d, basis) + f2["lag"] * mean_hdd_lag(tm, d, basis) + f2["wind"] * w_
+                    z += f2["sat"] * sat + f2["sun"] * sun + f2["hol"] * hol
+                    if f2.get("jan"):
+                        z += f2["jan"] * hochwinter(d)
+                    return z
+                nt, nf, nm = (14, 0.5, 4) if netto else (7, 1.0, 4)
+                nach, _ = nachfuehrung(hist, S - timedelta(days=1), lambda dd, tm=tm, rest=rest: fit["a"] + fit["b"] * hdd(tm(dd), basis) + rest(dd), nt, nf, nm, netto)
+                i7 = 0.0
+                if not netto:
+                    l7 = [hist[d2s(S - timedelta(days=k))]["i"] for k in range(1, 8) if d2s(S - timedelta(days=k)) in hist]
+                    i7 = sum(l7) / len(l7) if l7 else 0.0
+                sim = simuliere(S, r["twh"], r["kap"], i7, tm, bis, fit, cap, basis, 0.0,
+                                lambda d, S=S, nach=nach, rest=rest: rest(d) + nach * max(0.0, 1.0 - (d - S).days / 28.0))
+                pfad = dict(sim["verlauf"])
+                for h in horizonte:
+                    dd = d2s(S + timedelta(days=h - 1))
+                    if dd in hist and dd in pfad:
+                        fehler[modus].setdefault(str(h), []).append(pfad[dd] - hist[dd]["full"])
+                zs = d2s(ziel)
+                if zs in hist and zs in pfad:
+                    e_ = pfad[zs] - hist[zs]["full"]
+                    fehler[modus].setdefault("1_april", []).append(e_)
+                    if modus == "vorhersage14":
+                        je_stichtag.setdefault(f"{ta}.{mo}.", []).append(e_)
+                    winter_n.add(W)
+
+    def kenn(v):
+        return {"mae": round(sum(abs(x) for x in v) / len(v), 2), "bias": round(sum(v) / len(v), 2), "n": len(v)}
+    return {"modell": "netto" if netto else "alt", "einheit": "Prozentpunkte Füllstand, Vorhersage minus Ist",
+            "echt": {k: kenn(v) for k, v in fehler["echt"].items()}, "vorhersage14": {k: kenn(v) for k, v in fehler["vorhersage14"].items()},
+            "1_april_je_stichtag": {k: kenn(v) for k, v in je_stichtag.items()}, "winter": len(winter_n)}
 
 
 def mindest_einspeicherung(start, stock, kap, tmap, bis, fit, cap, basis, metrik, ziel, i_max=4000.0, extra_fn=None):
@@ -505,6 +663,8 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
     letzte = [hist[d2s(start_tag - timedelta(days=k))] for k in range(0, 7) if d2s(start_tag - timedelta(days=k)) in hist]
     i_tag = sum(x["i"] for x in letzte) / len(letzte)
     heute = datetime.utcnow().date()
+    wj_jetzt = winterjahr(heute)
+    neu_aktiv = neues_modell_aktiv(start_tag)  # Datumsumschaltung: ab 1.12. Netto-Modell
     normal = klima(temp, heute.year - 1)
     mittel, off_kalt, off_mild, _ = winter_abweichungen(temp)
     fc = {}
@@ -535,12 +695,12 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
             preis = strom.get("preis") if strom.get("preis") and len(strom["preis"]) > 500 else None
             ttf = strom.get("ttf") if strom.get("ttf") and len(strom["ttf"]) > 500 else None
             fv = fit_strom_voll(strom["gas_mwh"], temp, strom["wind"], kohle, preis, basis, eta)
-            fit2 = fit_entnahme_voll(hist, temp, strom["wind"], strom["gas_mwh"], ttf, eta, basis, heute.year)
+            fit2 = fit_entnahme_voll(hist, temp, strom["wind"], strom["gas_mwh"], ttf, eta, basis, wj_jetzt)
             ttf_geprueft = fit2["ttf"]
             ttf_verworfen = False
             if ttf is not None and fit2["ttf"] is not None and fit2["ttf"] >= 0:
                 # Ein höherer Preis kann nicht mehr Entnahme verursachen: Scheinzusammenhang (Krisenjahre), Term verwerfen
-                fit2 = fit_entnahme_voll(hist, temp, strom["wind"], strom["gas_mwh"], None, eta, basis, heute.year)
+                fit2 = fit_entnahme_voll(hist, temp, strom["wind"], strom["gas_mwh"], None, eta, basis, wj_jetzt)
                 ttf_verworfen = True
             wclim = klima({t: v[0] for t, v in strom["wind"].items()}, heute.year - 1)
             rclim = klima({t: v[1] for t, v in strom["wind"].items()}, heute.year - 1)
@@ -596,6 +756,8 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
                         zusatz = fit2["e"] * g_norm + min(fit2["e"], 1.0) * (g_fl - g_norm)
                     sat, sun, hol = kalender(d)
                     z = fit2["lag"] * mean_hdd_lag(tmap, d, basis) + fit2["wind"] * w_ + fit2["sat"] * sat + fit2["sun"] * sun + fit2["hol"] * hol
+                    if fit2.get("jan"):
+                        z += fit2["jan"] * hochwinter(d)
                     if fit2["ttf"] is not None and ttf_now is not None:
                         z += fit2["ttf"] * ttf_now
                     return z + zusatz
@@ -617,6 +779,18 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
                                     "kohle_gwh_je_gwh": round(fv["k_kohle"], 2) if fv["k_kohle"] is not None else None, "strompreis_gwh_je_euro": round(fv["k_preis"], 3) if fv["k_preis"] is not None else None},
                       "fit_entnahme": {"e": round(fit2["e"], 2), "r2_neu": round(fit2["r2"], 2), "r2_alt": round(fit["r2"], 2)},
                       "winter": {"mittel_gwh_gas": round(sum(gw) / len(gw)), "p95_gwh_gas": round(gw[int(0.95 * (len(gw) - 1))]), "max14_gwh_gas": round(mw14)}, "wind_p10_ms": round(wp10, 1)}
+            if aktiv and neu_aktiv:
+                # Netto-Modell (ab 1.12.): ersetzt die Entnahme-Schätzung; rest_fn greift über fit2 darauf zu
+                try:
+                    fit2n = fit_netto(hist, temp, strom["wind"], strom["gas_mwh"], eta, basis)
+                    if fit2n["b"] > 0:
+                        fit2 = fit2n
+                        ttf_verworfen = False
+                        verstr["fit_netto"] = {"r2": round(fit2n["r2"], 2), "n": fit2n["n"], "hochwinter_gwh": round(fit2n["jan"]), "e": round(fit2n["e"], 2)}
+                    else:
+                        neu_aktiv = False
+                except ValueError:
+                    neu_aktiv = False
             letzter_tag = max(strom["gas_mwh"])
             verstr["aktuell"] = {"tag": letzter_tag, "gas_mw": round(strom["gas_mwh"][letzter_tag] / 24.0), "gas_gwh_tag": round(strom["gas_mwh"][letzter_tag] / 1000.0 / eta)}
             verstr["abweichung_letzte_tage_gwh"] = round(bias_gas)
@@ -631,6 +805,8 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
                        "fcw": fcw, "strom": strom}
             if aktiv:
                 fit = {"a": fit2["a"], "b": fit2["b"], "r2": fit2["r2"], "n": fit2["n"]}
+                if fit2.get("netto"):
+                    fit["netto"] = True
             else:
                 extra_fn_fuer = None
                 modell2 = None
@@ -641,10 +817,30 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
         extra_fn_fuer = None
         modell2 = None
 
-    # Nachführung: Weicht die tatsächliche Entnahme der letzten 7 Tage vom Modell ab, wird die Abweichung auf die Vorschau übertragen (klingt über 4 Wochen ab)
+    if not (verstr.get("aktiv") and modell2 and fit.get("netto")):
+        neu_aktiv = False
+    i_sim = 0.0 if neu_aktiv else i_tag  # Netto-Modell: Einspeicherung steckt schon im Modell
+    # Nachführung: Weicht die tatsächliche Entnahme der letzten Tage vom Modell ab, wird die Abweichung auf die Vorschau übertragen (klingt über 4 Wochen ab)
+    # Altmodell: 7 Tage, volles Gewicht. Netto-Modell: 14 Tage, halbes Gewicht (ruhiger, in der Rückrechnung besser).
     nach_wert, nach_n = 0.0, 0
+    nach_tage, nach_faktor = (14, 0.5) if neu_aktiv else (7, 1.0)
+    if extra_fn_fuer and verstr.get("aktiv") and modell2 and neu_aktiv:
+        try:
+            def t_verg(dd):
+                sd = d2s(dd)
+                return temp[sd] if sd in temp else fc.get(sd, normal.get(sd[5:], 5.0))
+
+            def w_verg(dd):
+                w_a = strom["wind"].get(d2s(dd))
+                return (w_a[0], w_a[1]) if w_a else modell2["wetter_tag"](dd)
+            fn_v = modell2["rest_fn"](t_verg, w_verg)
+            nach_wert, nach_n = nachfuehrung(hist, start_tag, lambda dd: fit["a"] + fit["b"] * hdd(t_verg(dd), basis) + fn_v(dd), nach_tage, nach_faktor, 7, True)
+        except Exception:  # noqa: BLE001
+            nach_wert, nach_n = 0.0, 0
     if extra_fn_fuer and verstr.get("aktiv") and modell2:
         try:
+            if neu_aktiv:
+                raise StopIteration  # Netto-Modell: schon oben berechnet, hier nur noch auf die Vorschau übertragen
             tm0 = tmap_fuer(0.0)
             fn0 = modell2["rest_fn"](tm0)
             res_l = []
@@ -656,6 +852,8 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
                     res_l.append(hist[sd]["w"] - pred)
             if len(res_l) >= 4:
                 nach_wert, nach_n = sum(res_l) / len(res_l), len(res_l)
+        except StopIteration:
+            pass
         except Exception:  # noqa: BLE001
             nach_wert, nach_n = 0.0, 0
         _basis_fn = extra_fn_fuer
@@ -667,13 +865,27 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
             _rest0 = modell2["rest_fn"]
             modell2["rest_fn"] = lambda tmap, wfun=None, flaute=False: (lambda f1: (lambda d: f1(d) + nach_wert * max(0.0, 1.0 - max(0, (d - heute).days) / 28.0)))(_rest0(tmap, wfun, flaute))
 
+    kalt_def = "kältester Winter seit 2018 (Mitteltemperatur Nov. bis März)"
+    if neu_aktiv:
+        try:
+            alle_t = dict(temp)
+            for tage_x in ((extrem or {}).get("winter") or {}).values():
+                alle_t.update(tage_x)
+            wm_alle = sorted(winter_abweichungen(alle_t)[3].values())
+            if len(wm_alle) >= 12:
+                off_kalt = min(off_kalt, wm_alle[int(round(0.1 * (len(wm_alle) - 1)))] - mittel)
+                kalt_def = f"unteres Zehntel der {len(wm_alle)} Winter seit 2009 (Mitteltemperatur Nov. bis März), gegen das Mittel seit 2018"
+        except Exception:  # noqa: BLE001
+            pass
     szen = {}
     tmaps = {}
     for name, off in (("mild", off_mild), ("normal", 0.0), ("kalt", off_kalt)):
         tmaps[name] = tmap_fuer(off)
         szen[name] = {"abweichung_c": round(off, 1)}
+        if name == "kalt":
+            szen[name]["definition"] = kalt_def
         for var in ("konstant", "faellt"):
-            sim = simuliere(start_tag + timedelta(days=1), r0["twh"], r0["kap"], i_tag, tmap_fuer(off), bis, fit, cap_fn(var, hoch, tief), basis, 0.0, extra_fn_fuer(tmap_fuer(off)) if extra_fn_fuer else None)
+            sim = simuliere(start_tag + timedelta(days=1), r0["twh"], r0["kap"], i_sim, tmap_fuer(off), bis, fit, cap_fn(var, hoch, tief), basis, 0.0, extra_fn_fuer(tmap_fuer(off)) if extra_fn_fuer else None)
             ziel_tag = cfg["ziel"]["datum"]
             szen[name][var] = {"verlauf": sim["verlauf"][::2], "fuellstand_ziel_tag": wert_am(sim["verlauf"], ziel_tag),
                                "fuellstand_ende": sim["verlauf"][-1][1], "erreicht": sim["erreicht"],
@@ -721,6 +933,8 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
                 vals = [ttf_h[d2s(d - timedelta(days=k))] for k in range(1, 31) if d2s(d - timedelta(days=k)) in ttf_h]
                 tt = sum(vals) / len(vals) if vals else None
             z = f2["e"] * g + f2["lag"] * lag + f2["wind"] * w_[0] + f2["sat"] * sat + f2["sun"] * sun + f2["hol"] * hol
+            if f2.get("jan"):
+                z += f2["jan"] * hochwinter(d)
             if f2["ttf"] is not None and tt is not None:
                 z += f2["ttf"] * tt
             return z
@@ -747,7 +961,7 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
         verstr["flaute"] = {"zeitraum": "11. bis 24. Januar", "zusatz_gwh_tag": round(extra_mittel)}
         eintrag_f = {"fall": "Windflaute und trübes Wetter, 14 Tage im Januar (Gaskraftwerke laufen mehr)", "gwh_tag": round(extra_mittel)}
         for name in ("normal", "kalt"):
-            sim = simuliere(start_sim, r0["twh"], r0["kap"], i_tag, tmaps[name], bis, fit, cap_fn("faellt", hoch, tief), basis, 0.0, extra_fn_fuer(tmaps[name], True))
+            sim = simuliere(start_sim, r0["twh"], r0["kap"], i_sim, tmaps[name], bis, fit, cap_fn("faellt", hoch, tief), basis, 0.0, extra_fn_fuer(tmaps[name], True))
             eintrag_f[name] = {"fuellstand_ziel_tag": wert_am(sim["verlauf"], ziel_tag), "fuellstand_ende": sim["verlauf"][-1][1], "erreicht": sim["erreicht"],
                                "fehl_twh": sim["fehl_twh"], "fehl_tage": sim["fehl_tage"], "fehl_erster": sim["fehl_erster"], "fehl_spitze_gwh": sim["fehl_spitze_gwh"]}
         empf.append(eintrag_f)
@@ -757,7 +971,7 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
     for text, anteil in (("5 % weniger Verbrauch", 0.05), ("10 % weniger Verbrauch", 0.10), ("17,6 % weniger Verbrauch (so viel wie 2022)", 0.176)):
         e_ = {"fall": text, "anteil": anteil, "gwh_tag": round(verbrauch_gwh * anteil)}
         for name in ("normal", "kalt"):
-            sim = simuliere(start_sim, r0["twh"], r0["kap"], i_tag, tmaps[name], bis, fit, cap_fn("faellt", hoch, tief), basis, -verbrauch_gwh * anteil, extra_fn_fuer(tmaps[name]) if extra_fn_fuer else None)
+            sim = simuliere(start_sim, r0["twh"], r0["kap"], i_sim, tmaps[name], bis, fit, cap_fn("faellt", hoch, tief), basis, -verbrauch_gwh * anteil, extra_fn_fuer(tmaps[name]) if extra_fn_fuer else None)
             e_[name] = {"fuellstand_ziel_tag": wert_am(sim["verlauf"], ziel_tag), "fuellstand_ende": sim["verlauf"][-1][1], "erreicht": sim["erreicht"],
                         "fehl_twh": sim["fehl_twh"], "fehl_tage": sim["fehl_tage"], "fehl_erster": sim["fehl_erster"], "fehl_spitze_gwh": sim["fehl_spitze_gwh"]}
         sparen.append(e_)
@@ -770,14 +984,14 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
             def ex_k(d, basis_fn=basis_fn):
                 z = basis_fn(d) if basis_fn else 0.0
                 return z + (xk if date(bis.year, 1, 11) <= d <= date(bis.year, 1, 24) else 0.0)
-            sim = simuliere(start_sim, r0["twh"], r0["kap"], i_tag, tmaps[name], bis, fit, cap_fn("faellt", hoch, tief), basis, 0.0, ex_k)
+            sim = simuliere(start_sim, r0["twh"], r0["kap"], i_sim, tmaps[name], bis, fit, cap_fn("faellt", hoch, tief), basis, 0.0, ex_k)
             eintrag_k[name] = {"fuellstand_ziel_tag": wert_am(sim["verlauf"], ziel_tag), "fuellstand_ende": sim["verlauf"][-1][1], "erreicht": sim["erreicht"],
                                "fehl_twh": sim["fehl_twh"], "fehl_tage": sim["fehl_tage"], "fehl_erster": sim["fehl_erster"], "fehl_spitze_gwh": sim["fehl_spitze_gwh"]}
         empf.append(eintrag_k)
     for text, extra in faelle:
         eintrag = {"fall": text, "gwh_tag": round(extra)}
         for name in ("normal", "kalt"):
-            sim = simuliere(start_sim, r0["twh"], r0["kap"], i_tag, tmaps[name], bis, fit, cap_fn("faellt", hoch, tief), basis, extra, extra_fn_fuer(tmaps[name]) if extra_fn_fuer else None)
+            sim = simuliere(start_sim, r0["twh"], r0["kap"], i_sim, tmaps[name], bis, fit, cap_fn("faellt", hoch, tief), basis, extra, extra_fn_fuer(tmaps[name]) if extra_fn_fuer else None)
             eintrag[name] = {"fuellstand_ziel_tag": wert_am(sim["verlauf"], ziel_tag), "fuellstand_ende": sim["verlauf"][-1][1], "erreicht": sim["erreicht"],
                              "fehl_twh": sim["fehl_twh"], "fehl_tage": sim["fehl_tage"], "fehl_erster": sim["fehl_erster"], "fehl_spitze_gwh": sim["fehl_spitze_gwh"]}
         empf.append(eintrag)
@@ -797,6 +1011,8 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
         def paket(x):
             if x is None:
                 return {"noetig_gwh": None}
+            if neu_aktiv:  # Netto-Modell: x ist die zusätzliche Einspeicherung über das Übliche hinaus
+                return {"noetig_gwh": round(x + i_tag), "zusatz_gwh": round(x), "faktor": round((x + i_tag) / i_tag, 1) if i_tag > 1 else None}
             return {"noetig_gwh": round(x), "zusatz_gwh": round(max(0.0, x - i_tag)), "faktor": round(x / i_tag, 1) if i_tag > 1 else None}
         bedarf[name] = {"nicht_leer": paket(a1), "vorgabe_1_feb": paket(a2)}
     his = einspeicher_historie(hist, temp, laenge)
@@ -832,7 +1048,7 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
                     w_a = modell2["strom"]["wind"].get(d2s(datum_a(d, y)))
                     return (w_a[0], w_a[1]) if w_a else modell2["wetter_tag"](d)
             ex = modell2["rest_fn"](tm_y, wf) if modell2 else None
-            sim = simuliere(sim_start, r0["twh"], r0["kap"], i_tag, tm_y, bis, fit, cap_fn("konstant", hoch, tief), basis, 0.0, ex)
+            sim = simuliere(sim_start, r0["twh"], r0["kap"], i_sim, tm_y, bis, fit, cap_fn("konstant", hoch, tief), basis, 0.0, ex)
             runs.append({"winter": f"{y}/{str(y + 1)[2:]}", "ziel": wert_am(sim["verlauf"], cfg["ziel"]["datum"]), "ende": sim["verlauf"][-1][1],
                          "unter20": sim["erreicht"].get(20), "leer": sim["erreicht"].get("leer"), "verlauf": sim["verlauf"]})
         if runs:
@@ -880,7 +1096,7 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
                         sd = d2s(d)
                         return modell2["wetter_tag"](d)  # Wind/Strahlung: Durchschnitt, für 2009 bis 2011 liegen keine passenden Winddaten vor
                 ex_e = modell2["rest_fn"](tm_e, wf_e) if modell2 else None
-                sim = simuliere(sim_start, r0["twh"], r0["kap"], i_tag, tm_e, bis, fit, cap_fn("konstant", hoch, tief), basis, 0.0, ex_e)
+                sim = simuliere(sim_start, r0["twh"], r0["kap"], i_sim, tm_e, bis, fit, cap_fn("konstant", hoch, tief), basis, 0.0, ex_e)
                 djf = [tage_e[t] for t in tage_e if t[5:7] in ("12", "01", "02")]
                 djf_n = [normal.get(t[5:], None) for t in tage_e if t[5:7] in ("12", "01", "02")]
                 djf_n = [x for x in djf_n if x is not None]
@@ -894,6 +1110,7 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
         extrem_res = [{"fehler": f"{type(e).__name__}: {e}"[:200]}]
     # Wahrscheinlichkeiten aus vielen Wetterjahren, nötige Einsparung, Spitzentag
     risiko = None
+    band = None
     try:
         alt = (extrem or {}).get("winter", {}) if extrem else {}
         sim_start = start_tag + timedelta(days=1)
@@ -933,7 +1150,7 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
 
         def lauf(tm, wf, spar=0.0):
             ex = modell2["rest_fn"](tm, wf) if modell2 else None
-            return simuliere(sim_start, r0["twh"], r0["kap"], i_tag, tm, bis, fit, cap_k, basis, -vg * spar, ex)
+            return simuliere(sim_start, r0["twh"], r0["kap"], i_sim, tm, bis, fit, cap_k, basis, -vg * spar, ex)
 
         def noetig(tm, wf, ziel_pct):
             if lauf(tm, wf, 0.0)["verlauf"][-1][1] >= ziel_pct:
@@ -956,7 +1173,7 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
                 sim = lauf(tm, wf)
                 djf_t = [tq[t] for t in tq if (t[:4] == str(y) and t[5:7] == "12") or (t[:4] == str(y + 1) and t[5:7] in ("01", "02"))]
                 lj.append({"winter": nm, "mittel_djf_c": round(sum(djf_t) / len(djf_t), 1), "ziel": wert_am(sim["verlauf"], cfg["ziel"]["datum"]), "ende": sim["verlauf"][-1][1],
-                           "tiefster": min(v for _, v in sim["verlauf"]), "fehl_twh": sim["fehl_twh"], "unter20": sim["erreicht"].get(20), "leer": sim["erreicht"].get("leer"), "_tm": tm, "_wf": wf})
+                           "tiefster": min(v for _, v in sim["verlauf"]), "fehl_twh": sim["fehl_twh"], "unter20": sim["erreicht"].get(20), "leer": sim["erreicht"].get("leer"), "_tm": tm, "_wf": wf, "_v": sim["verlauf"]})
 
             def pz(werte, q):
                 v = sorted(werte)
@@ -973,7 +1190,7 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
             def noetig_sz(name, ziel_pct):
                 def lauf_sz(sp_):
                     exs = extra_fn_fuer(tmaps[name]) if extra_fn_fuer else None
-                    return simuliere(sim_start, r0["twh"], r0["kap"], i_tag, tmaps[name], bis, fit, cap_k, basis, -vg * sp_, exs)["verlauf"][-1][1]
+                    return simuliere(sim_start, r0["twh"], r0["kap"], i_sim, tmaps[name], bis, fit, cap_k, basis, -vg * sp_, exs)["verlauf"][-1][1]
                 if lauf_sz(0.0) >= ziel_pct:
                     return 0.0
                 if lauf_sz(0.6) < ziel_pct:
@@ -992,9 +1209,32 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
                          "p10_winter": noetig(kalt10["_tm"], kalt10["_wf"], ziel_pct), "p10_name": kalt10["winter"],
                          "kaeltester": noetig(sortiert[0]["_tm"], sortiert[0]["_wf"], ziel_pct), "kaeltester_name": sortiert[0]["winter"]}
                 spar.append(zeile)
+            # Unsicherheitsband: Wetterläufe plus Modellfehler (wächst mit dem Horizont), je zweiter Tag
+            sig = SIGMA_NEU if neu_aktiv else SIGMA_ALT
+            zq = (-1.645, -1.036, -0.674, -0.385, -0.126, 0.126, 0.385, 0.674, 1.036, 1.645)
+            tage_b = [t for t, _ in lj[0]["_v"]]
+
+            def quantile_tag(k):
+                vals = sorted(min(100.0, max(0.0, x["_v"][k][1] + z_ * sig * (k + 1))) for x in lj for z_ in zq)
+                return [round(vals[int(round(q * (len(vals) - 1)))], 1) for q in (0.1, 0.5, 0.9)]
+            b10, b50, b90, btage = [], [], [], []
+            for k in range(0, len(tage_b), 2):
+                q10, q50, q90 = quantile_tag(k)
+                btage.append(tage_b[k])
+                b10.append(q10)
+                b50.append(q50)
+                b90.append(q90)
+            band = {"tage": btage, "p10": b10, "p50": b50, "p90": b90, "sigma_pp_je_tag": sig, "wetterjahre": n,
+                    "von": lj[0]["winter"], "bis": lj[-1]["winter"]}
+            if cfg["ziel"]["datum"] in tage_b:
+                q = quantile_tag(tage_b.index(cfg["ziel"]["datum"]))
+                band["ziel"] = {"datum": cfg["ziel"]["datum"], "p10": q[0], "p50": q[1], "p90": q[2]}
+            q = quantile_tag(len(tage_b) - 1)
+            band["ende"] = {"datum": tage_b[-1], "p10": q[0], "p50": q[1], "p90": q[2]}
             for x in lj:
                 x.pop("_tm", None)
                 x.pop("_wf", None)
+                x.pop("_v", None)
             risiko = {"anzahl": n, "von": lj[0]["winter"] if lj else None, "bis": lj[-1]["winter"] if lj else None, "winter": sorted(lj, key=lambda x: x["ende"]), "perzentile": perz,
                       "anteil_unter30_feb": round(sum(1 for x in lj if x["ziel"] is not None and x["ziel"] < 30) / n, 2),
                       "anteil_unter20_ende": round(sum(1 for x in lj if x["ende"] < 20) / n, 2),
@@ -1043,11 +1283,44 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
             fakt.append({"name": "Gaspreis (Preiselastizität)", "status": "eingerechnet", "wirkung": f"Je +10 €/MWh im 30-Tage-Mittel {z(f2['ttf'] * 10)} GWh/Tag Entnahme. Der Preis wird auf dem heutigen Stand gehalten."})
         elif modell2.get("ttf_geprueft") is not None:
             fakt.append({"name": "Gaspreis (Preiselastizität)", "status": "geprüft, nicht eingerechnet", "wirkung": f"In den Daten seit 2018 ergibt sich ein unplausibler Zusammenhang (höherer Preis, mehr Entnahme: {z(modell2['ttf_geprueft'] * 10)} GWh/Tag je +10 €/MWh), das ist eine Scheinkorrelation mit den Krisenjahren. Ein dämpfender Preiseffekt auf den Verbrauch ist plausibel, aber aus diesen Daten nicht belegbar."})
+        if f2.get("jan"):
+            fakt.append({"name": "Hochwinter (Januar)", "status": "eingerechnet", "wirkung": f"Um Mitte Januar {z(f2['jan'])} GWh/Tag zusätzlich zum Einfluss von Kälte, Wind und Kalender (in allen Wintern seit 2021 beobachtet)."})
         if nach_n:
-            fakt.append({"name": "Nachführung an die letzten Tage", "status": "eingerechnet", "wirkung": f"Die tatsächliche Entnahme lag in den letzten {nach_n} Tagen im Mittel {z(nach_wert)} GWh/Tag {'über' if nach_wert >= 0 else 'unter'} der Modellrechnung. Diese Abweichung wird auf die Vorschau übertragen und klingt über 4 Wochen ab, damit Änderungen bei Importen oder Verhalten schneller durchschlagen."})
-        fakt.append({"name": "Konjunktur und Heizverhalten", "status": "eingerechnet", "wirkung": "Jüngere Winter zählen stärker (Gewicht 0,7 je Jahr zurück), damit das sparsamere Verhalten nach 2022 stärker durchschlägt."})
+            if neu_aktiv:
+                fakt.append({"name": "Nachführung an die letzten Tage", "status": "eingerechnet", "wirkung": f"Der Netto-Abfluss lag in den letzten {nach_n} Tagen im Mittel {z(nach_wert / nach_faktor)} GWh/Tag {'über' if nach_wert >= 0 else 'unter'} der Modellrechnung. Die Hälfte davon ({z(nach_wert)} GWh/Tag) wird auf die Vorschau übertragen und klingt über 4 Wochen ab."})
+            else:
+                fakt.append({"name": "Nachführung an die letzten Tage", "status": "eingerechnet", "wirkung": f"Die tatsächliche Entnahme lag in den letzten {nach_n} Tagen im Mittel {z(nach_wert)} GWh/Tag {'über' if nach_wert >= 0 else 'unter'} der Modellrechnung. Diese Abweichung wird auf die Vorschau übertragen und klingt über 4 Wochen ab, damit Änderungen bei Importen oder Verhalten schneller durchschlagen."})
+        if neu_aktiv:
+            fakt.append({"name": "Konjunktur und Heizverhalten", "status": "eingerechnet", "wirkung": "Geschätzt wird der Netto-Abfluss (Entnahme minus Einspeicherung) aus allen Wintern seit 2018 mit gleichem Gewicht."})
+        else:
+            fakt.append({"name": "Konjunktur und Heizverhalten", "status": "eingerechnet", "wirkung": "Jüngere Winter zählen stärker (Gewicht 0,7 je Winter zurück), damit das sparsamere Verhalten nach 2022 stärker durchschlägt."})
     if analog and analog.get("winter"):
         fakt.append({"name": "Wetterläufe der Vorjahre", "status": "eingerechnet", "wirkung": f"Die Wetterabläufe von {analog['anzahl']} Wintern seit 2018 werden ab Ende der Vorhersage durchgerechnet. Füllstand am 1. Februar: {round(analog['ziel']['min'])} bis {round(analog['ziel']['max'])} %."})
+    # Ampel: Grün = Prognose 1.2. über 30 %, Gelb = 15 bis 30 %, Rot = unter 15 % oder Szenario kalt läuft vor dem 1.4. leer
+    ampel = None
+    try:
+        zt = cfg["ziel"]["datum"]
+        prog = szen["normal"]["konstant"]["fuellstand_ziel_tag"]
+        quelle_p = "Prognose (Szenario normal)"
+        if prog is None:
+            prog = hist[zt]["full"] if zt in hist else r0["full"]
+            quelle_p = "tatsächlicher Füllstand" if zt in hist else "aktueller Füllstand"
+        ztxt = f"{int(zt[8:10])}.{int(zt[5:7])}."
+        kalt_leer = szen["kalt"]["konstant"]["erreicht"].get("leer")
+        if prog < 15:
+            ampel = {"stufe": "rot", "grund": f"{quelle_p} für den {ztxt}: {prog:.1f} %, unter 15 %."}
+        elif kalt_leer:
+            ampel = {"stufe": "rot", "grund": f"Im Szenario kalt sind die Speicher am {int(kalt_leer[8:10])}.{int(kalt_leer[5:7])}. leer, also vor dem 1.4. ({quelle_p} für den {ztxt}: {prog:.1f} %)."}
+        elif prog <= 30:
+            ampel = {"stufe": "gelb", "grund": f"{quelle_p} für den {ztxt}: {prog:.1f} %, zwischen 15 und 30 %."}
+        else:
+            ampel = {"stufe": "gruen", "grund": f"{quelle_p} für den {ztxt}: {prog:.1f} %, über 30 %."}
+        ampel.update({"prognose_ziel_prozent": round(prog, 1), "ziel_datum": zt, "kalt_leer_am": kalt_leer,
+                      "regel": "Grün: Prognose am Zieltag über 30 %. Gelb: 15 bis 30 %. Rot: unter 15 % oder Szenario kalt erreicht 0 % vor dem 1.4."})
+    except Exception as e:  # noqa: BLE001
+        ampel = {"stufe": None, "grund": f"nicht berechenbar ({type(e).__name__})"}
+    modell_info = {"variante": "netto" if neu_aktiv else "alt", "umschaltung": "1.12. bis 31.3. Netto-Modell, sonst bisheriges Modell",
+                   "nachfuehrung_tage": nach_tage if nach_n else 0, "nachfuehrung_faktor": nach_faktor, "sigma_pp_je_tag": SIGMA_NEU if neu_aktiv else SIGMA_ALT}
     kontext = {"fit": fit, "tmaps": tmaps, "start": start_sim, "bis": bis, "basis": basis}
     ergebnis = {
         "ausgangslage": {"gastag": stand_tag, "fuellstand_prozent": round(r0["full"], 1), "gas_twh": round(r0["twh"], 1), "kapazitaet_twh": round(r0["kap"], 1),
@@ -1057,6 +1330,7 @@ def vorausschau(hist, temp, wetter, cfg, stand_tag, import_ref=None, strom=None,
         "szenarien": szen,
         "vorjahre": vor, "vorjahr_verlauf": vorjahr_verlauf,
         "rueckrechnung": rr, "rueckrechnung_mittlerer_fehler_pp": round(sum(fehler) / len(fehler), 1) if fehler else None,
+        "ampel": ampel, "band": band, "modell_variante": modell_info,
         "ziel": cfg["ziel"], "einspeicherung": einsp, "analog": analog, "extremwinter": extrem_res, "risiko": risiko, "faktoren_modell": fakt, "einfaches_modell": einfach, "nachfuehrung": {"abweichung_gwh": round(nach_wert), "tage": nach_n}, "importausfall": empf, "sparen": sparen, "verstromung": verstr, "importe_ref": {"pipeline_netto": pn, "lng": lg, "norwegen": nor, "quelle": (import_ref or {}).get("quelle_import"), "verbrauch_winter_gwh": (import_ref or {}).get("verbrauch_winter_gwh")},
         "ohne_importe": {"jahresverbrauch_twh": cfg["jahresverbrauch_twh"], "quelle": cfg.get("jahresverbrauch_quelle"), "verbrauch_tag_twh": round(verbrauch_tag, 2),
                          "tage": round(r0["twh"] / verbrauch_tag)},
