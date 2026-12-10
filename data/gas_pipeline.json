@@ -1,50 +1,50 @@
 {
- "stand": "2026-12-10T08:05:09Z",
+ "stand": "2026-12-10T09:05:12Z",
  "einheit": "GWh/Tag",
- "tag": "2026-12-08",
+ "tag": "2026-12-09",
  "neuester_tag_in_daten": "2026-12-10",
  "gruppen": [
   {
    "name": "Norwegen",
-   "einspeisung": 752.7,
+   "einspeisung": 747.1,
    "ausfuhr": 0.0,
-   "netto": 752.7
+   "netto": 747.1
   },
   {
    "name": "Niederlande",
-   "einspeisung": 651.0,
-   "ausfuhr": 559.0,
-   "netto": 92.1
+   "einspeisung": 0.0,
+   "ausfuhr": 708.0,
+   "netto": -708.0
   },
   {
    "name": "Belgien",
-   "einspeisung": 684.4,
-   "ausfuhr": 684.4,
-   "netto": 0.0
+   "einspeisung": 713.1,
+   "ausfuhr": 0.0,
+   "netto": 713.1
   },
   {
    "name": "Tschechien",
-   "einspeisung": 78.7,
-   "ausfuhr": 79.0,
-   "netto": -0.2
+   "einspeisung": 79.1,
+   "ausfuhr": 79.4,
+   "netto": -0.3
   },
   {
    "name": "Österreich",
-   "einspeisung": 118.6,
-   "ausfuhr": 2.4,
-   "netto": 116.2
+   "einspeisung": 189.3,
+   "ausfuhr": 48.3,
+   "netto": 141.0
   },
   {
    "name": "Polen",
-   "einspeisung": 47.6,
-   "ausfuhr": 47.6,
+   "einspeisung": 47.7,
+   "ausfuhr": 47.7,
    "netto": 0.0
   },
   {
    "name": "Dänemark",
    "einspeisung": 0.0,
-   "ausfuhr": 0.0,
-   "netto": 0.0
+   "ausfuhr": 4.1,
+   "netto": -4.1
   },
   {
    "name": "Frankreich",
@@ -53,13 +53,9 @@
    "netto": null
   }
  ],
- "summe_einspeisung": 2333.0,
- "summe_netto": 960.8,
+ "summe_einspeisung": 1776.3,
+ "summe_netto": 888.8,
  "verlauf": [
-  [
-   "2026-11-29",
-   872.2
-  ],
   [
    "2026-11-30",
    921.2
@@ -95,6 +91,10 @@
   [
    "2026-12-08",
    960.8
+  ],
+  [
+   "2026-12-09",
+   888.8
   ]
  ],
  "ohne_daten": [
