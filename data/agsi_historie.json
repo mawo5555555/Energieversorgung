@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T19:05:09Z",
+ "stand": "2026-12-10T20:05:07Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu), Deutschland gesamt",
  "spalten": ["full_prozent","injection_gwh","withdrawal_gwh","gasInStorage_twh","workingGasVolume_twh"],
  "tage": {
