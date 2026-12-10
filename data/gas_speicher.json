@@ -1,13 +1,13 @@
 {
- "stand": "2026-12-10T16:05:09Z",
+ "stand": "2026-12-10T18:05:09Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "deutschland": {
   "gastag": "2026-12-08",
   "fuellstand_prozent": 45.98,
-  "gas_twh": 113.7367,
+  "gas_twh": 113.736,
   "kapazitaet_twh": 247.3563,
   "einspeicherung_gwh": 39.89,
-  "ausspeicherung_gwh": 1624.3,
+  "ausspeicherung_gwh": 1624.7,
   "verlauf": [
    [
     "2026-11-10",
@@ -190,12 +190,12 @@
    [
     "2026-12-07",
     17.17,
-    2042.3
+    2042.5
    ],
    [
     "2026-12-08",
     39.89,
-    1624.3
+    1624.7
    ]
   ]
  },
