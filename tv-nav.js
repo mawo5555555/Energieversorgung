@@ -1,4 +1,4 @@
-/* TV-Steuerung v1.0.1 (Fernbedienung: Pfeiltasten + OK) – nur auf Fernsehern aktiv.
+/* TV-Steuerung v1.1.0 (Fernbedienung: Pfeiltasten + OK) – nur auf Fernsehern aktiv.
    Aktiv bei Hisense/VIDAA, Fire TV (Maggie TV) oder mit ?tv in der Adresse. */
 (function () {
   var UA = navigator.userAgent;
@@ -37,7 +37,9 @@
     var festeOben = [], festeUnten = [];
     liste.forEach(function (k) {
       if (k.el === akt || k.el.contains(akt) || akt.contains(k.el)) return;
-      if (!aktFest && scrollY >= 40 && (rt === 'u' || rt === 'd') && fest(k.el)) { (rt === 'u' ? festeOben : festeUnten).push(k); return; } // feste Leisten nur, wenn sonst nichts mehr kommt
+      var lst = document.getElementById('leiste'); // Reiterleiste erst am Seitenende, auch wenn der Fokus noch im Kopf steht
+      if (rt === 'd' && lst && lst.contains(k.el) && !lst.contains(akt)) { festeUnten.push(k); return; }
+      if ((!aktFest || (rt === 'u' && lst && lst.contains(akt))) && (rt === 'u' || rt === 'd') && fest(k.el)) { var ky = k.r.top + k.r.height / 2; if (rt === 'u' ? ky < cy - 4 : ky > cy + 4) (rt === 'u' ? festeOben : festeUnten).push(k); return; } // feste Leisten nur, wenn sonst nichts mehr kommt
       var r = k.r, x = r.left + r.width / 2, y = r.top + r.height / 2, haupt, quer;
       if (rt === 'r') { if (x <= cx + 4 || r.left < c.right - r.width * 0.5) return; haupt = Math.max(0, r.left - c.right); quer = Math.abs(y - cy); }
       else if (rt === 'l') { if (x >= cx - 4 || r.right > c.left + r.width * 0.5) return; haupt = Math.max(0, c.left - r.right); quer = Math.abs(y - cy); }
@@ -47,7 +49,7 @@
       var w = haupt + quer * 2.5; if (w < bw) { bw = w; best = k.el; }
     });
     if (!best && rt === 'u' && festeOben.length && scrollY < 40) { festeOben.sort(function (a, b) { return Math.abs(a.r.left + a.r.width / 2 - cx) - Math.abs(b.r.left + b.r.width / 2 - cx); }); best = festeOben[0].el; }
-    if (!best && rt === 'd' && festeUnten.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 8) { festeUnten.sort(function (a, b) { return Math.abs(a.r.left + a.r.width / 2 - cx) - Math.abs(b.r.left + b.r.width / 2 - cx); }); best = festeUnten[0].el; }
+    if (!best && rt === 'd' && festeUnten.length && innerHeight + scrollY >= document.documentElement.scrollHeight - 8) { festeUnten.sort(function (a, b) { return (b.el.hasAttribute('aria-current') - a.el.hasAttribute('aria-current')) || Math.abs(a.r.left + a.r.width / 2 - cx) - Math.abs(b.r.left + b.r.width / 2 - cx); }); best = festeUnten[0].el; }
     return best;
   }
   function fokus(el) {
@@ -62,7 +64,18 @@
     if (rt) {
       if (tipp && (rt === 'l' || rt === 'r')) return;
       e.preventDefault(); e.stopPropagation();
+      // Reiterleiste: links/rechts nach Reihenfolge, unten bleibt stehen
+      var leiste = document.getElementById('leiste'), reiter = leiste && !leiste.hasAttribute('inert') ? Array.prototype.slice.call(leiste.querySelectorAll('button')) : [];
+      var hier = reiter.indexOf(document.activeElement), seitlich = rt === 'l' || rt === 'r', schritt = rt === 'r' ? 1 : -1;
+      if (hier >= 0 && seitlich) { if (reiter[hier + schritt]) reiter[hier + schritt].focus({ preventScroll: true }); return; }
+      if (hier >= 0 && rt === 'd') return;
       var z = naechster(rt);
+      // Am Seitenrand links/rechts: nächsten Reiter öffnen
+      if (!z && seitlich) {
+        var i = reiter.findIndex(function (b) { return b.hasAttribute('aria-current'); });
+        if (i >= 0 && reiter[i + schritt]) { reiter[i + schritt].click(); reiter[i + schritt].focus({ preventScroll: true }); }
+        return;
+      }
       // Weit entferntes Ziel: erst ein Stück scrollen, damit nichts übersprungen wird
       if (z && (rt === 'u' || rt === 'd')) {
         var zr = z.getBoundingClientRect();

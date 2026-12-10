@@ -1,10 +1,10 @@
-/* Energie Brandenburg · App v1.1.1
+/* Energie Brandenburg · App v1.1.2
  * Rahmen, Navigation, Lage-Seite (Hero, Ampel, Mini-Kacheln, Hinweise), Sheets, Logbuch.
  * Die Detail-Kacheln (render*-Funktionen der alten Seite) kommen aus legacy-render.js (window.LegacyRender).
  * Daten: ../data/*.json (DATA_PFAD ist die einzige Stelle, die beim Umzug von app/ in die Wurzel angepasst wird). */
 (function () {
   "use strict";
-  var VERSION = "1.1.1";
+  var VERSION = "1.1.2";
   var DATA_PFAD = "../data/";
   var L = window.LegacyRender;
   var esc = L.esc, nf = L.nf, nf0 = L.nf0, nf2 = L.nf2, nf3 = L.nf3;
@@ -425,7 +425,7 @@
   }
   function versionKachel() {
     var k = kachelHtml('<dl class="kv" id="version-kv"></dl><details><summary>Was ist neu?</summary><ul class="plain">' +
-      '<li><strong>1.1.1</strong> (09.12.2026): Netzfrequenz-Seite mit 7 Tagen, Ereignissen und Sekunden-Lupe; eigene Messpunkte aus Home Assistant; Blackout-Risiko mit Vorsorge und Region; Treffsicherheit der Gasprognose mit begrenzter Selbstkorrektur.</li>' +
+      '<li><strong>1.1.2</strong> (09.12.2026): Netzfrequenz-Seite mit 7 Tagen, Ereignissen und Sekunden-Lupe; eigene Messpunkte aus Home Assistant; Blackout-Risiko mit Vorsorge und Region; Treffsicherheit der Gasprognose mit begrenzter Selbstkorrektur.</li>' +
       '<li><strong>1.0.0</strong> (09.12.2026): Neue Oberfläche, Prognoseband, Ampel.</li></ul></details>'); return k;
   }
   function renderVersion() {
