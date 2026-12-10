@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T21:05:08Z",
+ "stand": "2026-12-10T22:05:10Z",
  "annahmen": "Reine Schätzung nur für die Gasspeicher, ohne Importe, LNG und Verbrauchsänderungen. Grundlage: mittlere Ein- und Ausspeicherung der letzten 7 Tage. Mit Wetter: Die Ausspeicherung folgt dem Heizbedarf (Heizgradtage, Basis 15 °C) der Temperaturvorhersage.",
  "deutschland": {
   "name": "Deutschland",
@@ -25,47 +25,47 @@
    ],
    [
     "2026-12-13",
-    43.4
+    43.5
    ],
    [
     "2026-12-14",
-    42.8
+    43.0
    ],
    [
     "2026-12-15",
-    42.5
+    42.6
    ],
    [
     "2026-12-16",
-    42.1
+    42.2
    ],
    [
     "2026-12-17",
-    41.7
+    41.8
    ],
    [
     "2026-12-18",
-    41.2
+    41.4
    ],
    [
     "2026-12-19",
-    40.8
+    40.9
    ],
    [
     "2026-12-20",
-    40.3
+    40.4
    ],
    [
     "2026-12-21",
-    39.7
+    39.9
    ],
    [
     "2026-12-22",
-    39.1
+    39.2
    ],
    [
     "2026-12-23",
-    38.5
+    38.6
    ]
   ],
   "tage_wetter": 78,
@@ -78,75 +78,5 @@
   }
  },
  "ziel_quelle": "Bundesnetzagentur, Seite „Aktuelle Lage der Gasversorgung“ (Füllstandsvorgabe 30 % zum 1. Februar 2027)",
- "brandenburg": [
-  {
-   "name": "Rüdersdorf H (EWE)",
-   "inhalt_twh": 0.738,
-   "kapazitaet_twh": 0.999,
-   "fuellstand_prozent": 73.8,
-   "ausspeicherung_7t_gwh": 10.8,
-   "einspeicherung_7t_gwh": 0.0,
-   "netto_7t_gwh": 10.8,
-   "tage_aktuell": 68,
-   "projektion": [
-    [
-     "2026-12-10",
-     73.3
-    ],
-    [
-     "2026-12-11",
-     72.2
-    ],
-    [
-     "2026-12-12",
-     71.0
-    ],
-    [
-     "2026-12-13",
-     69.7
-    ],
-    [
-     "2026-12-14",
-     68.4
-    ],
-    [
-     "2026-12-15",
-     67.7
-    ],
-    [
-     "2026-12-16",
-     67.1
-    ],
-    [
-     "2026-12-17",
-     66.4
-    ],
-    [
-     "2026-12-18",
-     65.7
-    ],
-    [
-     "2026-12-19",
-     65.0
-    ],
-    [
-     "2026-12-20",
-     64.1
-    ],
-    [
-     "2026-12-21",
-     63.2
-    ],
-    [
-     "2026-12-22",
-     62.0
-    ],
-    [
-     "2026-12-23",
-     60.9
-    ]
-   ],
-   "tage_wetter": 69
-  }
- ]
+ "brandenburg": []
 }
