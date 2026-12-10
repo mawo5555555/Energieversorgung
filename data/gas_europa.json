@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T15:05:12Z",
+ "stand": "2026-12-10T16:05:09Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "laender": [
   {
@@ -113,16 +113,6 @@
    "ausspeicherung_gwh": 81.6
   },
   {
-   "code": "DK",
-   "name": "Dänemark",
-   "gastag": "2026-12-08",
-   "fuellstand_prozent": 75.94,
-   "gas_twh": 6.2191,
-   "kapazitaet_twh": 8.19,
-   "einspeicherung_gwh": 8.37,
-   "ausspeicherung_gwh": 33.2
-  },
-  {
    "code": "SK",
    "name": "Slowakei",
    "gastag": "2026-12-08",
@@ -143,5 +133,7 @@
    "ausspeicherung_gwh": 221.7
   }
  ],
- "ohne_daten": []
+ "ohne_daten": [
+  "DK: The read operation timed out"
+ ]
 }
