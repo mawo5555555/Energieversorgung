@@ -67,5 +67,7 @@
   ]
  ],
  "ohne_daten": [],
- "quelle": "ENTSOG Transparency Platform (Einspeisung ins Netz)"
+ "quelle": "ENTSOG Transparency Platform (Einspeisung ins Netz)",
+ "fehler": "HTTPError: HTTP Error 503: Service Unavailable",
+ "fehler_stand": "2026-12-10T07:05:12Z"
 }

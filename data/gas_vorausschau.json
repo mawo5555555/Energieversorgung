@@ -4568,5 +4568,7 @@
   "bis14": 0.9,
   "anzahl": 168
  },
- "quelle": "GIE AGSI+ (Speicherdaten seit 2018), Open-Meteo (Temperaturen), eigene Berechnung"
+ "quelle": "GIE AGSI+ (Speicherdaten seit 2018), Open-Meteo (Temperaturen), eigene Berechnung",
+ "fehler": "ValueError: max() iterable argument is empty",
+ "fehler_stand": "2026-12-10T07:05:12Z"
 }
