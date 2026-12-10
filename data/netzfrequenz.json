@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T20:05:07Z",
+ "stand": "2026-12-10T21:05:08Z",
  "quelle": "Energy-Charts (Fraunhofer ISE), CC BY 4.0, Messpunkt Freiburg",
  "tage": [
   "2026-12-03",
@@ -12,7 +12,7 @@
   "2026-12-10"
  ],
  "letzter": {
-  "t": 1796933030,
-  "hz": 50.0187
+  "t": 1796936571,
+  "hz": 49.9615
  }
 }
