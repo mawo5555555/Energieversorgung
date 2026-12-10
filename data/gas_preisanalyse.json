@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T22:03:50Z",
+ "stand": "2026-12-10T06:32:11Z",
  "quelle": "Yahoo Finance (TTF) und GIE AGSI+",
  "jahre": [
   {
@@ -59,8 +59,8 @@
  ],
  "korrelation": 0.66,
  "anzahl_jahre": 9,
- "ttf_aktuell": 76.6,
+ "ttf_aktuell": 76.0,
  "perzentil_seit_2018": 85,
- "aenderung_30_tage_prozent": -20.2,
+ "aenderung_30_tage_prozent": -20.9,
  "ttf_median_seit_2018": 32.0
 }

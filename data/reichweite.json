@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T22:03:50Z",
+ "stand": "2026-12-10T06:32:11Z",
  "annahmen": "Reine Schätzung nur für die Gasspeicher, ohne Importe, LNG und Verbrauchsänderungen. Grundlage: mittlere Ein- und Ausspeicherung der letzten 7 Tage. Mit Wetter: Die Ausspeicherung folgt dem Heizbedarf (Heizgradtage, Basis 15 °C) der Temperaturvorhersage.",
  "deutschland": {
   "name": "Deutschland",
@@ -12,69 +12,69 @@
   "tage_aktuell": 70,
   "projektion": [
    [
-    "2026-12-09",
-    45.4
-   ],
-   [
     "2026-12-10",
-    45.0
+    45.6
    ],
    [
     "2026-12-11",
-    44.5
+    45.0
    ],
    [
     "2026-12-12",
-    43.9
+    44.4
    ],
    [
     "2026-12-13",
-    43.3
+    43.8
    ],
    [
     "2026-12-14",
-    42.8
+    43.2
    ],
    [
     "2026-12-15",
-    42.6
+    42.9
    ],
    [
     "2026-12-16",
-    42.2
+    42.6
    ],
    [
     "2026-12-17",
-    41.8
+    42.1
    ],
    [
     "2026-12-18",
-    41.3
+    41.6
    ],
    [
     "2026-12-19",
-    40.7
+    41.0
    ],
    [
     "2026-12-20",
-    40.3
+    40.6
    ],
    [
     "2026-12-21",
-    39.7
+    40.0
    ],
    [
     "2026-12-22",
-    39.0
+    39.3
+   ],
+   [
+    "2026-12-23",
+    38.7
    ]
   ],
-  "tage_wetter": 70,
+  "tage_wetter": 79,
   "ziel": {
    "prozent": 30,
    "datum": "2027-02-01",
-   "tage_bis_stichtag": 54,
+   "tage_bis_stichtag": 53,
    "tage_bis_marke": 24,
-   "marke_ca_datum": "2027-01-02"
+   "marke_ca_datum": "2027-01-03"
   }
  },
  "ziel_quelle": "Bundesnetzagentur, Seite „Aktuelle Lage der Gasversorgung“ (Füllstandsvorgabe 30 % zum 1. Februar 2027)",
@@ -90,36 +90,32 @@
    "tage_aktuell": 69,
    "projektion": [
     [
-     "2026-12-09",
-     74.0
-    ],
-    [
      "2026-12-10",
-     73.3
+     74.2
     ],
     [
      "2026-12-11",
-     72.3
+     73.2
     ],
     [
      "2026-12-12",
-     71.3
+     72.0
     ],
     [
      "2026-12-13",
-     70.2
+     70.8
     ],
     [
      "2026-12-14",
-     69.2
+     69.7
     ],
     [
      "2026-12-15",
-     68.7
+     68.9
     ],
     [
      "2026-12-16",
-     68.2
+     68.3
     ],
     [
      "2026-12-17",
@@ -135,7 +131,7 @@
     ],
     [
      "2026-12-20",
-     65.0
+     65.1
     ],
     [
      "2026-12-21",
@@ -143,10 +139,14 @@
     ],
     [
      "2026-12-22",
-     63.0
+     62.9
+    ],
+    [
+     "2026-12-23",
+     61.9
     ]
    ],
-   "tage_wetter": 77
+   "tage_wetter": 76
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-09T21:54:31Z",
- "datum": "2026-12-09",
+ "stand": "2026-12-10T06:37:29Z",
+ "datum": "2026-12-10",
  "einheit": "Prozentpunkte Füllstand, Vorhersage minus Ist (plus = zu optimistisch)",
  "alle": {
   "3": {
@@ -81,6 +81,14 @@
  "verlauf": [
   {
    "datum": "2026-12-09",
+   "mae3": null,
+   "mae7": null,
+   "bias7": null,
+   "trefferquote": null,
+   "n": 0
+  },
+  {
+   "datum": "2026-12-10",
    "mae3": null,
    "mae7": null,
    "bias7": null,
