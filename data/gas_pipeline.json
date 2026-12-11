@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T12:05:08Z",
+ "stand": "2026-12-11T14:05:13Z",
  "einheit": "GWh/Tag",
  "tag": "2026-12-10",
  "neuester_tag_in_daten": "2026-12-11",
@@ -12,9 +12,9 @@
   },
   {
    "name": "Niederlande",
-   "einspeisung": 191.1,
+   "einspeisung": 834.2,
    "ausfuhr": 722.3,
-   "netto": -531.2
+   "netto": 111.9
   },
   {
    "name": "Belgien",
@@ -24,9 +24,9 @@
   },
   {
    "name": "Tschechien",
-   "einspeisung": 53.1,
+   "einspeisung": 103.5,
    "ausfuhr": 103.7,
-   "netto": -50.6
+   "netto": -0.2
   },
   {
    "name": "Österreich",
@@ -42,9 +42,9 @@
   },
   {
    "name": "Dänemark",
-   "einspeisung": 0.0,
+   "einspeisung": 8.0,
    "ausfuhr": 8.0,
-   "netto": -8.0
+   "netto": 0.0
   },
   {
    "name": "Frankreich",
@@ -53,8 +53,8 @@
    "netto": null
   }
  ],
- "summe_einspeisung": 1981.0,
- "summe_netto": 306.0,
+ "summe_einspeisung": 2682.5,
+ "summe_netto": 1007.5,
  "verlauf": [
   [
    "2026-12-01",
@@ -94,12 +94,10 @@
   ],
   [
    "2026-12-10",
-   306.0
+   1007.4
   ]
  ],
  "ohne_daten": [],
  "quelle": "ENTSOG Transparency Platform",
- "hinweis": "ENTSOG-Messpunkte (Physical Flow). Pro Punkt, Richtung und Tag gilt der höchste gemeldete Wert, weil beide Netzbetreiber dieselbe Menge melden. Es werden virtuelle Handelspunkte (VIP) genutzt, wo es sie gibt, und keine Speicheranbindungen. Netto = Einspeisung nach Deutschland minus Ausfuhr aus Deutschland an denselben Punkten. Norwegen kommt über den Punkt Dornum GASPOOL, die alten Punkte Emden/Dornum EPT melden nichts mehr.",
- "fehler": "HTTPError: HTTP Error 503: Service Unavailable",
- "fehler_stand": "2026-12-11T13:05:09Z"
+ "hinweis": "ENTSOG-Messpunkte (Physical Flow). Pro Punkt, Richtung und Tag gilt der höchste gemeldete Wert, weil beide Netzbetreiber dieselbe Menge melden. Es werden virtuelle Handelspunkte (VIP) genutzt, wo es sie gibt, und keine Speicheranbindungen. Netto = Einspeisung nach Deutschland minus Ausfuhr aus Deutschland an denselben Punkten. Norwegen kommt über den Punkt Dornum GASPOOL, die alten Punkte Emden/Dornum EPT melden nichts mehr."
 }

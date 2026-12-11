@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T08:05:11Z",
+ "stand": "2026-12-11T14:05:13Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "anlagen": [
   {
@@ -271,6 +271,16 @@
    "kapazitaet_twh": 1.6954,
    "einspeicherung_gwh": 0.0,
    "ausspeicherung_gwh": 11.5
+  },
+  {
+   "name": "Lesum",
+   "firma": "Storengy Deutschland GmbH",
+   "gastag": "2026-12-09",
+   "fuellstand_prozent": 48.47,
+   "gas_twh": 0.8211,
+   "kapazitaet_twh": 1.694,
+   "einspeicherung_gwh": 0.0,
+   "ausspeicherung_gwh": 14.7
   },
   {
    "name": "Reckrod",

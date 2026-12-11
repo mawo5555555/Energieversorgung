@@ -3607,7 +3607,7 @@
     "ziel": 11.3,
     "ende": 0.0,
     "tiefster": 0.0,
-    "fehl_twh": 3.37,
+    "fehl_twh": 3.36,
     "unter20": "2027-01-22",
     "leer": "2027-02-20"
    },
@@ -4351,7 +4351,7 @@
   "verbrauch_tag_twh": 2.48,
   "tage": 46
  },
- "stand": "2026-12-11T13:05:09Z",
+ "stand": "2026-12-11T14:05:13Z",
  "modell_version": 11,
  "rueckrechnung_lowo": {
   "netto": {
