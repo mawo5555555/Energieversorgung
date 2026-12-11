@@ -1,8 +1,8 @@
 {
- "stand": "2026-12-11T08:05:11Z",
+ "stand": "2026-12-11T09:05:08Z",
  "einheit": "GWh/Tag",
  "tag": "2026-12-09",
- "neuester_tag_in_daten": "2026-12-10",
+ "neuester_tag_in_daten": "2026-12-11",
  "gruppen": [
   {
    "name": "Norwegen",
