@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-10T19:05:09Z",
+ "stand": "2026-12-11T01:05:13Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "anlagen": [
   {
@@ -121,6 +121,16 @@
    "kapazitaet_twh": 4.74,
    "einspeicherung_gwh": 0.0,
    "ausspeicherung_gwh": 7.7
+  },
+  {
+   "name": "Wolfersberg",
+   "firma": "bayernugs GmbH",
+   "gastag": "2026-12-09",
+   "fuellstand_prozent": 1.04,
+   "gas_twh": 0.0424,
+   "kapazitaet_twh": 4.088,
+   "einspeicherung_gwh": 0.0,
+   "ausspeicherung_gwh": 0.0
   },
   {
    "name": "Peckensen",
@@ -301,6 +311,16 @@
    "kapazitaet_twh": 1.514,
    "einspeicherung_gwh": 0.0,
    "ausspeicherung_gwh": 0.0
+  },
+  {
+   "name": "Enschede - Epe (Eneco)",
+   "firma": "Eneco Gasspeicher BV",
+   "gastag": "2026-12-09",
+   "fuellstand_prozent": 64.49,
+   "gas_twh": 0.9256,
+   "kapazitaet_twh": 1.4352,
+   "einspeicherung_gwh": 2.38,
+   "ausspeicherung_gwh": 0.8
   },
   {
    "name": "Harsefeld",
