@@ -1,11 +1,11 @@
 {
- "stand": "2026-12-11T09:05:08Z",
+ "stand": "2026-12-11T10:05:08Z",
  "rhein": {
-  "pegel_cm": 98.0,
+  "pegel_cm": 97.0,
   "zustand": "normal",
   "min_30t": 16.0,
   "max_30t": 242.0,
-  "zeit": "2026-12-11T10:00:00+01:00",
+  "zeit": "2026-12-11T11:00:00+01:00",
   "quelle": "Pegelonline (WSV), Pegel Kaub"
  },
  "industrie": {
@@ -67,7 +67,7 @@
  "nachbarn_wetter": [
   {
    "land": "Frankreich",
-   "temp_naechste_7": 8.4,
+   "temp_naechste_7": 8.5,
    "temp_letzte_7": 5.6
   },
   {
@@ -77,17 +77,17 @@
   },
   {
    "land": "Niederlande",
-   "temp_naechste_7": 8.3,
+   "temp_naechste_7": 8.4,
    "temp_letzte_7": 7.8
   },
   {
    "land": "Österreich",
-   "temp_naechste_7": 6.0,
+   "temp_naechste_7": 5.0,
    "temp_letzte_7": 0.7
   },
   {
    "land": "Italien",
-   "temp_naechste_7": 8.2,
+   "temp_naechste_7": 8.3,
    "temp_letzte_7": 4.7
   }
  ]
