@@ -1,65 +1,61 @@
 {
- "stand": "2026-12-11T10:05:08Z",
+ "stand": "2026-12-11T12:05:08Z",
  "einheit": "GWh/Tag",
- "tag": "2026-12-09",
+ "tag": "2026-12-10",
  "neuester_tag_in_daten": "2026-12-11",
  "gruppen": [
   {
    "name": "Norwegen",
-   "einspeisung": 747.1,
+   "einspeisung": 751.6,
    "ausfuhr": 0.0,
-   "netto": 747.1
+   "netto": 751.6
   },
   {
    "name": "Niederlande",
-   "einspeisung": 842.3,
-   "ausfuhr": 708.0,
-   "netto": 134.3
+   "einspeisung": 191.1,
+   "ausfuhr": 722.3,
+   "netto": -531.2
   },
   {
    "name": "Belgien",
-   "einspeisung": 713.1,
-   "ausfuhr": 713.1,
+   "einspeisung": 742.7,
+   "ausfuhr": 742.7,
    "netto": 0.0
   },
   {
    "name": "Tschechien",
-   "einspeisung": 79.1,
-   "ausfuhr": 79.4,
-   "netto": -0.3
+   "einspeisung": 53.1,
+   "ausfuhr": 103.7,
+   "netto": -50.6
   },
   {
    "name": "Österreich",
-   "einspeisung": 189.3,
-   "ausfuhr": 48.3,
-   "netto": 141.0
+   "einspeisung": 214.5,
+   "ausfuhr": 70.7,
+   "netto": 143.8
   },
   {
    "name": "Polen",
-   "einspeisung": 47.7,
-   "ausfuhr": 47.7,
-   "netto": 0.0
+   "einspeisung": 28.0,
+   "ausfuhr": 27.7,
+   "netto": 0.4
   },
   {
    "name": "Dänemark",
-   "einspeisung": 4.1,
-   "ausfuhr": 4.1,
-   "netto": 0.0
+   "einspeisung": 0.0,
+   "ausfuhr": 8.0,
+   "netto": -8.0
   },
   {
    "name": "Frankreich",
-   "einspeisung": 0.0,
-   "ausfuhr": 0.0,
-   "netto": 0.0
+   "einspeisung": null,
+   "ausfuhr": null,
+   "netto": null
   }
  ],
- "summe_einspeisung": 2622.7,
- "summe_netto": 1022.1,
+ "summe_einspeisung": 1981.0,
+ "summe_netto": 306.0,
  "verlauf": [
-  [
-   "2026-11-30",
-   921.2
-  ],
   [
    "2026-12-01",
    993.5
@@ -95,11 +91,13 @@
   [
    "2026-12-09",
    1022.1
+  ],
+  [
+   "2026-12-10",
+   306.0
   ]
  ],
  "ohne_daten": [],
  "quelle": "ENTSOG Transparency Platform",
- "hinweis": "ENTSOG-Messpunkte (Physical Flow). Pro Punkt, Richtung und Tag gilt der höchste gemeldete Wert, weil beide Netzbetreiber dieselbe Menge melden. Es werden virtuelle Handelspunkte (VIP) genutzt, wo es sie gibt, und keine Speicheranbindungen. Netto = Einspeisung nach Deutschland minus Ausfuhr aus Deutschland an denselben Punkten. Norwegen kommt über den Punkt Dornum GASPOOL, die alten Punkte Emden/Dornum EPT melden nichts mehr.",
- "fehler": "HTTPError: HTTP Error 503: Service Unavailable",
- "fehler_stand": "2026-12-11T11:05:08Z"
+ "hinweis": "ENTSOG-Messpunkte (Physical Flow). Pro Punkt, Richtung und Tag gilt der höchste gemeldete Wert, weil beide Netzbetreiber dieselbe Menge melden. Es werden virtuelle Handelspunkte (VIP) genutzt, wo es sie gibt, und keine Speicheranbindungen. Netto = Einspeisung nach Deutschland minus Ausfuhr aus Deutschland an denselben Punkten. Norwegen kommt über den Punkt Dornum GASPOOL, die alten Punkte Emden/Dornum EPT melden nichts mehr."
 }
