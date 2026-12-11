@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-11T17:05:09Z",
+ "stand": "2026-12-11T18:05:08Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "laender": [
   {
@@ -7,10 +7,10 @@
    "name": "Europäische Union",
    "gastag": "2026-12-09",
    "fuellstand_prozent": 58.85,
-   "gas_twh": 666.4147,
+   "gas_twh": 666.3675,
    "kapazitaet_twh": 1132.3616,
-   "einspeicherung_gwh": 240.16,
-   "ausspeicherung_gwh": 6288.3
+   "einspeicherung_gwh": 243.68,
+   "ausspeicherung_gwh": 6352.4
   },
   {
    "code": "DE",
@@ -26,10 +26,10 @@
    "code": "NL",
    "name": "Niederlande",
    "gastag": "2026-12-09",
-   "fuellstand_prozent": 50.31,
-   "gas_twh": 72.4718,
+   "fuellstand_prozent": 50.32,
+   "gas_twh": 72.4754,
    "kapazitaet_twh": 144.0428,
-   "einspeicherung_gwh": 59.45,
+   "einspeicherung_gwh": 62.98,
    "ausspeicherung_gwh": 626.0
   },
   {
@@ -56,11 +56,11 @@
    "code": "IT",
    "name": "Italien",
    "gastag": "2026-12-09",
-   "fuellstand_prozent": 77.49,
-   "gas_twh": 157.6319,
+   "fuellstand_prozent": 77.46,
+   "gas_twh": 157.5669,
    "kapazitaet_twh": 203.4249,
    "einspeicherung_gwh": 0.27,
-   "ausspeicherung_gwh": 1022.5
+   "ausspeicherung_gwh": 1077.6
   },
   {
    "code": "PL",
@@ -91,6 +91,16 @@
    "kapazitaet_twh": 68.0767,
    "einspeicherung_gwh": 0.0,
    "ausspeicherung_gwh": 459.4
+  },
+  {
+   "code": "ES",
+   "name": "Spanien",
+   "gastag": "2026-12-09",
+   "fuellstand_prozent": 73.63,
+   "gas_twh": 26.3829,
+   "kapazitaet_twh": 35.8318,
+   "einspeicherung_gwh": 0.0,
+   "ausspeicherung_gwh": 167.2
   },
   {
    "code": "BE",
@@ -133,7 +143,5 @@
    "ausspeicherung_gwh": 207.8
   }
  ],
- "ohne_daten": [
-  "ES"
- ]
+ "ohne_daten": []
 }
