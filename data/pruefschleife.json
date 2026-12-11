@@ -1,28 +1,28 @@
 {
- "stand": "2026-12-10T06:37:29Z",
- "datum": "2026-12-10",
+ "stand": "2026-12-11T00:06:22Z",
+ "datum": "2026-12-11",
  "einheit": "Prozentpunkte Füllstand, Vorhersage minus Ist (plus = zu optimistisch)",
  "alle": {
   "3": {
-   "n": 26,
-   "mae": 0.32,
-   "bias": -0.0,
-   "unabhaengig": 9,
+   "n": 28,
+   "mae": 0.31,
+   "bias": -0.02,
+   "unabhaengig": 10,
    "trefferquote": null,
    "treffer_n": 0
   },
   "7": {
-   "n": 22,
-   "mae": 0.59,
-   "bias": -0.1,
+   "n": 24,
+   "mae": 0.58,
+   "bias": -0.05,
    "unabhaengig": 4,
    "trefferquote": null,
    "treffer_n": 0
   },
   "14": {
-   "n": 15,
+   "n": 17,
    "mae": 0.86,
-   "bias": 0.01,
+   "bias": 0.11,
    "unabhaengig": 2,
    "trefferquote": null,
    "treffer_n": 0
@@ -89,6 +89,14 @@
   },
   {
    "datum": "2026-12-10",
+   "mae3": null,
+   "mae7": null,
+   "bias7": null,
+   "trefferquote": null,
+   "n": 0
+  },
+  {
+   "datum": "2026-12-11",
    "mae3": null,
    "mae7": null,
    "bias7": null,

@@ -1,0 +1,18 @@
+{
+"tag":"2026-12-11",
+"t0":1796947200,
+"werte":111,
+"letzter":[1796947310,49.9558],
+"quelle":"Energy-Charts (Fraunhofer ISE), CC BY 4.0, Messpunkt Freiburg",
+"einheit":"Abweichung von 50 Hz in mHz je Minute (m Mittel, lo/hi 1-s-Extreme, sd Streuung, a05/a10/a15 Sekunden außerhalb)",
+"m":[-43.4,-44.2],
+"lo":[-54.1,-52.2],
+"hi":[-16.4,-36.5],
+"sd":[9.5,4.7],
+"n":[60,51],
+"a05":[16,7],
+"a10":[0,0],
+"a15":[0,0],
+"schnipsel":{"1796947202":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-16,-19,-22,-25,-28,-30,-31,-31,-33,-33,-34,-35,-36,-36,-36,-36,-36,-36,-37,-39,-41,-42,-44,-46,-48,-50,-52,-53,-53,-53,-52,-53,-54,-54,-52,-50,-49,-48,-49,-49,-48,-47,-48,-47,-47,-47,-47,-47]},
+"fertig":false
+}
