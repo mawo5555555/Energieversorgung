@@ -4544,5 +4544,7 @@
   "bis14": 0.9,
   "anzahl": 176
  },
- "quelle": "GIE AGSI+ (Speicherdaten seit 2018), Open-Meteo (Temperaturen), eigene Berechnung"
+ "quelle": "GIE AGSI+ (Speicherdaten seit 2018), Open-Meteo (Temperaturen), eigene Berechnung",
+ "fehler": "ValueError: zu wenig Daten für die Schätzung",
+ "fehler_stand": "2026-12-11T02:05:13Z"
 }
