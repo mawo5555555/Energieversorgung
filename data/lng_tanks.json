@@ -1,13 +1,13 @@
 {
- "stand": "2026-12-11T21:05:08Z",
+ "stand": "2026-12-11T23:05:08Z",
  "quelle": "GIE ALSI (alsi.gie.eu)",
  "deutschland": {
   "name": "Deutschland gesamt",
   "firma": "",
-  "gastag": "2026-12-10",
+  "gastag": "2026-12-11",
   "fuellstand_prozent": null,
-  "inhalt_gwh": 2059.75,
-  "ausspeisung_gwh": 412.2,
+  "inhalt_gwh": 2771.21,
+  "ausspeisung_gwh": 567.4,
   "anlieferung_schiffe": null,
   "verlauf": [
    [
@@ -49,6 +49,10 @@
    [
     "2026-12-10",
     null
+   ],
+   [
+    "2026-12-11",
+    null
    ]
   ]
  },
@@ -56,7 +60,7 @@
   {
    "name": "Wilhelmshaven LNG Terminal 1 (FSRU Hoegh Esperanza)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-12-10",
+   "gastag": "2026-12-11",
    "fuellstand_prozent": null,
    "inhalt_gwh": 638.58,
    "ausspeisung_gwh": 60.1,
@@ -65,7 +69,7 @@
   {
    "name": "Brunsbuettel LNG Terminal 1 (FSRU Hoegh Gannet)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-12-10",
+   "gastag": "2026-12-11",
    "fuellstand_prozent": null,
    "inhalt_gwh": 346.96,
    "ausspeisung_gwh": 112.0,
@@ -74,7 +78,7 @@
   {
    "name": "Stade LNG Terminal 1 (FSRU Energos Force)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-12-10",
+   "gastag": "2026-12-11",
    "fuellstand_prozent": null,
    "inhalt_gwh": 303.65,
    "ausspeisung_gwh": 121.0,
@@ -83,7 +87,7 @@
   {
    "name": "Wilhelmshaven LNG Terminal 2 (FSRU Excelerate Excelsior)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-12-10",
+   "gastag": "2026-12-11",
    "fuellstand_prozent": null,
    "inhalt_gwh": 647.29,
    "ausspeisung_gwh": 117.4,
@@ -92,10 +96,10 @@
   {
    "name": "Mukran LNG Terminal (FSRU Neptune / FSRU Energos Power)",
    "firma": "Deutsche ReGas GmbH & Co. KGaA",
-   "gastag": "2026-12-10",
+   "gastag": "2026-12-11",
    "fuellstand_prozent": null,
-   "inhalt_gwh": 123.26,
-   "ausspeisung_gwh": 1.7,
+   "inhalt_gwh": 834.72,
+   "ausspeisung_gwh": 156.9,
    "anlieferung_schiffe": null
   }
  ]
