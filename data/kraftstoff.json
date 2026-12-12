@@ -1,23 +1,23 @@
 {
- "stand": "2026-12-12T10:05:06Z",
+ "stand": "2026-12-12T11:05:10Z",
  "preise": {
   "diesel": {
    "min": 1.879,
-   "median": 1.989,
+   "median": 2.039,
    "max": 2.899,
-   "anzahl": 331
+   "anzahl": 329
   },
   "e5": {
    "min": 1.699,
-   "median": 1.779,
+   "median": 1.829,
    "max": 2.709,
-   "anzahl": 325
+   "anzahl": 323
   },
   "e10": {
    "min": 1.639,
-   "median": 1.719,
+   "median": 1.769,
    "max": 2.689,
-   "anzahl": 319
+   "anzahl": 317
   }
  },
  "stationen": 332,
