@@ -1,20 +1,20 @@
 {
- "stand": "2026-12-12T07:41:25Z",
- "daten_stand_ms": 1797058800000,
+ "stand": "2026-12-12T08:05:11Z",
+ "daten_stand_ms": 1797060600000,
  "erzeugung_mw": {
-  "Braunkohle": 9486,
-  "Steinkohle": 5397,
-  "Erdgas": 11419,
+  "Braunkohle": 9531,
+  "Steinkohle": 5398,
+  "Erdgas": 11696,
   "Kernenergie": 0,
-  "Wind offshore": 6489,
-  "Wind onshore": 20591,
-  "Photovoltaik": 29,
-  "Wasserkraft": 1481,
-  "Sonstige Konventionelle": 1864,
+  "Wind offshore": 6072,
+  "Wind onshore": 20505,
+  "Photovoltaik": 148,
+  "Wasserkraft": 1468,
+  "Sonstige Konventionelle": 1862,
   "Sonstige Erneuerbare": 96,
-  "Pumpspeicher": 395
+  "Pumpspeicher": 149
  },
- "verbrauch_mw": 54203,
+ "verbrauch_mw": 56096,
  "preis_eur_mwh": 166.41,
  "preis_verlauf": [
   [
