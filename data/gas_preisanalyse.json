@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T21:05:14Z",
+ "stand": "2026-12-12T22:05:08Z",
  "quelle": "Yahoo Finance (TTF) und GIE AGSI+",
  "jahre": [
   {
@@ -21,9 +21,9 @@
    "tage": 214
   },
   {
-   "jahr": 2021,
-   "ttf_mittel": 44.8,
-   "einspeicherung_mittel_gwh": 688,
+   "jahr": 2022,
+   "ttf_mittel": 151.2,
+   "einspeicherung_mittel_gwh": 980,
    "tage": 214
   },
   {
@@ -51,7 +51,7 @@
    "tage": 214
   }
  ],
- "korrelation": 0.12,
+ "korrelation": 0.66,
  "anzahl_jahre": 8,
  "ttf_aktuell": 74.7,
  "perzentil_seit_2018": 84,
