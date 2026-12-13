@@ -1,10 +1,10 @@
-/* Energie Brandenburg · App v1.2.4
+/* Energie Brandenburg · App v1.3.0
  * Rahmen, Navigation, Lage-Seite (Hero, Ampel, Mini-Kacheln, Hinweise), Sheets, Logbuch.
  * Die Detail-Kacheln (render*-Funktionen der alten Seite) kommen aus legacy-render.js (window.LegacyRender).
  * Daten: ../data/*.json (DATA_PFAD ist die einzige Stelle, die beim Umzug von app/ in die Wurzel angepasst wird). */
 (function () {
   "use strict";
-  var VERSION = "1.2.4";
+  var VERSION = "1.3.0";
   var DATA_PFAD = "../data/";
   var L = window.LegacyRender;
   var esc = L.esc, nf = L.nf, nf0 = L.nf0, nf2 = L.nf2, nf3 = L.nf3;
@@ -426,6 +426,7 @@
   }
   function versionKachel() {
     var k = kachelHtml('<dl class="kv" id="version-kv"></dl><details><summary>Was ist neu?</summary><ul class="plain">' +
+      '<li><strong>1.3.0</strong> (13.12.2026): Ausfälle nach Fable-Prüfung: echte Einbrüche werden nicht mehr als Messfehler verworfen, Einstufung braucht Messung + Bestätigung (weniger Fehlalarme), Gründe je Land, eigener Abruf alle 15 min mit Zeitlimit, veralteter Stand rot, Alarm meldet sich bei Änderung erneut, Spanien-Zeit korrigiert, Portugal beim Internetverkehr.</li>' +
       '<li><strong>1.2.4</strong> (13.12.2026): Ausfälle: Warnung, wenn mehrere europäische Datenquellen gleichzeitig nicht antworten (möglicher Großausfall).</li>' +
       '<li><strong>1.2.3</strong> (13.12.2026): Ausfälle: Kraftwerke und Import (Kohle, Gas, Import/Export je Land gegen üblich), Internetverkehr je Land (Cloudflare Radar) mit Einbruch-Erkennung; ungeplante Kraftwerksausfälle (ENTSO-E) vorbereitet, starten mit dem Schlüssel.</li>' +
       '<li><strong>1.2.2</strong> (13.12.2026): Ausfälle: Zugausfälle an 20 Großbahnhöfen (Deutsche Bahn OpenBoards) als Karte und Liste; fallen an mehreren Bahnhöfen gleichzeitig viele Züge aus, steigt die Stufe für Deutschland.</li>' +

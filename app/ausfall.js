@@ -67,7 +67,7 @@
       liveDaten.gb = (d.data || []).map(function (x) { return [Date.parse(x.measurementTime), x.frequency]; }); liveZeit.gb = Date.now();
     }).catch(function (e) { liveDaten.gbF = e.message; }));
     if (alles || !liveZeit.es || Date.now() - liveZeit.es > 4 * 60000) {
-      var a = new Date(jetzt - 3 * 3600000), b = new Date(+jetzt + 3600000);
+      var a = new Date(jetzt - 3 * 3600000), b = new Date(+jetzt + 3 * 3600000); // REE liest Ortszeit: Fenster großzügig
       var f = function (d) { return d.toISOString().slice(0, 16); };
       p.push(j("https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?start_date=" + f(a) + "&end_date=" + f(b) + "&time_trunc=hour").then(function (d) {
         var r = {}; (d.included || []).forEach(function (x) { r[x.type] = x.attributes.values; });
@@ -123,11 +123,15 @@
     var uk = liveDaten.uk;
     if (uk) h.push(kachelLive(uk.k > 20000 ? "schlecht" : uk.k > 2000 ? "warn" : "gut", "Störungen London/Südengland", zahl(uk.n), zahl(uk.k) + " Kunden ohne Strom · UK Power Networks live"));
     var Lst = d0() && d0().last || {};
-    var schlimm = Object.keys(Lst).filter(function (k) { var x = Lst[k]; return k.charAt(0) !== "_" && x && x.sprung != null && !x.unsicher && (x.rauschen || 0) <= 20 && x.sprung <= -Math.max(15, 3 * (x.rauschen || 0)); });
+    // gleiche Regel wie ampel() im Skript: frischer Wert, Einbruch gegen Trend; große Einbrüche zählen (nicht mehr als „unsicher“ verworfen)
+    var schlimm = Object.keys(Lst).filter(function (k) { var x = Lst[k]; if (k.charAt(0) === "_" || !x || x.unsicher || (x.alter_min || 0) > 360) return false; var s = x.sprung != null ? x.sprung : x.abw; return s != null && (s <= -Math.max(15, 3 * (x.rauschen || 0)) || (x.einbruch && s <= -10)); });
     if (schlimm.length) alarm.push("Verbrauchseinbruch: " + schlimm.join(", "));
     el.innerHTML = (alarm.length ? '<div class="af-alarm" role="alert"><b>Mögliche Großstörung</b><span>' + esc(alarm.join(" · ")) + "</span></div>" : "") + '<div class="af-live-g">' + h.join("") + "</div>" +
       '<p class="meta af-live-fuss"><span class="af-live-punkt" aria-hidden="true"></span>Live, alle 15 Sekunden · zuletzt ' + new Date().toLocaleTimeString("de-DE") + (HA && HA.status === "verbunden" ? "" : " · Deutschland sekundengenau: Home Assistant unter Strom → Meine Messpunkte verbinden") + "</p>";
-    if (alarm.length && !liveDaten.gemeldet) { liveDaten.gemeldet = 1; A().log("info", "Ausfälle Live-Alarm: " + alarm.join(" · ")); A().toast("Achtung: " + alarm[0]); }
+    // erneut melden, sobald sich der Alarminhalt ändert; ohne Alarm zurücksetzen
+    var akey = alarm.join(" · ");
+    if (alarm.length && liveDaten.gemeldet !== akey) { liveDaten.gemeldet = akey; A().log("info", "Ausfälle Live-Alarm: " + akey); A().toast("Achtung: " + alarm[0]); }
+    if (!alarm.length) liveDaten.gemeldet = null;
   }
   function d0() { return A().daten.stromausfall; }
   function liveStart() {
@@ -175,7 +179,9 @@
       var rel = Math.max.apply(null, fz.map(function (f) { return f.abw / grenze[f.name]; })), mx = Math.max.apply(null, fz.map(function (f) { return f.abw; }));
       h.push(chip(rel < 1 ? "gut" : rel < 2 ? "warn" : "schlecht", rel < 1 ? "Netzfrequenz stabil" : "Frequenzabweichung " + mx + " mHz", fz.map(function (f) { return f.name + " " + f.hz.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 3 }); }).join(" · ")));
     }
-    h.push(chip("", "Stand " + zeit(d.stand), alter(d.stand)));
+    var altMin = (Date.now() - Date.parse(d.stand)) / 60000;
+    h.push(chip(altMin > 90 ? "schlecht" : "", "Stand " + zeit(d.stand), altMin > 90 ? alter(d.stand) + " – Lagebild veraltet (Abruf hängt oder Server weg)" : alter(d.stand)));
+    if ((d.veraltet || []).length) h.push(chip("warn", d.veraltet.length + " Länder ohne frische Verbrauchswerte", "Älter als 6 h, nicht bewertet: " + d.veraltet.join(", ")));
     root.querySelector("#af-chips").innerHTML = h.join("");
   }
   function chip(k, t, u) { return '<div class="af-chip ' + k + '"><b>' + esc(t) + "</b><small>" + esc(u) + "</small></div>"; }
@@ -195,6 +201,7 @@
       if (x.verkehr && x.verkehr.anomalie) teile.push("Cloudflare meldet Verkehrseinbruch");
       if (x.cf) teile.push(x.cf + " laufender Ausfall laut Cloudflare (Ursache Strom)");
       if (x.ioda) teile.push("Internetausfall-Wert " + zahl(x.ioda));
+      if (x.stufe && (x.gruende || []).length) teile.unshift("Grund: " + x.gruende.join(" + "));
       return '<details class="af-land" data-land="' + c + '"><summary class="zeile"><span class="af-punkt" style="background:' + st.f + '"></span><span class="z-t">' + esc(x.name) + " <em>" + esc(st.n) + "</em><small>" + esc(teile.join(" · ") || "keine Meldungen") + "</small></span></summary>" +
         '<div class="af-news">' + ((x.top || []).length ? (x.top || []).map(function (n) { return '<a href="' + esc(n.u) + '" target="_blank" rel="noopener noreferrer">' + esc(n.t) + "<small>" + esc(n.s) + " · " + zeit(n.z) + "</small></a>"; }).join("") : '<p class="meta">Keine Schlagzeilen in den letzten 24 Stunden.</p>') +
         '<button type="button" class="knopf af-zoom" data-land="' + c + '">Auf der Karte zeigen</button></div></details>';

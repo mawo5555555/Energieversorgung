@@ -69,7 +69,13 @@ LAENDER = {
 EUROPA_BBOX = (-25.0, 34.0, 45.0, 72.0)  # lon_min, lat_min, lon_max, lat_max
 
 
+START = time.time()
+BUDGET_S = int(os.environ.get("AUSFALL_BUDGET_S", "420"))   # danach wird geschrieben, was da ist
+MAX_TIMEOUT = int(os.environ.get("AUSFALL_MAX_TIMEOUT", "20"))
+
+
 def http(url, headers=None, timeout=40, data=None):
+    timeout = min(timeout, MAX_TIMEOUT)
     req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read().decode("utf-8", "replace")
@@ -160,7 +166,7 @@ EC_LAENDER = ["de", "at", "fr", "be", "nl", "ie", "es", "pt", "it", "dk", "se", 
               "ba", "rs", "me", "mk", "gr", "bg", "ro", "ch", "no", "al"]
 
 
-def _vergleich(werte, tick_s, weglassen=0, fenster=3):
+def _vergleich(werte, tick_s, weglassen=0, fenster=1):
     """werte: Liste (ts, MW). Mittel der letzten `fenster` Werte gegen dieselben Uhrzeiten vor 7 Tagen
     (gleicher Wochentag), sonst Median der Vortage. `weglassen`: jüngste Werte überspringen (oft noch unvollständig)."""
     werte = [(t, v) for t, v in werte if v is not None and v > 0]
@@ -181,10 +187,13 @@ def _vergleich(werte, tick_s, weglassen=0, fenster=3):
     if not jetzt:
         return None
     v0, m = sum(jetzt) / len(jetzt), sum(basis) / len(basis)
-    # Sprünge innerhalb des Fensters → Datenfehler, nicht Ausfall
-    spr = max(jetzt) / min(jetzt) if min(jetzt) > 0 else 99
-    out = {"mw": round(v0), "ueblich": round(m), "abw": round((v0 / m - 1) * 100, 1), "zeit": datetime.fromtimestamp(werte[-1][0], timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}
-    if spr > 1.35 or abs(out["abw"]) > 60:
+    out = {"mw": round(v0), "ueblich": round(m), "abw": round((v0 / m - 1) * 100, 1), "zeit": datetime.fromtimestamp(werte[-1][0], timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+           "alter_min": round((NOW.timestamp() - werte[-1][0]) / 60)}
+    # Großer Einbruch ist ein Kandidat (braucht zweite Quelle), kein Datenfehler. Unsicher nur bei unplausiblem Anstieg.
+    vor = [v for _, v in werte[-4:-1]]
+    if vor and v0 < 0.74 * (sum(vor) / len(vor)):
+        out["einbruch"] = 1
+    if out["abw"] > 60:
         out["unsicher"] = 1
     # Tagestrend: Abweichung zur Vorwoche in den 3 bis 24 Stunden davor (Wetter, Feiertag).
     # Ein Ausfall ist ein plötzlicher Einbruch gegenüber diesem Trend.
@@ -210,10 +219,10 @@ def _erzeugung(d):
     """Kohle, Gas und Import-Saldo (positiv = Import) jetzt gegen den Median derselben Uhrzeit der letzten 7 Tage (MW)."""
     ts = d.get("unix_seconds") or []
     reihen = {p.get("name"): p.get("data") or [] for p in d.get("production_types", [])}
-    out = {}
+    out, zeit = {}, None
     for k, namen in ERZ_TYPEN.items():
-        serien = [reihen[n] for n in namen if n in reihen]
-        if not serien:
+        serien = [reihen[n] for n in namen if n in reihen and len(reihen[n]) == len(ts)]
+        if not serien or not ts:
             continue
         werte = [None if any(x[i] is None for x in serien) else sum(x[i] for x in serien) for i in range(len(ts))]
         i = next((j for j in range(len(werte) - 2, -1, -1) if werte[j] is not None), None)   # letzten (oft unvollständigen) Wert weglassen
@@ -224,8 +233,10 @@ def _erzeugung(d):
         out[k] = round(werte[i])
         if len(frueher) >= 4:
             out[k + "_ueblich"] = round(median(frueher))
-    if out:
-        out["zeit"] = datetime.fromtimestamp(ts[i], timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+        if k == "kohle" or zeit is None:
+            zeit = ts[i]
+    if out and zeit:
+        out["zeit"] = datetime.fromtimestamp(zeit, timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     return out
 
 
@@ -239,6 +250,8 @@ def q_last_ec(alt):
     ende = NOW.strftime("%Y-%m-%dT%H:00Z")
     out = {}
     for c in EC_LAENDER:
+        if time.time() - START > BUDGET_S + 240:   # Teilergebnis statt Abbruch des ganzen Laufs
+            break
         for versuch in range(2):
             try:
                 d = get_json(f"https://api.energy-charts.info/public_power?country={c}&start={start}&end={ende}", timeout=40)
@@ -249,7 +262,10 @@ def q_last_ec(alt):
                     v = _vergleich(list(zip(ts, load)), tick, weglassen=1)
                     if v:
                         v["q"] = "ec"
-                        e = _erzeugung(d)
+                        try:
+                            e = _erzeugung(d)
+                        except Exception:  # noqa: BLE001
+                            e = None
                         if e:
                             v["erz"] = e
                         out[c.upper()] = v
@@ -281,16 +297,26 @@ def q_last_gb():
 
 def q_last_es():
     """Red Eléctrica (REData, offen): Spanien Echtzeit-Verbrauch gegen die eigene Vorhersage."""
-    heute = (NOW - timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M")
-    bis = (NOW + timedelta(hours=1)).strftime("%Y-%m-%dT%H:%M")
+    from zoneinfo import ZoneInfo
+    mad = NOW.astimezone(ZoneInfo("Europe/Madrid"))   # REE liest start/end als Ortszeit
+    heute = (mad - timedelta(hours=6)).strftime("%Y-%m-%dT%H:%M")
+    bis = (mad + timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M")
     d = get_json(f"https://apidatos.ree.es/es/datos/demanda/demanda-tiempo-real?start_date={heute}&end_date={bis}&time_trunc=hour", timeout=40)
     reihen = {x["type"]: {v["datetime"][:16]: v["value"] for v in x["attributes"]["values"]} for x in d.get("included", [])}
+    voll = {v["datetime"][:16]: v["datetime"] for x in d.get("included", []) for v in x["attributes"]["values"]}
     real, prev = reihen.get("Real") or {}, reihen.get("Prevista") or {}
     gem = sorted(k for k in real if k in prev)
     if not gem:
         raise RuntimeError("keine Werte")
     k = gem[-1]
-    return {"ES": {"mw": round(real[k]), "ueblich": round(prev[k]), "abw": round((real[k] / prev[k] - 1) * 100, 1), "zeit": iso(k), "q": "ree", "basis": "Vorhersage REE"}}
+    t = datetime.fromisoformat(voll[k].replace(".000", ""))
+    vor = [real[x] for x in gem[-4:-1]]
+    out = {"mw": round(real[k]), "ueblich": round(prev[k]), "abw": round((real[k] / prev[k] - 1) * 100, 1), "zeit": t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+           "alter_min": round((NOW - t).total_seconds() / 60), "q": "ree", "basis": "Vorhersage REE"}
+    out["sprung"] = out["abw"]   # Vorhersage enthält Wetter/Feiertag schon
+    if vor and real[k] < 0.74 * (sum(vor) / len(vor)):
+        out["einbruch"] = 1
+    return {"ES": out}
 
 
 def _zahl_nb(x):
@@ -348,7 +374,7 @@ def q_frequenz():
         pass
     try:
         d = get_json("https://driftsdata.statnett.no/restapi/Frequency/BySecond?From=" + NOW.strftime("%Y-%m-%d"), timeout=40)
-        f = _freq_kurz(d.get("Measurements") or [])
+        f = _freq_kurz((d.get("Measurements") or [])[-3600:])   # letzte Stunde (1 Wert/s)
         if f:
             f.update({"name": "Nordeuropa", "quelle": "Statnett"})
             out["NORD"] = f
@@ -501,7 +527,15 @@ TLD = {"GB": (".uk",), "MD": (".md",), "ME": (".me",), "UA": (".ua",), "TR": (".
 
 
 # automatisch erzeugte „möglich/Störungsliste“-Seiten ohne konkretes Ereignis
-SPAM_RE = re.compile(r"Stromausfälle? möglich|Diese Störungen liegen vor|Wo es momentan zu Störungen", re.I)
+SPAM_RE = re.compile(r"Stromausfälle? möglich|Diese Störungen liegen vor|Wo es momentan zu Störungen|heute,? \d{1,2}\.\d{1,2}\.\d{2,4}|"
+                     r"Jahrestag|vor einem Jahr|ein Jahr nach|Rückblick|anniversary|years? ago|il y a un an|aniversario", re.I)
+# Titel über ein anderes Land zählen nicht für das Land der Zeitung (z. B. „Stromausfall in Spanien“ in deutschen Medien)
+AUSLAND_DE = ["Spanien", "Portugal", "Frankreich", "Italien", "Polen", "Tschechien", "Niederlande", "Belgien", "Dänemark", "Schweden", "Norwegen",
+              "Finnland", "Großbritannien", "England", "Irland", "Ukraine", "Russland", "Türkei", "Griechenland", "Kroatien", "Serbien", "Rumänien",
+              "Bulgarien", "Ungarn", "Slowakei", "Slowenien", "Kosovo", "Albanien", "Moldau", "Balkan", "Iberische", "USA", "Kuba", "Chile", "Iran", "Irak",
+              "Südafrika", "Pakistan", "Indien", "Venezuela", "Puerto Rico", "Argentinien", "Brasilien", "Mexiko", "Japan", "China", "Australien"]
+AUSLAND_RE = {"DE": re.compile("|".join(AUSLAND_DE + ["Österreich", "Schweiz"])), "AT": re.compile("|".join(AUSLAND_DE + ["Deutschland", "Schweiz"])),
+              "CH": re.compile("|".join(AUSLAND_DE + ["Deutschland", "Österreich"]))}
 
 
 def stamm(b):
@@ -529,7 +563,7 @@ def gnews(land):
         titel = it.findtext("title", "")
         src = it.find("source")
         dom = urllib.parse.urlparse(src.get("url", "") if src is not None else "").netloc.lower()
-        if not dom.endswith(tlds) or not any(st in titel.lower() for st in stems) or SPAM_RE.search(titel):
+        if not dom.endswith(tlds) or not any(st in titel.lower() for st in stems) or SPAM_RE.search(titel) or (land in AUSLAND_RE and AUSLAND_RE[land].search(titel)):
             continue
         items.append({"t": titel[:180], "u": it.findtext("link", ""), "z": d.strftime("%Y-%m-%dT%H:%MZ"), "s": src.text if src is not None else ""})
     items.sort(key=lambda x: x["z"], reverse=True)
@@ -626,7 +660,7 @@ def q_cloudflare():
     return out
 
 
-CF_VERKEHR_LAENDER = ["DE", "AT", "CH", "FR", "NL", "BE", "LU", "PL", "CZ", "DK", "IT", "ES", "GB"]
+CF_VERKEHR_LAENDER = ["DE", "AT", "CH", "FR", "NL", "BE", "LU", "PL", "CZ", "DK", "IT", "ES", "PT", "GB"]
 
 
 def q_cf_verkehr():
@@ -782,45 +816,46 @@ def median(xs):
     return xs[len(xs) // 2] if xs else None
 
 
-def ampel(land, punkte, news, ioda, warnungen, basis, last=None, cf=None, bahn=None, verkehr=None):
-    """Einstufung je Land: 0 ruhig, 1 lokale Meldungen, 2 auffällig, 3 großflächig.
-    Nachrichten zählen relativ zum Üblichen (Median der letzten 7 Tage), weil manche Länder
-    dauernd Ausfallmeldungen haben (z. B. Abschaltpläne)."""
+def ampel(land, punkte, news, ioda, warnungen, basis, last=None, cf=None, bahn=None, verkehr=None, freq=None):
+    """Einstufung je Land: 0 ruhig, 1 Hinweise, 2 auffällig, 3 großflächig wahrscheinlich.
+    Stufe 3 nur, wenn ein gemessenes Signal (Verbrauch, Internetverkehr, Frequenz, Kunden ohne Strom)
+    von einer unabhängigen zweiten Signalart bestätigt wird. Schwache Einzelsignale (IODA, Bahn,
+    Nachrichten ohne Basis, Cloudflare-Vermerk allein) heben höchstens auf Stufe 1."""
     k = sum(p.get("k") or 0 for p in punkte if p["l"] == land and not p.get("g"))
     n = (news.get(land) or {}).get("n", 0) if land in news else None
     sc = (ioda.get(land) or {}).get("score", 0)
     w = sum(1 for p in warnungen if p["l"] == land)
     b = max(1, basis or 0)
     nn = n or 0
-    stufe = 0
-    if k > 0 or nn >= 2 or w:
-        stufe = 1
-    if k >= 20000 or w >= 2 or nn >= max(10, 2.5 * b) or sc >= 5000:
-        stufe = 2
-    if k >= 200000 or (basis is not None and nn >= max(30, 4 * b)) or sc >= 50000:
-        stufe = 3
-    if land == "DE" and bahn:
-        hoch = sum(1 for b in bahn if (b.get("n") or 0) >= 8 and (b.get("quote") or 0) >= 40)
-        if hoch >= 3:
-            stufe = max(stufe, 2)
-        if hoch >= 8:
-            stufe = max(stufe, 3)
     vk = verkehr or {}
-    if vk.get("anomalie"):
-        stufe = max(stufe, 1)
-    if (vk.get("abw") or 0) <= -30 and (vk.get("anomalie") or k >= 20000 or nn >= max(5, 2 * b)):
-        stufe = max(stufe, 2)
     cf = cf or {}
-    if cf.get("aktiv"):
-        stufe = max(stufe, 3 if cf.get("landesweit") else 2)
-    la = None if (last or {}).get("unsicher") else (last or {}).get("sprung", (last or {}).get("abw"))
-    bestaetigt = nn >= max(5, 2 * b) or w or k >= 20000 or (last or {}).get("q") in ("elexon", "ree", "statnett")
-    rs = (last or {}).get("rauschen") or 0
-    if la is not None and la <= -max(15, 3 * rs):
-        stufe = max(stufe, 2)
-    if la is not None and la <= -max(30, 4 * rs) and bestaetigt:
+    lt = last or {}
+    frisch = (lt.get("alter_min") or 0) <= 360
+    la = None if (lt.get("unsicher") or not frisch) else lt.get("sprung", lt.get("abw"))
+    rs = lt.get("rauschen") or 0
+    hoch = sum(1 for x in (bahn or []) if (x.get("n") or 0) >= 8 and (x.get("quote") or 0) >= 40) if land == "DE" else 0
+    news_hoch = basis is not None and nn >= max(10, 2.5 * b)
+    news_sehr = basis is not None and nn >= max(30, 4 * b)
+    # gemessene Signale
+    m_last = la is not None and (la <= -max(15, 3 * rs) or (lt.get("einbruch") and la <= -10))
+    m_last_stark = la is not None and la <= -max(30, 4 * rs)
+    m_verkehr = (vk.get("abw") or 0) <= -30 and bool(vk.get("anomalie") or (vk.get("abw") or 0) <= -50)
+    m_freq = (freq or {}).get("stufe", 0) >= 2
+    m_kunden = k >= 20000
+    gemessen = [x for x, v in (("Verbrauch", m_last), ("Internetverkehr", m_verkehr), ("Netzfrequenz", m_freq), ("Kunden ohne Strom", m_kunden)) if v]
+    # Bestätigungen (andere Signalart)
+    bestaetigung = [x for x, v in (("Behördenwarnung", w > 0), ("Nachrichten", basis is not None and nn >= max(5, 2 * b)), ("Cloudflare-Ausfall", bool(cf.get("aktiv"))),
+                                   ("Bahn", hoch >= 3), ("IODA", sc >= 5000), ("Verkehrsanomalie", bool(vk.get("anomalie")))) if v]
+    stufe = 0
+    if k > 0 or w or (nn >= (max(3, 1.5 * b) if basis is not None else 3)) or sc >= 5000 or hoch >= 3 or vk.get("anomalie") or cf.get("aktiv"):
+        stufe = 1
+    if gemessen or w >= 2 or news_hoch or (cf.get("aktiv") and (bestaetigung[1:] if bestaetigung else [])):
+        stufe = 2
+    zwei = len(set(gemessen) | set(bestaetigung)) >= 2
+    if (gemessen and zwei and (m_last_stark or m_verkehr or m_freq or k >= 200000)) or k >= 200000 or (news_sehr and gemessen):
         stufe = 3
-    return {"stufe": stufe, "kunden": k, "news": n, "basis": basis, "ioda": sc, "warnungen": w, "last": last, "cf": cf.get("aktiv", 0), "verkehr": vk or None}
+    return {"stufe": stufe, "kunden": k, "news": n, "basis": basis, "ioda": sc, "warnungen": w, "last": last, "cf": cf.get("aktiv", 0), "verkehr": vk or None,
+            "gruende": gemessen + [x for x in bestaetigung if x not in gemessen]}
 
 
 def lauf(alt=None):
@@ -829,6 +864,9 @@ def lauf(alt=None):
 
     def versuch(qid, name, land, link, fn):
         t0 = time.time()
+        if t0 - START > BUDGET_S:
+            quellen.append({"id": qid, "name": name, "land": land, "link": link, "ok": False, "fehler": "übersprungen (Zeitbudget des Laufs erschöpft)", "budget": 1})
+            return None
         try:
             res = fn()
             quellen.append({"id": qid, "name": name, "land": land, "link": link, "ok": True, "n": len(res) if hasattr(res, "__len__") else None, "ms": int((time.time() - t0) * 1000)})
@@ -837,37 +875,24 @@ def lauf(alt=None):
             quellen.append({"id": qid, "name": name, "land": land, "link": link, "ok": False, "fehler": str(e)[:160]})
             return None
 
-    for qid, name, land, link, fn in NETZBETREIBER:
-        res = versuch(qid, name, land, link, fn)
-        punkte += [p for p in (res or []) if p]
+    # Reihenfolge: schnelle Messquellen zuerst, langsame (Energy-Charts, Nachrichten) zuletzt -> bei Zeitnot fehlt nur Langsames
     last = {}
-    r = versuch("last_ec", "Energy-Charts: Stromverbrauch je Land (ENTSO-E), Vergleich mit Vortagen", "EU", "https://www.energy-charts.info", lambda: q_last_ec(alt))
-    ec_stand = None
-    if r:
-        last.update(r[0]); ec_stand = r[1]; quellen[-1]["n"] = len(r[0])
+    frequenz = versuch("frequenz", "Netzfrequenz GB (Elexon) und Nordeuropa (Statnett)", "EU", "https://data.elexon.co.uk", q_frequenz) or {}
     last.update(versuch("last_gb", "Elexon: Verbrauch Großbritannien (5 min)", "GB", "https://bmrs.elexon.co.uk", q_last_gb) or {})
     last.update(versuch("last_es", "Red Eléctrica: Verbrauch Spanien gegen Vorhersage", "ES", "https://www.ree.es/es/datos", q_last_es) or {})
     r = versuch("statnett", "Statnett: Verbrauch Nordeuropa und Baltikum (live)", "NORD", "https://driftsdata.statnett.no", lambda: q_statnett(alt))
     statnett_verlauf = alt.get("statnett_verlauf") or {}
+    statnett = {}
     if r:
-        for k, v in r[0].items():
-            if "abw" in v or k not in last:
-                last[k] = v
-        statnett_verlauf = r[1]; quellen[-1]["n"] = len(r[0])
-    frequenz = versuch("frequenz", "Netzfrequenz GB (Elexon) und Nordeuropa (Statnett)", "EU", "https://data.elexon.co.uk", q_frequenz) or {}
+        statnett = r[0]; statnett_verlauf = r[1]; quellen[-1]["n"] = len(r[0])
     warnungen = [p for p in (versuch("nina", "NINA / BBK Warnungen (Strom)", "DE", "https://warnung.bund.de", q_nina) or []) if p]
     warnungen += [p for p in (versuch("krisinfo", "Krisinformation.se (Schweden, Behörden)", "SE", "https://www.krisinformation.se", q_krisinfo) or []) if p]
-    masto = versuch("mastodon", "Mastodon-Hashtags (24 h)", "EU", "https://mastodon.social", q_mastodon) or {}
-    if masto:
-        quellen[-1]["n"] = sum(v["n"] for v in masto.values())
-    nres = versuch("news", "Google News, 24 h, je Landessprache", "EU", "https://news.google.com", q_news)
-    news, news_fehler = (nres if nres else ({}, []))
-    if nres and news_fehler:
-        quellen[-1]["hinweis"] = f"{len(news_fehler)} Länder ohne Antwort"
-    if nres:
-        quellen[-1]["n"] = sum(v["n"] for v in news.values())
-    gdacs = versuch("gdacs", "GDACS Katastrophen (UN/EU JRC), 7 Tage", "EU", "https://www.gdacs.org", q_gdacs) or []
-    gdacs += versuch("ems", "Copernicus EMS Aktivierungen (EU)", "EU", "https://mapping.emergency.copernicus.eu", q_copernicus) or []
+    cfl = versuch("cloudflare", "Cloudflare Radar: bestätigte Ausfälle mit Ursache Strom (7 Tage)", "EU", "https://radar.cloudflare.com/outage-center", q_cloudflare) or {}
+    verkehr = versuch("cf_verkehr", "Cloudflare Radar: Internetverkehr je Land (stündlich) und Verkehrseinbrüche", "EU", "https://radar.cloudflare.com", q_cf_verkehr) or {}
+    ioda = versuch("ioda", "IODA Internetausfälle je Land (Georgia Tech)", "EU", "https://ioda.inetintel.cc.gatech.edu", q_ioda) or {}
+    for qid, name, land, link, fn in NETZBETREIBER:
+        res = versuch(qid, name, land, link, fn)
+        punkte += [p for p in (res or []) if p]
     bres = versuch("bahn", "Deutsche Bahn OpenBoards: Zugausfälle an 20 Großbahnhöfen", "DE", "https://developers.deutschebahn.com/db-api-marketplace/apis/product/open-boards", q_bahn)
     bahn = []
     if bres:
@@ -875,14 +900,37 @@ def lauf(alt=None):
         if bres[1]:
             quellen[-1]["hinweis"] = f"{len(bres[1])} Bahnhöfe ohne Antwort: " + "; ".join(bres[1][:2])
     kw = versuch("entsoe", "ENTSO-E: ungeplant ausgefallene Kraftwerksleistung je Land", "EU", "https://transparency.entsoe.eu", q_entsoe) or {}
-    verkehr = versuch("cf_verkehr", "Cloudflare Radar: Internetverkehr je Land (stündlich) und Verkehrseinbrüche", "EU", "https://radar.cloudflare.com", q_cf_verkehr) or {}
-    cfl = versuch("cloudflare", "Cloudflare Radar: bestätigte Ausfälle mit Ursache Strom (7 Tage)", "EU", "https://radar.cloudflare.com/outage-center", q_cloudflare) or {}
-    ioda = versuch("ioda", "IODA Internetausfälle je Land (Georgia Tech)", "EU", "https://ioda.inetintel.cc.gatech.edu", q_ioda) or {}
+    masto = versuch("mastodon", "Mastodon-Hashtags (24 h)", "EU", "https://mastodon.social", q_mastodon) or {}
+    if masto:
+        quellen[-1]["n"] = sum(v["n"] for v in masto.values())
+    gdacs = versuch("gdacs", "GDACS Katastrophen (UN/EU JRC), 7 Tage", "EU", "https://www.gdacs.org", q_gdacs) or []
+    gdacs += versuch("ems", "Copernicus EMS Aktivierungen (EU)", "EU", "https://mapping.emergency.copernicus.eu", q_copernicus) or []
+    nres = versuch("news", "Google News, 24 h, je Landessprache", "EU", "https://news.google.com", q_news)
+    news, news_fehler = (nres if nres else ({}, []))
+    if nres and news_fehler:
+        quellen[-1]["hinweis"] = f"{len(news_fehler)} Länder ohne Antwort"
+    if nres:
+        quellen[-1]["n"] = sum(v["n"] for v in news.values())
+    r = versuch("last_ec", "Energy-Charts: Stromverbrauch je Land (ENTSO-E), Vergleich mit Vortagen", "EU", "https://www.energy-charts.info", lambda: q_last_ec(alt))
+    ec_stand = None
+    if r:
+        last.update({k: v for k, v in r[0].items() if k not in last}); ec_stand = r[1]; quellen[-1]["n"] = len(r[0])
+    for k, v in statnett.items():
+        if "abw" in v or k not in last:
+            last[k] = v
+    for v in last.values():
+        if isinstance(v, dict) and v.get("zeit"):
+            try:
+                v["alter_min"] = round((NOW - datetime.fromisoformat(v["zeit"].replace("Z", "+00:00"))).total_seconds() / 60)
+            except ValueError:
+                pass
+    # Länder, deren Verbrauchswert älter als 3 h ist, werden nicht bewertet (fehlende Daten sind kein „normal“)
+    veraltet = sorted(k for k, v in last.items() if (v.get("alter_min") or 0) > 360)
 
     # Fallen mehrere Quellen mit Servern auf dem europäischen Festland gleichzeitig aus, ist das selbst ein Warnzeichen
     festland = {"last_ec": "Energy-Charts (Freiburg)", "nina": "NINA (Bonn)", "last_es": "Red Eléctrica (Madrid)",
                 "krisinfo": "Krisinformation (Stockholm)", "gdacs": "GDACS (Ispra)", "ems": "Copernicus EMS"}
-    weg = [festland[q["id"]] for q in quellen if q["id"] in festland and not q["ok"]]
+    weg = [festland[q["id"]] for q in quellen if q["id"] in festland and not q["ok"] and not q.get("budget")]
     quellen_alarm = weg if len(weg) >= 3 else []
 
     # gleiche Störung mehrfach (je Postleitzahl ein Eintrag) zusammenfassen
@@ -908,7 +956,8 @@ def lauf(alt=None):
     laender = {}
     for code, (name, lat, lon, *_r) in LAENDER.items():
         hist = [x[1] for x in verlauf.get(code, [])[:-1]]
-        a = ampel(code, punkte, news, ioda, warnungen, median(hist) if len(hist) >= 6 else None, last.get(code), cfl.get(code), bahn, verkehr.get(code))
+        fq = frequenz.get("GB") if code == "GB" else frequenz.get("NORD") if code in ("NO", "SE", "FI") else None
+        a = ampel(code, punkte, news, ioda, warnungen, median(hist) if len(hist) >= 6 else None, last.get(code), cfl.get(code), bahn, verkehr.get(code), fq)
         if masto.get(code, {}).get("n"):
             a["social"] = masto[code]["n"]
         a.update({"name": name, "la": lat, "lo": lon, "top": (cfl.get(code) or {}).get("top", [])[:3] + (news.get(code) or {}).get("top", []) + (masto.get(code) or {}).get("top", []),
@@ -916,7 +965,8 @@ def lauf(alt=None):
         laender[code] = a
     return {"stand": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "quellen": quellen, "punkte": punkte, "punkte_gesamt": gesamt,
             "warnungen": warnungen, "gdacs": gdacs, "laender": laender, "news_verlauf": verlauf,
-            "last": {**last, "_ec_stand": ec_stand or (alt.get("last") or {}).get("_ec_stand")}, "statnett_verlauf": statnett_verlauf, "frequenz": frequenz, "bahn": bahn, "kraftwerksausfall": kw, "quellen_alarm": quellen_alarm,
+            "last": {**last, "_ec_stand": ec_stand or (alt.get("last") or {}).get("_ec_stand")}, "statnett_verlauf": statnett_verlauf, "frequenz": frequenz, "bahn": bahn, "kraftwerksausfall": kw, "quellen_alarm": quellen_alarm, "veraltet": veraltet,
+            "laufzeit_s": round(time.time() - START),
             "abdeckung": sorted({p["l"] for p in punkte} | {"DE"}),
             "hinweis": "Genaue Punkte nur, wo Netzbetreiber offene Live-Daten anbieten. Übrige Länder: Lagebild aus Nachrichten der letzten 24 h, Katastrophenmeldungen und Internetausfällen."}
 
