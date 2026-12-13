@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T05:05:07Z",
+ "stand": "2026-12-13T06:05:09Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "laender": [
   {
@@ -10,7 +10,7 @@
    "gas_twh": 657.236,
    "kapazitaet_twh": 1132.3616,
    "einspeicherung_gwh": 397.91,
-   "ausspeicherung_gwh": 4903.5
+   "ausspeicherung_gwh": 4904.3
   },
   {
    "code": "DE",
@@ -20,7 +20,7 @@
    "gas_twh": 112.0649,
    "kapazitaet_twh": 247.3563,
    "einspeicherung_gwh": 153.31,
-   "ausspeicherung_gwh": 509.1
+   "ausspeicherung_gwh": 509.9
   },
   {
    "code": "NL",
