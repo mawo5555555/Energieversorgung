@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T18:05:09Z",
+ "stand": "2026-12-13T18:26:32Z",
  "quelle": "GIE ALSI (alsi.gie.eu)",
  "deutschland": {
   "name": "Deutschland gesamt",
@@ -83,6 +83,15 @@
    "fuellstand_prozent": null,
    "inhalt_gwh": 647.29,
    "ausspeisung_gwh": 117.4,
+   "anlieferung_schiffe": null
+  },
+  {
+   "name": "Mukran LNG Terminal (FSRU Neptune / FSRU Energos Power)",
+   "firma": "Deutsche ReGas GmbH & Co. KGaA",
+   "gastag": "2026-12-11",
+   "fuellstand_prozent": null,
+   "inhalt_gwh": 673.39,
+   "ausspeisung_gwh": 156.6,
    "anlieferung_schiffe": null
   }
  ]
