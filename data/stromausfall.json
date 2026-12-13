@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T04:21:10Z",
+ "stand": "2026-12-13T04:35:03Z",
  "quellen": [
   {
    "id": "ukpn",
@@ -7,8 +7,8 @@
    "land": "GB",
    "link": "https://ukpowernetworks.opendatasoft.com/explore/dataset/ukpn-live-faults/",
    "ok": true,
-   "n": 19,
-   "ms": 910
+   "n": 18,
+   "ms": 776
   },
   {
    "id": "npg",
@@ -16,8 +16,8 @@
    "land": "GB",
    "link": "https://northernpowergrid.opendatasoft.com/explore/dataset/live-power-cuts-data/",
    "ok": true,
-   "n": 38,
-   "ms": 870
+   "n": 40,
+   "ms": 790
   },
   {
    "id": "nged",
@@ -26,7 +26,7 @@
    "link": "https://connecteddata.nationalgrid.co.uk/dataset/live-power-cuts",
    "ok": true,
    "n": 7,
-   "ms": 528
+   "ms": 349
   },
   {
    "id": "last_ec",
@@ -35,7 +35,7 @@
    "link": "https://www.energy-charts.info",
    "ok": true,
    "n": 29,
-   "ms": 259822
+   "ms": 273462
   },
   {
    "id": "last_gb",
@@ -44,7 +44,7 @@
    "link": "https://bmrs.elexon.co.uk",
    "ok": true,
    "n": 1,
-   "ms": 884
+   "ms": 569
   },
   {
    "id": "last_es",
@@ -53,7 +53,7 @@
    "link": "https://www.ree.es/es/datos",
    "ok": true,
    "n": 1,
-   "ms": 1464
+   "ms": 1049
   },
   {
    "id": "statnett",
@@ -62,7 +62,7 @@
    "link": "https://driftsdata.statnett.no",
    "ok": true,
    "n": 7,
-   "ms": 1446
+   "ms": 952
   },
   {
    "id": "frequenz",
@@ -71,7 +71,7 @@
    "link": "https://data.elexon.co.uk",
    "ok": true,
    "n": 2,
-   "ms": 1774
+   "ms": 1698
   },
   {
    "id": "nina",
@@ -80,7 +80,7 @@
    "link": "https://warnung.bund.de",
    "ok": true,
    "n": 0,
-   "ms": 1973
+   "ms": 1976
   },
   {
    "id": "krisinfo",
@@ -89,7 +89,7 @@
    "link": "https://www.krisinformation.se",
    "ok": true,
    "n": 0,
-   "ms": 805
+   "ms": 597
   },
   {
    "id": "mastodon",
@@ -98,7 +98,7 @@
    "link": "https://mastodon.social",
    "ok": true,
    "n": 6,
-   "ms": 9886
+   "ms": 9058
   },
   {
    "id": "news",
@@ -106,9 +106,8 @@
    "land": "EU",
    "link": "https://news.google.com",
    "ok": true,
-   "n": 159,
-   "ms": 33922,
-   "hinweis": "3 Länder ohne Antwort"
+   "n": 186,
+   "ms": 33312
   },
   {
    "id": "gdacs",
@@ -117,7 +116,7 @@
    "link": "https://www.gdacs.org",
    "ok": true,
    "n": 1,
-   "ms": 1735
+   "ms": 1530
   },
   {
    "id": "ems",
@@ -126,7 +125,16 @@
    "link": "https://mapping.emergency.copernicus.eu",
    "ok": true,
    "n": 0,
-   "ms": 952
+   "ms": 795
+  },
+  {
+   "id": "bahn",
+   "name": "Deutsche Bahn OpenBoards: Zugausfälle an 20 Großbahnhöfen",
+   "land": "DE",
+   "link": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/open-boards",
+   "ok": true,
+   "n": 20,
+   "ms": 17462
   },
   {
    "id": "cloudflare",
@@ -135,7 +143,7 @@
    "link": "https://radar.cloudflare.com/outage-center",
    "ok": true,
    "n": 0,
-   "ms": 289
+   "ms": 358
   },
   {
    "id": "ioda",
@@ -144,20 +152,20 @@
    "link": "https://ioda.inetintel.cc.gatech.edu",
    "ok": true,
    "n": 2,
-   "ms": 4514
+   "ms": 7369
   }
  ],
  "punkte": [
   {
    "q": "npg",
    "l": "GB",
-   "la": 53.3758,
-   "lo": -1.4857,
+   "la": 53.3754,
+   "lo": -1.4877,
    "k": 160,
    "s": "2026-12-13T02:08Z",
    "e": "2026-12-13T05:32Z",
    "g": 0,
-   "o": "S10 2DH",
+   "o": "S10 2BT",
    "t": "Localised Fault Unknown P2",
    "r": "INCD-848119-A"
   },
@@ -203,12 +211,25 @@
   {
    "q": "npg",
    "l": "GB",
-   "la": 54.1181,
-   "lo": -0.0872,
+   "la": 53.7973,
+   "lo": -1.5549,
+   "k": 72,
+   "s": "2026-12-13T04:03Z",
+   "e": "2026-12-13T07:25Z",
+   "g": 0,
+   "o": "LS1 2TW",
+   "t": "Localised Fault Unknown P2",
+   "r": "INCD-848126-A"
+  },
+  {
+   "q": "npg",
+   "l": "GB",
+   "la": 54.1131,
+   "lo": -0.1374,
    "k": 53,
    "s": "2026-11-13T18:36Z",
    "g": 0,
-   "o": "YO15 1AW",
+   "o": "YO15 1AB",
    "t": "Large Area Fault O/H HV Mains Repair",
    "r": "INCD-836650-A"
   },
@@ -401,17 +422,6 @@
   {
    "q": "ukpn",
    "l": "GB",
-   "la": 50.9571,
-   "lo": 0.1184,
-   "k": 0,
-   "s": "1-01-01T00:00Z",
-   "g": 0,
-   "o": "TN22 4 +1",
-   "r": "MULT-fc578329-9ad3-43b5-9852-63bde0e9bbc3"
-  },
-  {
-   "q": "ukpn",
-   "l": "GB",
    "la": 51.3525,
    "lo": -0.1367,
    "k": 0,
@@ -442,7 +452,18 @@
    "s": "1-01-01T00:00Z",
    "g": 0,
    "o": "SW3 4",
-   "r": "MULT-47387bb1-dc11-47a6-9db1-da5ced050ef3"
+   "r": "MULT-55920e60-082e-46e2-9cfe-5c852e8b466b"
+  },
+  {
+   "q": "ukpn",
+   "l": "GB",
+   "la": 50.9571,
+   "lo": 0.1184,
+   "k": 0,
+   "s": "1-01-01T00:00Z",
+   "g": 0,
+   "o": "TN22 4 +1",
+   "r": "MULT-615b7095-c29b-4eb1-878a-679628ec8a8f"
   },
   {
    "q": "ukpn",
@@ -453,7 +474,7 @@
    "s": "1-01-01T00:00Z",
    "g": 0,
    "o": "NR29 4",
-   "r": "MULT-5d014da4-a94e-4a33-bb53-b04125ed001b"
+   "r": "MULT-31c7d96e-68f1-4516-a3e7-3be0817397f0"
   },
   {
    "q": "ukpn",
@@ -482,50 +503,37 @@
   {
    "q": "ukpn",
    "l": "GB",
-   "la": 51.0498,
-   "lo": -0.1528,
-   "k": 0,
-   "s": "2026-12-13T02:30Z",
-   "e": "2026-12-13T06:30Z",
-   "g": 0,
-   "o": "RH17 6",
-   "t": "A fault has occurred on a piece of our electrical equipment which controls the power to your home.",
-   "r": "INCD-472987-G"
-  },
-  {
-   "q": "ukpn",
-   "l": "GB",
    "la": 52.0478,
    "lo": 0.7819,
    "k": 0,
    "s": "1-01-01T00:00Z",
    "g": 0,
    "o": "CO10 0",
-   "r": "MULT-5a5e1368-3beb-489a-9e19-e2eeb12851d3"
+   "r": "MULT-94b03794-d62b-481d-b2f9-c5ae5bc36103"
   },
   {
    "q": "npg",
    "l": "GB",
-   "la": 54.9852,
-   "lo": -1.4308,
+   "la": 54.9843,
+   "lo": -1.4307,
    "k": 28,
    "s": "2026-12-13T09:30Z",
    "e": "2026-12-13T13:30Z",
    "g": 1,
-   "o": "NE33 4JP",
+   "o": "NE33 4BT",
    "t": "Planned Work on System 1",
    "r": "PPCR81747"
   },
   {
    "q": "npg",
    "l": "GB",
-   "la": 53.6867,
-   "lo": -0.4627,
+   "la": 53.6842,
+   "lo": -0.4775,
    "k": 20,
    "s": "2026-12-13T09:00Z",
    "e": "2026-12-13T13:30Z",
    "g": 1,
-   "o": "DN18 5RQ",
+   "o": "DN18 5RH",
    "t": "Planned Work on System 8",
    "r": "PPCR81470"
   },
@@ -585,7 +593,7 @@
   "DE": {
    "stufe": 2,
    "kunden": 0,
-   "news": 7,
+   "news": 8,
    "basis": null,
    "ioda": 5197,
    "warnungen": 0,
@@ -606,6 +614,12 @@
    "lo": 10.4,
    "top": [
     {
+     "t": "Stromausfall in Völkershausen heute, 13.12.2026: Kein Strom in Busengraben? Das könnte dahinterstecken - News.de",
+     "u": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNaWw4clhtMDg4dUczalJ4c3JSZ1prNm55bEJocElDMXFKeFNPZi1ITUlKaXZhOF8zUUlmcHFkN0MtNDFIb05ScXZFVkwzaGp2bGNQTVlmN2RKdlBQREtnSS1HWEo2VkVoTUtvNkk5N3puS2RCTHNrTWFheHl1cUkxV1R6Q3RfdE9MT0szdktsa25ldzdiNXFYM2JQZEN1cDhwa2MzTG16ZjRhV09DdWNwNFdwVWtWeGdKeU1LNzNuTEtaQmxTbGtUQllzcUhhMXM?oc=5",
+     "z": "2026-12-13T04:29Z",
+     "s": "News.de"
+    },
+    {
      "t": "Stromausfall in Flensburg traf auch die Fernwärme - Netz Trends",
      "u": "https://news.google.com/rss/articles/CBMifkFVX3lxTFB4R0paTVBBWEhGUUhZMzFVS3hJUnBNYm9MeC1jbjRPWXd4RWk5Nlo1N19ROUJVci1haXlQR21ETTR5UENDSnY5eFpuQTc0bG5hQzM0MktmRU9mMWVZa2x3SExXYldQa25vX0tULVB1SkV5Yk9neUZsa1NjZGcxQQ?oc=5",
      "z": "2026-12-12T19:49Z",
@@ -622,12 +636,6 @@
      "u": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOeUpkeFYxM0pVcDRlazBiZTh6b2hQMEV1LTF1Um80X1pjUGtidVRkMF9jRUZDUXdPSjhPc3BrNjg2bUl0cmJjT3E0ZFR0Z2pDTkY2eUZfdjNfVXJxUWFLb3FhQl9fdUN1al9KY1pSNWl3Ym03ZXRKemZwaF9kcWVhcXdVbzJlUi1uQ0NDYkJKSUswc0N3eEN0dWRiTnhBLUQyaGNQYVFHc1FELTI3RjV1WUR1LVhwUmtSaDB1ZjY4WUJfcDUxWnJ3c1JnbzhYSGR6RnUxak5SbUZkX0gwR0FRX2JB?oc=5",
      "z": "2026-12-12T10:20Z",
      "s": "STERN.de"
-    },
-    {
-     "t": "Stromausfall in Flensburg – mehr als 7500 Menschen betroffen - moin.de",
-     "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQeXRGRGJhNGdLZmhpVzhIbVhjUGRDSjktaFlfZmYzcWwwczg0MlFZWjRZV245WjNGQkNzR1NMSVVqZzFvTGhZb25QRFo3VjFIZmJhZDBudlBOMFp4WUd6WnRmOHBlNzBYZTNBa005Ym03eGVJcVo2YktBZ3B1eVlwak5XcVZ6a0I1QVU0OERLRldva19jc2ZQUUVWb3hOc1o2X2tjd1VBR0Q4MjBCclVWYw?oc=5",
-     "z": "2026-12-12T08:59Z",
-     "s": "moin.de"
     },
     {
      "t": "Wart ihr im Januar in Berlin oder im Oktober an der Westküste vom # Stromausfall betroffen? Mich interessiert, was bei euch noch funktioniert hat und was nicht,",
@@ -826,19 +834,19 @@
   },
   "GB": {
    "stufe": 1,
-   "kunden": 537,
+   "kunden": 609,
    "news": 1,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 22710,
-    "ueblich": 24607,
-    "abw": -7.7,
-    "zeit": "2026-12-13T03:30Z",
-    "trend": 2.1,
-    "sprung": -9.8,
-    "rauschen": 7.9,
+    "mw": 22227,
+    "ueblich": 23904,
+    "abw": -7.0,
+    "zeit": "2026-12-13T04:00Z",
+    "trend": 1.8,
+    "sprung": -8.8,
+    "rauschen": 7.8,
     "q": "elexon"
    },
    "cf": 0,
@@ -900,10 +908,10 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 22997,
-    "ueblich": 22988,
-    "abw": 0.0,
-    "zeit": "2026-12-13T05:15Z",
+    "mw": 23130,
+    "ueblich": 23068,
+    "abw": 0.3,
+    "zeit": "2026-12-13T05:30Z",
     "q": "ree",
     "basis": "Vorhersage REE"
    },
@@ -999,7 +1007,7 @@
    "last": {
     "mw": 5475,
     "q": "statnett",
-    "zeit": "2026-12-13T04:21Z",
+    "zeit": "2026-12-13T04:35Z",
     "hinweis": "Vergleich ab 2 Tagen Verlauf"
    },
    "cf": 0,
@@ -1043,7 +1051,7 @@
   "SE": {
    "stufe": 1,
    "kunden": 0,
-   "news": 5,
+   "news": 4,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
@@ -1075,15 +1083,15 @@
      "s": "Mitt i Stockholm"
     },
     {
-     "t": "Åskoväder gav strömavbrott - ENERGInyheter.se",
-     "u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNejkzS3JZR2dJU0JiWThFeG9lQWdZRElGVEZXWGtwNXdJSnBNcERXLUFtanp2aXlWRzllblJQQWVVcXhUMEg0a2h5bXBpcDhlXzNtWWc4dUdVNkQxVEVtYXFabTBGaU1QZXZFRWRwREpOWmNBMEJHTmpKckc3ajcxM21xaXhacE5nWFpwMklfZzVaa2NrUGxhdHRuNEpTempMUTc3Si1wb0dxdGJoUlE0d3ltUllDM25VckJRdmJjOXpLRzFhZDdBeC1Tb0E0ZFYtYWJqTXRtZE5kOTA?oc=5",
-     "z": "2026-12-12T14:38Z",
-     "s": "ENERGInyheter.se"
+     "t": "Strömavbrott på Djurgården – Skansen stänger - TV4 Nyheterna",
+     "u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPYWtuZFV3ZDFRY3hYYUZ4VHJjQ1JDa09vOVlJM3BPVmZFTWJ4R0J5dGRSZDRXZGRCZl80Tl9PeE9yOExid3pDZzhaa3JLMHJlMS1CNFkyLWduX3RoS0lfVXVseUd6eTFOcGtLNk9tbE5tTjIwcVk5QkliQkw3ZlVoM0s3dkpZeGdyVFEzNG5Waw?oc=5",
+     "z": "2026-12-12T09:56Z",
+     "s": "TV4 Nyheterna"
     },
     {
-     "t": "Stora skador och strömavbrott i Alfridas spår - TV4 Nyheterna",
-     "u": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQa0o4clFuQkhGcU14NlAzOHBjNWNXMUw2UUsyN3VWOWRpQ29PdWhsRUFWSjBFNUlNVzJnemJIbFozby1oUllYRTB0cFJZNkdxb2hRQV9xWFdTZlYyYmRmb3NvdkxURXJZdDlSaW1CWm01dmQycDJIU3hLSVl2R1BXYjFVTEppb1V2Qm9BUlNZM3M1M2sybmFybkZn?oc=5",
-     "z": "2026-12-12T11:16Z",
+     "t": "Strömavbrott på Stockholms centralstation - TV4 Nyheterna",
+     "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPTXNVUVJMUkQyOXBoM2ZlRkhMZE1zU1B4M2hlZTlTc283QWRJcm1XZDh2VlVKaGgwNTZjMVVHV2RKRHAzVklua194NXhHRW1xQUVUenZ6UlkwbTRGTjAxRVp2Q1R1aFdLd3dNcjJ3dGx2bEdaTC1QSmpEX3pNVkFId0VERDBfa1NVTVlhempueURMUUpu?oc=5",
+     "z": "2026-12-12T09:44Z",
      "s": "TV4 Nyheterna"
     }
    ],
@@ -1452,7 +1460,7 @@
   "AL": {
    "stufe": 0,
    "kunden": 0,
-   "news": null,
+   "news": 0,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
@@ -1488,7 +1496,7 @@
   "GR": {
    "stufe": 1,
    "kunden": 0,
-   "news": 5,
+   "news": 4,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
@@ -1520,24 +1528,24 @@
      "s": "Messinia Live"
     },
     {
-     "t": "Μπλακ άουτ σε διάφορα σημεία της Καλαμάτας – Στο σκοτάδι και το κέντρο - εφημεριδα θαρρος",
-     "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQSmFUUHNDM3FiYWphRWxCRjN3Tlg4bElkaGZUbGR3OFMyTGVOVVVfRzVwWlRHYU5lbzNmSFV3ZUNISmhIQXdZcUQ5Tlgza0REMzFyT2ZyUjgzM2xhdVRORzVpZkNTYkxoTk8tTFJIVXNrTnZwcF8ybVp4a1VqbGpSZWs1dkJhdHMzVUFIazJVckM2WnNfMjRKUVdLQzF2cVNvNElKMWp3?oc=5",
-     "z": "2026-12-12T20:03Z",
-     "s": "εφημεριδα θαρρος"
-    },
-    {
      "t": "Σφοδρό τροχαίο στον κόμβο του ΟΣΕ στα Τρίκαλα – Κυκλοφοριακό μπλακ άουτ στην πόλη - onlarissa.gr",
      "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUFQ1SmljX3BleEQ4VDkwNTg0NG5BY2ROOHJaVGdMWHRnS0tCcXlVLUJsQW90ZHFYMUFEUmM3UlVPRzdrR3pXVXgxZV85TzlOc1R3eFU2U3Q3V1dOS3pubGJEeF9oUHBSNHNabXVhUXVqNjcyMGozdGhPUXVUWGlWbGZ2Q0xVOEhUb3g4Q3B4Rnk4ZUpOdFhUcVNPblFkb1o5c1l2RTJyRTkzN3M5TktOSFJON0VYaXc?oc=5",
      "z": "2026-12-12T15:25Z",
      "s": "onlarissa.gr"
+    },
+    {
+     "t": "Λαμία: Κουνάβι δημιούργησε μπλακ άουτ στη μισή πόλη - Kynigesia",
+     "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVGVuMlFac0hkQm5OektQN3Z0TXNUamd2cEsyOTM3N1RFZ3VoQmZuY2I0MWNnaGhmNE9OU29VSVZQY1JSU2diS0ZkWXp0T0NsOVlMaVlhX2J4aFBpY2hBZ2RxZTBuZFdvY3NINi11Ny1MVjdsUzdPWDZ0N2RVVVNxT2syc1BnYmRJaEVyT1ppanVtczZq?oc=5",
+     "z": "2026-12-12T11:07Z",
+     "s": "Kynigesia"
     }
    ],
    "punkte": 0
   },
   "BG": {
-   "stufe": 0,
+   "stufe": 2,
    "kunden": 0,
-   "news": null,
+   "news": 10,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
@@ -1555,7 +1563,32 @@
    "name": "Bulgarien",
    "la": 42.7,
    "lo": 25.3,
-   "top": [],
+   "top": [
+    {
+     "t": "„ЕРМ Запад“: София няма да остане без ток - Fakti.bg",
+     "u": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOeFlDSmRYNGY5Q3k5eHBFT0ZYWlhxRkQwNk1kWDZOdmNIYnc2Um9DOURjT2xDMWlZaDJacmJsTll2a01LTVVOcVJpV3g2TG9nM2h3b1ZqUExxblRfd2l6SE5iLWhOSjQ0SElPTkNicGUtM2poYzNLOG1aQmp4LXV4LVpvc1Zvb282a080?oc=5",
+     "z": "2026-12-12T19:37Z",
+     "s": "Fakti.bg"
+    },
+    {
+     "t": "Асен Христов, „ЕРМ Запад“: Няма опасност София да остане без ток, но хората трябва да включват уредите последователно - БНТ Новини",
+     "u": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxNeTNSa3p5dDBYeUtkTzQ1by03RndxcHh2MFBMWW9Ra205RzdsS1NNQVpWYlZJdWJaNUxDNVVBOG1aZ1VBUTdBNXk1LUhTbE9kV3FYRkNzNzVqMkdHQk1hTFpTdjJXMC1pbzBzMGhyU0xiUmFmb2NVUU5hT1NoeEZPZGVoUmpLTC1mTk9MRTRMZTktWjh4aE9QY2ZVbnZhanhEeGFWOGROUEloaDVKc0tDZVJ4cEdES0RwbkRNNlpDRVdUdVh6VXZLVXl6Wm1lSU1fanJWZHJKQ3hYbTBCcWNwUXpjQ0Y4UlprUDA4eW5pNA?oc=5",
+     "z": "2026-12-12T17:34Z",
+     "s": "БНТ Новини"
+    },
+    {
+     "t": "„Хаджи Димитър“ е единственото място с планирано спиране на тока в неделя, 13 декември - Stolica.bg",
+     "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOR0lnRk9GUkJqdmZHSmxudEpFRXVnMXFVQ1hlY3ZOOXVTZFJ5QVdUaHRQSXlSSFZId19EeUV3d1FjNnE4Q2R3MTJQaE5STEwzeThTUHJCdUc3eXNkakg4X3RmRUhXY1pDVllmbDRfVTBYUVFlbXRUeUhzX09HVlBjWl9YTm1Md0NUUEN0bkJldGRjRjJmdkhCTXJKR1d5Tm10bHJwUHh4NmdOU0stZVMwcnBNWWp3SklobTVEcg?oc=5",
+     "z": "2026-12-12T15:28Z",
+     "s": "Stolica.bg"
+    },
+    {
+     "t": "Част от центъра и кв. \"Банишора\" без ток в София - www.24plovdiv.bg",
+     "u": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1pSWtqMXAzNU02YnJERXNQTVlSa0tPUkZObU1DbHZGaXhHeUtXVTNMS1BsZkRtSVFDanhBVUw2MkhuUkNRb1h2ZTVyTFdZQkFWa0dEOWs5WVAwR09E?oc=5",
+     "z": "2026-12-12T15:10Z",
+     "s": "www.24plovdiv.bg"
+    }
+   ],
    "punkte": 0
   },
   "RO": {
@@ -1611,18 +1644,43 @@
    "punkte": 0
   },
   "UA": {
-   "stufe": 0,
+   "stufe": 2,
    "kunden": 0,
-   "news": null,
+   "news": 18,
    "basis": null,
-   "ioda": 1792,
+   "ioda": 1808,
    "warnungen": 0,
    "last": null,
    "cf": 0,
    "name": "Ukraine",
    "la": 49.0,
    "lo": 31.4,
-   "top": [],
+   "top": [
+    {
+     "t": "Неділя в темряві: як діятимуть графіки відключення світла для вінничан - News.vn.ua",
+     "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxOX3FseUpjVmo0SF9EeDRycVNNSUZLVlBaOVIwWkNPLWVidGtZVmJtZVpjV3hpd3IyUWJySFdUUjFJR2RSM21qVXYybERhVUhIZHBjNEhKbnVRSFUwSlhTQzZiQ1BSMUtJR0drVVBLQ1ZObWR6cktkZjdhRE1QS2ZTeXlsZ2dMYmVuLWdCeEZGZkktcGs0ajRSd0V2U21GUQ?oc=5",
+     "z": "2026-12-13T04:00Z",
+     "s": "News.vn.ua"
+    },
+    {
+     "t": "Графік відключення світла 13 Грудня 2026 для Харкова і Харківської області сьогодні - Перший Вільний",
+     "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMlhtNEdUOTMwNmVfS0thSHVQaU5WNC1oa0hnOUtpRFVJbXN4WlV6ck5jdkJUN0hRWWtSd00yenVHVm9TWFFQR0VBU3dzbi1HLWxQN0F3X0dTY2FwZV94QkhxOFdzLWF1V0k3OEZpTXdyMlpyamxWamNSWV9VUjAxZWdvUTAzcDJ3MDhERDZhWVd1UmhGS1hWYURxWUhBNHNxX21zSHh5WFJ2YXNBTloxaE1jWQ?oc=5",
+     "z": "2026-12-13T02:01Z",
+     "s": "Перший Вільний"
+    },
+    {
+     "t": "Відключення світла 13 грудня: як діятимуть графіки - Комерсант Український",
+     "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPaU0xcWw0dkt1VGYzcUlXYUFmUkI0U2diNDU3eE1lVTF6RVl2WEgxb2pYcUZCN2o0R2JBWWllSjBrQXpRSU5xaEhzdGlQUTVad0dhMDJjV2pUSEdwWTdJbURHeURLbWlGRUhZTGU0ZHNfNU4tSWVNNVllcDNfaC0xR0Vn?oc=5",
+     "z": "2026-12-13T00:28Z",
+     "s": "Комерсант Український"
+    },
+    {
+     "t": "Неділя в темряві: які графіки відключення світла діятимуть 13 грудня в Києві та регіонах - ТСН",
+     "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOalF5QjRUV3l0dnMwMV9mdlVtWktJejVYTklLZW8wSHRFNFg1RjZqMlprd1VQTGJQalg2UVg1VGhmY2lyT3ZHaFZ4MjlINTczVXZubGpNQ2drejUwUWpiQklDLUctaFREck1TZEpPcnEwX24yN3NBc3d0NFZtM1N4Z3dfWnc2S1F0WTVicTU2SUxFSGhscTF4NlVTdzVZSzZNd2E4UFh3bGx3RlgzeFBaSjZudGhrd0FZQmNCLWZ6Q3hjVGJlOUNPM3Q5OHZSZ9IB0wFBVV95cUxQN0J1SHR5Wi11QVprMjZKTksxOWx4dWZleHpsS2Z3WTBsY0MyOHNNYmg4a3F5ZGsxY2tKZ29tX3FDRmVCbWNReUtzVkYtSldTMm1vMW91bDY4SHU4TGM1cU9LNGVqSnhybDdHWnNwUl9oaENfdk1vT1FFNTUyZWVLOUpPQnVhMVp6XzhPSlloSzZreXRZdG4zOUtmWmE4dDFmazd6T2hTRDlqa1V3QlQwSFctbUZnZk1CMkNoZHV1VDNxbW9yV25OaUhZVkFOM0laZkdB?oc=5",
+     "z": "2026-12-13T00:12Z",
+     "s": "ТСН"
+    }
+   ],
    "punkte": 0
   },
   "CY": {
@@ -1724,6 +1782,10 @@
    [
     1797135670,
     7
+   ],
+   [
+    1797136503,
+    8
    ]
   ],
   "AT": [
@@ -1737,6 +1799,10 @@
    ],
    [
     1797135670,
+    0
+   ],
+   [
+    1797136503,
     0
    ]
   ],
@@ -1752,6 +1818,10 @@
    [
     1797135670,
     0
+   ],
+   [
+    1797136503,
+    0
    ]
   ],
   "FR": [
@@ -1765,6 +1835,10 @@
    ],
    [
     1797135670,
+    0
+   ],
+   [
+    1797136503,
     0
    ]
   ],
@@ -1780,6 +1854,10 @@
    [
     1797135670,
     2
+   ],
+   [
+    1797136503,
+    2
    ]
   ],
   "NL": [
@@ -1793,6 +1871,10 @@
    ],
    [
     1797135670,
+    79
+   ],
+   [
+    1797136503,
     79
    ]
   ],
@@ -1808,6 +1890,10 @@
    [
     1797135670,
     0
+   ],
+   [
+    1797136503,
+    0
    ]
   ],
   "GB": [
@@ -1821,6 +1907,10 @@
    ],
    [
     1797135670,
+    1
+   ],
+   [
+    1797136503,
     1
    ]
   ],
@@ -1836,6 +1926,10 @@
    [
     1797135670,
     0
+   ],
+   [
+    1797136503,
+    0
    ]
   ],
   "ES": [
@@ -1850,6 +1944,10 @@
    [
     1797135670,
     1
+   ],
+   [
+    1797136503,
+    1
    ]
   ],
   "PT": [
@@ -1859,6 +1957,10 @@
    ],
    [
     1797135670,
+    2
+   ],
+   [
+    1797136503,
     2
    ]
   ],
@@ -1874,6 +1976,10 @@
    [
     1797135670,
     0
+   ],
+   [
+    1797136503,
+    0
    ]
   ],
   "DK": [
@@ -1887,6 +1993,10 @@
    ],
    [
     1797135670,
+    0
+   ],
+   [
+    1797136503,
     0
    ]
   ],
@@ -1902,6 +2012,10 @@
    [
     1797135670,
     1
+   ],
+   [
+    1797136503,
+    1
    ]
   ],
   "SE": [
@@ -1916,6 +2030,10 @@
    [
     1797135670,
     5
+   ],
+   [
+    1797136503,
+    4
    ]
   ],
   "FI": [
@@ -1929,6 +2047,10 @@
    ],
    [
     1797135670,
+    0
+   ],
+   [
+    1797136503,
     0
    ]
   ],
@@ -1944,6 +2066,10 @@
    [
     1797135670,
     0
+   ],
+   [
+    1797136503,
+    0
    ]
   ],
   "LV": [
@@ -1957,6 +2083,10 @@
    ],
    [
     1797135670,
+    0
+   ],
+   [
+    1797136503,
     0
    ]
   ],
@@ -1972,6 +2102,10 @@
    [
     1797135670,
     0
+   ],
+   [
+    1797136503,
+    0
    ]
   ],
   "PL": [
@@ -1985,6 +2119,10 @@
    ],
    [
     1797135670,
+    1
+   ],
+   [
+    1797136503,
     1
    ]
   ],
@@ -2000,6 +2138,10 @@
    [
     1797135670,
     0
+   ],
+   [
+    1797136503,
+    0
    ]
   ],
   "SK": [
@@ -2013,6 +2155,10 @@
    ],
    [
     1797135670,
+    0
+   ],
+   [
+    1797136503,
     0
    ]
   ],
@@ -2028,6 +2174,10 @@
    [
     1797135670,
     3
+   ],
+   [
+    1797136503,
+    3
    ]
   ],
   "SI": [
@@ -2041,6 +2191,10 @@
    ],
    [
     1797135670,
+    0
+   ],
+   [
+    1797136503,
     0
    ]
   ],
@@ -2056,6 +2210,10 @@
    [
     1797135670,
     0
+   ],
+   [
+    1797136503,
+    0
    ]
   ],
   "BA": [
@@ -2069,6 +2227,10 @@
    ],
    [
     1797135670,
+    0
+   ],
+   [
+    1797136503,
     0
    ]
   ],
@@ -2084,6 +2246,10 @@
    [
     1797135670,
     17
+   ],
+   [
+    1797136503,
+    17
    ]
   ],
   "ME": [
@@ -2098,6 +2264,10 @@
    [
     1797135670,
     0
+   ],
+   [
+    1797136503,
+    0
    ]
   ],
   "AL": [
@@ -2107,6 +2277,10 @@
    ],
    [
     1797134921,
+    0
+   ],
+   [
+    1797136503,
     0
    ]
   ],
@@ -2122,6 +2296,10 @@
    [
     1797135670,
     0
+   ],
+   [
+    1797136503,
+    0
    ]
   ],
   "GR": [
@@ -2136,6 +2314,10 @@
    [
     1797135670,
     5
+   ],
+   [
+    1797136503,
+    4
    ]
   ],
   "BG": [
@@ -2145,6 +2327,10 @@
    ],
    [
     1797134921,
+    10
+   ],
+   [
+    1797136503,
     10
    ]
   ],
@@ -2160,6 +2346,10 @@
    [
     1797135670,
     2
+   ],
+   [
+    1797136503,
+    2
    ]
   ],
   "MD": [
@@ -2174,6 +2364,10 @@
    [
     1797135670,
     0
+   ],
+   [
+    1797136503,
+    0
    ]
   ],
   "UA": [
@@ -2184,6 +2378,10 @@
    [
     1797134921,
     16
+   ],
+   [
+    1797136503,
+    18
    ]
   ],
   "CY": [
@@ -2193,6 +2391,10 @@
    ],
    [
     1797135670,
+    0
+   ],
+   [
+    1797136503,
     0
    ]
   ],
@@ -2208,6 +2410,10 @@
    [
     1797135670,
     0
+   ],
+   [
+    1797136503,
+    0
    ]
   ],
   "IS": [
@@ -2222,6 +2428,10 @@
    [
     1797135670,
     0
+   ],
+   [
+    1797136503,
+    0
    ]
   ],
   "TR": [
@@ -2235,6 +2445,10 @@
    ],
    [
     1797135670,
+    33
+   ],
+   [
+    1797136503,
     33
    ]
   ]
@@ -2301,10 +2515,10 @@
    "q": "ec"
   },
   "ES": {
-   "mw": 22997,
-   "ueblich": 22988,
-   "abw": 0.0,
-   "zeit": "2026-12-13T05:15Z",
+   "mw": 23130,
+   "ueblich": 23068,
+   "abw": 0.3,
+   "zeit": "2026-12-13T05:30Z",
    "q": "ree",
    "basis": "Vorhersage REE"
   },
@@ -2523,22 +2737,22 @@
    "q": "ec"
   },
   "GB": {
-   "mw": 22710,
-   "ueblich": 24607,
-   "abw": -7.7,
-   "zeit": "2026-12-13T03:30Z",
-   "trend": 2.1,
-   "sprung": -9.8,
-   "rauschen": 7.9,
+   "mw": 22227,
+   "ueblich": 23904,
+   "abw": -7.0,
+   "zeit": "2026-12-13T04:00Z",
+   "trend": 1.8,
+   "sprung": -8.8,
+   "rauschen": 7.8,
    "q": "elexon"
   },
   "DK": {
    "mw": 5475,
    "q": "statnett",
-   "zeit": "2026-12-13T04:21Z",
+   "zeit": "2026-12-13T04:35Z",
    "hinweis": "Vergleich ab 2 Tagen Verlauf"
   },
-  "_ec_stand": "2026-12-13T04:21:10Z"
+  "_ec_stand": "2026-12-13T04:35:03Z"
  },
  "statnett_verlauf": {
   "SE": [
@@ -2568,7 +2782,7 @@
    ],
    [
     1797134400,
-    19277.0
+    19264.0
    ]
   ],
   "FI": [
@@ -2598,7 +2812,7 @@
    ],
    [
     1797134400,
-    1455.0
+    1478.0
    ]
   ],
   "LV": [
@@ -2614,7 +2828,7 @@
  },
  "frequenz": {
   "GB": {
-   "hz": 50.069,
+   "hz": 49.966,
    "min": 49.885,
    "max": 50.097,
    "abw_mhz": 115,
@@ -2623,7 +2837,7 @@
    "quelle": "Elexon"
   },
   "NORD": {
-   "hz": 50.001,
+   "hz": 50.005,
    "min": 49.965,
    "max": 50.03,
    "abw_mhz": 35,
@@ -2632,6 +2846,188 @@
    "quelle": "Statnett"
   }
  },
+ "bahn": [
+  {
+   "name": "Berlin Hbf",
+   "la": 52.525,
+   "lo": 13.369,
+   "n": 57,
+   "aus": 3,
+   "quote": 5,
+   "stoerungen": 0
+  },
+  {
+   "name": "Hamburg Hbf",
+   "la": 53.553,
+   "lo": 10.007,
+   "n": 51,
+   "aus": 2,
+   "quote": 4,
+   "stoerungen": 0
+  },
+  {
+   "name": "München Hbf",
+   "la": 48.14,
+   "lo": 11.558,
+   "n": 49,
+   "aus": 0,
+   "quote": 0,
+   "stoerungen": 0
+  },
+  {
+   "name": "Köln Hbf",
+   "la": 50.943,
+   "lo": 6.959,
+   "n": 38,
+   "aus": 2,
+   "quote": 5,
+   "stoerungen": 0
+  },
+  {
+   "name": "Frankfurt (Main) Hbf",
+   "la": 50.107,
+   "lo": 8.663,
+   "n": 52,
+   "aus": 4,
+   "quote": 8,
+   "stoerungen": 0
+  },
+  {
+   "name": "Leipzig Hbf",
+   "la": 51.346,
+   "lo": 12.382,
+   "n": 41,
+   "aus": 8,
+   "quote": 20,
+   "stoerungen": 0
+  },
+  {
+   "name": "Hannover Hbf",
+   "la": 52.377,
+   "lo": 9.742,
+   "n": 26,
+   "aus": 1,
+   "quote": 4,
+   "stoerungen": 0
+  },
+  {
+   "name": "Stuttgart Hbf",
+   "la": 48.784,
+   "lo": 9.182,
+   "n": 38,
+   "aus": 0,
+   "quote": 0,
+   "stoerungen": 0
+  },
+  {
+   "name": "Dresden Hbf",
+   "la": 51.04,
+   "lo": 13.733,
+   "n": 24,
+   "aus": 3,
+   "quote": 12,
+   "stoerungen": 0
+  },
+  {
+   "name": "Nürnberg Hbf",
+   "la": 49.446,
+   "lo": 11.082,
+   "n": 43,
+   "aus": 0,
+   "quote": 0,
+   "stoerungen": 0
+  },
+  {
+   "name": "Dortmund Hbf",
+   "la": 51.518,
+   "lo": 7.459,
+   "n": 26,
+   "aus": 1,
+   "quote": 4,
+   "stoerungen": 0
+  },
+  {
+   "name": "Erfurt Hbf",
+   "la": 50.973,
+   "lo": 11.038,
+   "n": 9,
+   "aus": 0,
+   "quote": 0,
+   "stoerungen": 0
+  },
+  {
+   "name": "Magdeburg Hbf",
+   "la": 52.13,
+   "lo": 11.627,
+   "n": 15,
+   "aus": 0,
+   "quote": 0,
+   "stoerungen": 0
+  },
+  {
+   "name": "Rostock Hbf",
+   "la": 54.078,
+   "lo": 12.131,
+   "n": 11,
+   "aus": 0,
+   "quote": 0,
+   "stoerungen": 0
+  },
+  {
+   "name": "Potsdam Hbf",
+   "la": 52.392,
+   "lo": 13.067,
+   "n": 17,
+   "aus": 0,
+   "quote": 0,
+   "stoerungen": 0
+  },
+  {
+   "name": "Bremen Hbf",
+   "la": 53.083,
+   "lo": 8.813,
+   "n": 15,
+   "aus": 0,
+   "quote": 0,
+   "stoerungen": 0
+  },
+  {
+   "name": "Kiel Hbf",
+   "la": 54.315,
+   "lo": 10.132,
+   "n": 9,
+   "aus": 1,
+   "quote": 11,
+   "stoerungen": 0
+  },
+  {
+   "name": "Saarbrücken Hbf",
+   "la": 49.241,
+   "lo": 6.991,
+   "n": 8,
+   "aus": 0,
+   "quote": 0,
+   "stoerungen": 0
+  },
+  {
+   "name": "Mainz Hbf",
+   "la": 50.001,
+   "lo": 8.259,
+   "n": 15,
+   "aus": 0,
+   "quote": 0,
+   "stoerungen": 0
+  },
+  {
+   "name": "Schwerin Hbf",
+   "la": 53.635,
+   "lo": 11.407,
+   "n": 5,
+   "aus": 0,
+   "quote": 0,
+   "stoerungen": 0
+  }
+ ],
  "abdeckung": [
   "DE",
   "GB"
