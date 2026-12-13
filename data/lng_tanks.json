@@ -1,53 +1,7 @@
 {
- "stand": "2026-12-13T07:05:07Z",
+ "stand": "2026-12-13T07:55:14Z",
  "quelle": "GIE ALSI (alsi.gie.eu)",
- "deutschland": {
-  "name": "Deutschland gesamt",
-  "firma": "",
-  "gastag": "2026-12-11",
-  "fuellstand_prozent": null,
-  "inhalt_gwh": 2609.88,
-  "ausspeisung_gwh": 567.1,
-  "anlieferung_schiffe": null,
-  "verlauf": [
-   [
-    "2026-12-03",
-    null
-   ],
-   [
-    "2026-12-04",
-    null
-   ],
-   [
-    "2026-12-05",
-    null
-   ],
-   [
-    "2026-12-06",
-    null
-   ],
-   [
-    "2026-12-07",
-    null
-   ],
-   [
-    "2026-12-08",
-    null
-   ],
-   [
-    "2026-12-09",
-    null
-   ],
-   [
-    "2026-12-10",
-    null
-   ],
-   [
-    "2026-12-11",
-    null
-   ]
-  ]
- },
+ "deutschland": null,
  "terminals": [
   {
    "name": "Wilhelmshaven LNG Terminal 1 (FSRU Hoegh Esperanza)",

@@ -1,22 +1,87 @@
 {
- "stand": "2026-12-13T07:05:07Z",
- "daten_stand_ms": 1797142500000,
+ "stand": "2026-12-13T07:55:14Z",
+ "daten_stand_ms": 1797145200000,
  "erzeugung_mw": {
-  "Braunkohle": 6958,
-  "Steinkohle": 3707,
-  "Erdgas": 7355,
-  "Kernenergie": 0,
-  "Wind offshore": 5093,
-  "Wind onshore": 28946,
-  "Photovoltaik": 0,
-  "Wasserkraft": 1215,
-  "Sonstige Konventionelle": 1996,
+  "Braunkohle": 7302,
+  "Steinkohle": 3672,
+  "Erdgas": 7660,
+  "Wind offshore": 5712,
+  "Wind onshore": 29843,
+  "Photovoltaik": 10,
+  "Wasserkraft": 1221,
+  "Sonstige Konventionelle": 1986,
   "Sonstige Erneuerbare": 93,
-  "Pumpspeicher": 588
+  "Pumpspeicher": 573
  },
- "verbrauch_mw": 49163,
- "preis_eur_mwh": 169.28,
+ "verbrauch_mw": 50402,
+ "preis_eur_mwh": 122.79,
+ "preis_aktuell": {
+  "eur_mwh": 122.79,
+  "zeit_ms": 1797145200000,
+  "zeit": "2026-12-13T07:00:00Z",
+  "aufloesung": "Stundenmittel (Day-Ahead)"
+ },
  "preis_verlauf": [
+  [
+   1796976000,
+   203.25
+  ],
+  [
+   1796979600,
+   186.78
+  ],
+  [
+   1796983200,
+   164.16
+  ],
+  [
+   1796986800,
+   161.7
+  ],
+  [
+   1796990400,
+   158.83
+  ],
+  [
+   1796994000,
+   174.64
+  ],
+  [
+   1796997600,
+   188.4
+  ],
+  [
+   1797001200,
+   199.31
+  ],
+  [
+   1797004800,
+   211.8
+  ],
+  [
+   1797008400,
+   214.08
+  ],
+  [
+   1797012000,
+   212.76
+  ],
+  [
+   1797015600,
+   209.04
+  ],
+  [
+   1797019200,
+   206.53
+  ],
+  [
+   1797022800,
+   210.6
+  ],
+  [
+   1797026400,
+   198.33
+  ],
   [
    1797030000,
    198.89
@@ -148,7 +213,9 @@
   [
    1797145200,
    122.79
-  ],
+  ]
+ ],
+ "preis_zukunft": [
   [
    1797148800,
    132.81
@@ -210,6 +277,7 @@
    169.28
   ]
  ],
+ "preis_morgen": null,
  "quelle": "Bundesnetzagentur | SMARD.de",
  "lizenz": "CC BY 4.0"
 }

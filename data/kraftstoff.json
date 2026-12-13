@@ -1,21 +1,21 @@
 {
- "stand": "2026-12-13T07:05:07Z",
+ "stand": "2026-12-13T07:55:14Z",
  "preise": {
   "diesel": {
    "min": 1.949,
-   "median": 2.029,
+   "median": 2.019,
    "max": 2.899,
    "anzahl": 320
   },
   "e5": {
-   "min": 1.779,
-   "median": 1.869,
+   "min": 1.769,
+   "median": 1.859,
    "max": 2.609,
    "anzahl": 314
   },
   "e10": {
-   "min": 1.719,
-   "median": 1.809,
+   "min": 1.709,
+   "median": 1.799,
    "max": 2.589,
    "anzahl": 309
   }
@@ -129,11 +129,20 @@
   [
    1797120000,
    {
-    "diesel": 2.049,
-    "e5": 1.909,
-    "e10": 1.849
+    "diesel": 2.019,
+    "e5": 1.859,
+    "e10": 1.799
    }
   ]
  ],
+ "laeufe_tag": 1797120000,
+ "laeufe_heute": {
+  "1797148514": {
+   "diesel": 2.019,
+   "e5": 1.859,
+   "e10": 1.799
+  }
+ },
+ "verlauf_hinweis": "verlauf = Tagesmedian (UTC-Tag) aus allen Läufen des Tages, der laufende Tag wird bei jedem Lauf aktualisiert",
  "quelle": "Tankerkönig.de (Markttransparenzstelle für Kraftstoffe), CC BY 4.0"
 }

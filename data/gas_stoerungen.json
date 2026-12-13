@@ -1,9 +1,12 @@
 {
- "stand": "2026-12-13T07:05:07Z",
+ "stand": "2026-12-13T07:55:14Z",
  "quelle": "ENTSOG Transparency Platform, Urgent Market Messages (Deutschland)",
  "anzahl": 6,
  "geplant": 3,
- "ungeplant": 3,
+ "ungeplant": 0,
+ "dauerregeln": 3,
+ "dauerregeln_summe_gwh": 81.0,
+ "ungeplant_summe_gwh": 0,
  "summe_nicht_verfuegbar_gwh": 81.2,
  "meldungen": [
   {
@@ -18,7 +21,8 @@
    "richtung": "Entry",
    "grund": "Due to the current transport situation or maintenance, the day-ahead auction regarding the mentioned entry/exit points will take place with a reduced capacity offer or will be suspended on the mentioned days.",
    "hinweis": "Due to the current transport situation or maintenance, the day-ahead auction regarding the mentioned entry/exit points will take place with a reduced capacity offer or will be suspended on the mention",
-   "aktiv_jetzt": true
+   "aktiv_jetzt": true,
+   "dauer": true
   },
   {
    "betreiber": "terranets bw GmbH",
@@ -32,7 +36,8 @@
    "richtung": "Exit",
    "grund": "terranets bw will reduce the exit capacity at IP Basel beginning from October 1st 2024 permanently by 102222 kWh/h.\nThe reason for this is a national obligation by the NRA to reallocate capacities for upcoming auctions.",
    "hinweis": "",
-   "aktiv_jetzt": true
+   "aktiv_jetzt": true,
+   "dauer": true
   },
   {
    "betreiber": "terranets bw GmbH",
@@ -46,7 +51,8 @@
    "richtung": "Exit",
    "grund": "terranets bw will reduce the exit capacity at IP Lindau, for quarters 4/2026 and 1/2027 by 136.800 kWh/h. ",
    "hinweis": "The reason for this is a national obligation by the NRA to reallocate capacities for upcoming auctions in the gas year.",
-   "aktiv_jetzt": true
+   "aktiv_jetzt": true,
+   "dauer": true
   },
   {
    "betreiber": "NaTran Deutschland",
@@ -60,7 +66,8 @@
    "richtung": "Entry",
    "grund": "Die Netzentgelte für eine feste frei zuordenbare Kapazität mit einer Laufzeit von einem Jahr belaufen sich für das Marktgebiet Trading Hub Europe GmbH auf 7,06 €/(kWh/h)/a mit Wirkung ab dem 01.01.2026 bis zum 01.01.2027. The network fees for firm freely allocable capacities with a term of one gas year are 7,06 €/(kWh/h)/a in the Trading Hub Europe GmbH market area, valid from 1 January 2026 until 1 January 2027.",
    "hinweis": "Die Entgelte ergeben sich gemäß der Festlegung der BNetzA BK9-23/610 (REGENT 2026).The fees result from the BNetzA decision BK9-23/610 (REGENT 2026).  ",
-   "aktiv_jetzt": true
+   "aktiv_jetzt": true,
+   "dauer": true
   },
   {
    "betreiber": "NaTran Deutschland",
@@ -74,7 +81,8 @@
    "richtung": "Exit",
    "grund": "Die Netzentgelte für eine feste frei zuordenbare Kapazität mit einer Laufzeit von einem Jahr belaufen sich für das Marktgebiet Trading Hub Europe GmbH auf 7,06 €/(kWh/h)/a mit Wirkung ab dem 01.01.2026 bis zum 01.01.2027. The network fees for firm freely allocable capacities with a term of one gas year are 7,06 €/(kWh/h)/a in the Trading Hub Europe GmbH market area, valid from 1 January 2026 until 1 January 2027.",
    "hinweis": "Die Entgelte ergeben sich gemäß der Festlegung der BNetzA BK9-23/610 (REGENT 2026).The fees result from the BNetzA decision BK9-23/610 (REGENT 2026).  ",
-   "aktiv_jetzt": true
+   "aktiv_jetzt": true,
+   "dauer": true
   },
   {
    "betreiber": "terranets bw GmbH",
@@ -88,7 +96,8 @@
    "richtung": "Exit",
    "grund": "terranets bw will reduce the exit capacity at IP Basel for quarters 4/2026, 1/2027, 2/2027 and 3/2027 by 26.578 kWh/h.",
    "hinweis": "The reason for this is a national obligation by the NRA to reallocate capacities for upcoming auctions in the gas year.",
-   "aktiv_jetzt": true
+   "aktiv_jetzt": true,
+   "dauer": true
   }
  ]
 }
