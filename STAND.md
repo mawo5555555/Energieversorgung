@@ -2,14 +2,20 @@
 projekt: Energie Brandenburg (Web-App)
 status: läuft
 prioritaet: 2
-version: app v1.2.1 (lokal), live v1.2.0, Modell v11
-naechster_schritt: OK zum Hochladen v1.2.1 (Cloudflare Radar), dann Lauf prüfen; DB-Konto (Timetables) einrichten; ENTSO-E-Token abwarten (Ticket #9483840)
-wartet_auf: Push-OK v1.2.1, Nutzer-Registrierung DB, ENTSO-E-Antwort, HA-Token auf iPhone
+version: app v1.3.0 live, Modell v11
+naechster_schritt: 15-min-Ausfall-Lauf beobachten; ENTSO-E-Token als Secret ENTSOE_TOKEN eintragen, dann Grenzflüsse (A11)
+wartet_auf: ENTSO-E-Antwort (Ticket #9483840), HA-Token auf iPhone
 chat: –
 zuletzt: 2026-12-13
 ---
 
 # Energie Brandenburg (Web-App) – Stand
+
+## 13.12.2026 (morgens) v1.2.2–1.3.0 + HA-Blackout-Alarme
+- Neue Quellen live: DB OpenBoards (20 Bahnhöfe), Cloudflare Radar (Ausfälle + Internetverkehr), Kraftwerke/Import (Energy-Charts). ENTSO-E A80 vorbereitet (wartet auf Token).
+- Fable-Prüfung: `_analyse/FABLE-PRUEFUNG-AUSFALL.md`, alle 10 Punkte umgesetzt (v1.3.0): Einbruch-Filter umgedreht, Ampel „Messung + Bestätigung“ mit `gruende`, eigener Workflow `ausfall.yml` alle 15 min (Zeitbudget 420 s, stromausfall aus fetch_data entfernt), Nachrichten-Filter Ausland/Rückblick, REE-Zeitzone, PT bei Cloudflare, `veraltet` (>6 h), `quellen_alarm`.
+- HA-Paket `/config/packages/stromausfall_live.yaml` v2 (Kopie `_analyse/ha-stromausfall_live.yaml`): Frequenz doppelt (netzfrequenz.info + EASun 1 lokal, `sensor.netzfrequenz_abweichung_bestatigt`), Vorwarnung 150 / Alarm 200 mHz critical / Sprung, Netz Haus (an `input_boolean.landstrom_ueberwachen`), Unterspannung <195 V, Quelle-weg-Wächter, NINA Oberhavel+Berlin, Lagebild-REST (raw GitHub) mit Push bei Stufe 3 / Quellen weg / veraltet.
+- Starlink-Recherche: `_analyse/starlink-blackout-recherche.md`.
 
 ## 10.12.2026 Stündlicher Abruf über Home Assistant
 - GitHub-Zeitplan fiel oft aus (3–4 statt 24 Läufe/Tag). Jetzt: HA-Paket packages/energie_abruf.yaml startet jede Stunde um :05 den Workflow daten.yml (rest_command, Schlüssel im Feld input_text.energie_github_schluessel, nur Actions-Schreibrecht). Probeaufruf 204 ok.

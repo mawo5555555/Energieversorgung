@@ -268,6 +268,11 @@ def q_last_ec(alt):
                             e = None
                         if e:
                             v["erz"] = e
+                            # Gegenprobe: gemeldete Erzeugung (Kohle+Gas) plus Import weit über dem Verbrauch -> Lastwert unvollständig
+                            versorgt = (e.get("kohle") or 0) + (e.get("gas") or 0) + max(0, e.get("saldo") or 0)
+                            if v.get("mw") and versorgt > 1.3 * v["mw"]:
+                                v["unsicher"] = 1
+                                v["hinweis"] = "Verbrauchswert unvollständig (Erzeugung + Import höher)"
                         out[c.upper()] = v
                 break
             except urllib.error.HTTPError as e:
