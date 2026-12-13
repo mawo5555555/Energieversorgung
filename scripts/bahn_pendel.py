@@ -83,29 +83,38 @@ def auswerten(x):
 
 def namen(d):
     m = {}
+
     def walk(o):
         if isinstance(o, dict):
-            if o.get("evaNumber") and isinstance(o.get("name"), str):
+            ln = o.get("localizedNames")
+            if o.get("evaNumber") and isinstance(ln, list) and ln and isinstance(ln[0], dict) and ln[0].get("name"):
+                m[str(o["evaNumber"])] = ln[0]["name"]
+            elif o.get("evaNumber") and isinstance(o.get("name"), str):
                 m[str(o["evaNumber"])] = o["name"]
             for v in o.values():
                 walk(v)
         elif isinstance(o, list):
             for v in o:
                 walk(v)
-    walk(d.get("stations")); walk(d.get("stopPlaces"))
+    walk(d.get("stopPlaces")); walk(d.get("stations"))
     return m
 
 
 def meldungen(d):
+    """messageID -> Text, nur Betriebsmeldungen (nicht 'attributes' wie Fahrradmitnahme)."""
     m = {}
     src = d.get("messages")
-    items = src.items() if isinstance(src, dict) else enumerate(src or [])
-    for k, v in items:
-        if isinstance(v, dict):
-            i = v.get("id", k)
-            t = v.get("text") or v.get("title") or v.get("headline") or v.get("message")
-            if t:
-                m[str(i)] = str(t)[:160]
+    if not isinstance(src, dict):
+        return m
+    for kat, lst in src.items():
+        if kat == "attributes" or not isinstance(lst, list):
+            continue
+        for it in lst:
+            if isinstance(it, dict) and it.get("messageID") is not None:
+                ds = it.get("descriptions") or []
+                t = next((x.get("text") for x in ds if isinstance(x, dict) and x.get("language") == "deu"), None) or (ds[0].get("text") if ds and isinstance(ds[0], dict) else None)
+                if t:
+                    m[str(it["messageID"])] = str(t)[:160]
     return m
 
 
