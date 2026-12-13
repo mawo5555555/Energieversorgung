@@ -1,0 +1,36 @@
+name: Bahn Pendelstrecke
+
+on:
+  schedule:
+    - cron: "*/15 3-19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daten
+  cancel-in-progress: false
+
+jobs:
+  abrufen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Abfahrten holen
+        env:
+          DB_CLIENT_ID: ${{ secrets.DB_CLIENT_ID }}
+          DB_API_KEY: ${{ secrets.DB_API_KEY }}
+        run: python scripts/bahn_pendel.py
+      - name: Speichern
+        run: |
+          git config user.name "daten-bot"
+          git config user.email "daten-bot@users.noreply.github.com"
+          git add data/bahn-pendel.json
+          if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
+          git commit -m "Bahn Pendelstrecke aktualisiert"
+          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push && break; sleep 5; done
