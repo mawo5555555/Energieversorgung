@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T03:31:36Z",
+ "stand": "2026-12-13T10:05:07Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "anlagen": [
   {
@@ -170,7 +170,7 @@
    "gas_twh": 1.5753,
    "kapazitaet_twh": 2.7123,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 14.7
+   "ausspeicherung_gwh": 15.6
   },
   {
    "name": "Epe-DE-RWEGSWEST (Epe-L prior to 1 April 2026)",
