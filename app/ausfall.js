@@ -39,6 +39,7 @@
       '<section class="kachel af-karte-k st"><div class="af-karte" id="af-karte" role="region" aria-label="Karte der Stromausfälle in Europa"><div class="af-lade">Karte lädt …</div></div>' +
       '<div class="af-filter" id="af-filter" role="group" aria-label="Ebenen"></div><div class="af-legende" id="af-legende"></div></section>' +
       '<div class="abschnitt st">Stromverbrauch je Land</div><section class="kachel st" id="af-last"></section>' +
+      '<div class="abschnitt st">Kraftwerke und Import</div><section class="kachel st" id="af-kw"></section>' +
       '<div class="abschnitt st">Bahn: Zugausfälle an Großbahnhöfen</div><section class="kachel st" id="af-bahn"></section>' +
       '<div class="abschnitt st">Länder</div><div class="zeilen st af-laender" id="af-laender"></div>' +
       '<div class="abschnitt st">Größte Ausfälle mit Ort</div><div class="kachel st" id="af-gross"></div>' +
@@ -150,7 +151,7 @@
     liveStart();
     var d = daten();
     if (!d) { root.querySelector("#af-karte").innerHTML = '<div class="af-lade">Noch keine Ausfalldaten. Der stündliche Abruf legt sie an.</div>'; return; }
-    chips(d); lastListe(d); bahnListe(d); laenderListe(d); gross(d); quellen(d);
+    chips(d); lastListe(d); kwListe(d); bahnListe(d); laenderListe(d); gross(d); quellen(d);
     leaflet().then(function () { karteBauen(d); }).catch(function (e) { A().log("fehler", e.message); root.querySelector("#af-karte").innerHTML = '<div class="af-lade">Karte nicht ladbar (offline?). Liste unten gilt trotzdem.</div>'; });
   }
 
@@ -189,6 +190,8 @@
       if (x.last && x.last.abw != null) teile.push("Verbrauch " + (x.last.abw > 0 ? "+" : "") + x.last.abw.toLocaleString("de-DE") + " % ggü. üblich");
       if (x.social) teile.push(x.social + " Mastodon-Beiträge");
       if (x.news != null) teile.push(x.news + " Meldung" + (x.news === 1 ? "" : "en") + " in 24 h" + (x.basis != null ? " (üblich " + x.basis + ")" : ""));
+      if (x.verkehr && x.verkehr.abw != null) teile.push("Internetverkehr " + (x.verkehr.abw > 0 ? "+" : "") + x.verkehr.abw + " % ggü. üblich");
+      if (x.verkehr && x.verkehr.anomalie) teile.push("Cloudflare meldet Verkehrseinbruch");
       if (x.cf) teile.push(x.cf + " laufender Ausfall laut Cloudflare (Ursache Strom)");
       if (x.ioda) teile.push("Internetausfall-Wert " + zahl(x.ioda));
       return '<details class="af-land" data-land="' + c + '"><summary class="zeile"><span class="af-punkt" style="background:' + st.f + '"></span><span class="z-t">' + esc(x.name) + " <em>" + esc(st.n) + "</em><small>" + esc(teile.join(" · ") || "keine Meldungen") + "</small></span></summary>" +
@@ -210,6 +213,28 @@
       var kl = x.unsicher || rs > 20 ? "ok" : sp <= -Math.max(30, 4 * rs) ? "rot" : sp <= -Math.max(15, 3 * rs) ? "orange" : sp <= -Math.max(8, 2 * rs) ? "gelb" : "ok";
       return '<div class="af-lz" style="--i:' + i + '" title="' + esc((LQ[x.q] || x.q) + " · " + zeit(x.zeit) + (x.basis ? " · Vergleich: " + x.basis : " · Vergleich: gleiche Uhrzeit vor 7 Tagen") + (x.trend != null ? " · Tagestrend " + x.trend + " %, Einbruch " + x.sprung + " %" : "") + (x.unsicher || rs > 20 ? " · Daten unsicher" : "")) + '"><span class="af-ln">' + esc((Ld[k] && Ld[k].name) || k) + '</span><span class="af-lb"><i class="null"></i><i class="balken ' + kl + '" style="left:' + links.toFixed(1) + "%;width:" + breite.toFixed(1) + '%"></i></span><span class="af-lw ' + kl + '">' + (x.abw > 0 ? "+" : "") + x.abw.toLocaleString("de-DE") + " %" + (x.unsicher || rs > 20 ? "?" : "") + "</span></div>";
     }).join("") + '</div><p class="meta">Aktueller Verbrauch gegenüber derselben Uhrzeit vor einer Woche (Spanien: gegen die Vorhersage von Red Eléctrica). Gefärbt wird nur ein plötzlicher Einbruch gegenüber dem eigenen Tagestrend, denn Wetter und Feiertage verschieben das Niveau über den ganzen Tag. Länder mit stark schwankenden Daten sind mit ? markiert und zählen nicht. Messwerte kommen je nach Land 5 Minuten bis einige Stunden verzögert.</p>';
+  }
+
+  function kwListe(d) {
+    var el = root.querySelector("#af-kw"), L = d.last || {}, Ld = d.laender || {}, kw = d.kraftwerksausfall || {};
+    var gw = function (v) { return (v / 1000).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).replace("-", "−") + " GW"; };
+    var laender = ["DE", "FR", "PL", "CZ", "AT", "NL", "BE", "DK", "CH"].filter(function (c) { return L[c] && L[c].erz; });
+    if (!laender.length) { el.innerHTML = '<p class="leer">Noch keine Erzeugungsdaten.</p>'; return; }
+    var zelle = function (v, ue, umgekehrt) {
+      if (v == null) return "<td>–</td>";
+      var diff = ue != null ? v - ue : null, kl = "";
+      if (diff != null && Math.abs(ue || 0) > 300) { var rel = diff / Math.max(1000, Math.abs(ue)); kl = rel > 0.5 ? "rot" : rel > 0.25 ? "orange" : ""; }
+      return '<td class="' + kl + '" title="' + (ue != null ? "üblich um diese Uhrzeit: " + gw(ue) : "") + '">' + gw(v) + (diff != null ? '<small> ' + (diff >= 0 ? "+" : "−") + gw(Math.abs(diff)) + "</small>" : "") + "</td>";
+    };
+    var h = '<table class="af-kw"><thead><tr><th>Land</th><th>Kohle</th><th>Gas</th><th>Import (+) / Export (−)</th></tr></thead><tbody>' + laender.map(function (c) {
+      var e = L[c].erz;
+      return "<tr><th>" + esc((Ld[c] && Ld[c].name) || c) + "</th>" + zelle(e.kohle, e.kohle_ueblich) + zelle(e.gas, e.gas_ueblich) + zelle(e.saldo, e.saldo_ueblich) + "</tr>";
+    }).join("") + "</tbody></table>";
+    var kl = Object.keys(kw).filter(function (c) { return kw[c].mw > 0; }).sort(function (a, b) { return kw[b].mw - kw[a].mw; });
+    h += kl.length ? '<p class="meta"><b>Ungeplant ausgefallene Kraftwerke (ENTSO-E):</b> ' + kl.map(function (c) { return esc((Ld[c] && Ld[c].name) || c) + " " + gw(kw[c].mw) + " (" + kw[c].bloecke + " Blöcke)"; }).join(" · ") + "</p>"
+      : '<p class="meta">Ungeplante Kraftwerksausfälle (ENTSO-E) erscheinen hier, sobald der ENTSO-E-Schlüssel freigeschaltet ist.</p>';
+    h += '<p class="meta">Jetzt gegenüber derselben Uhrzeit der letzten 7 Tage (Energy-Charts, Daten ENTSO-E). Laufen deutlich mehr Kohle- und Gaskraftwerke als üblich oder steigt der Import stark, ist Strom knapp. Orange/rot: mehr als 25 %/50 % über üblich.</p>';
+    el.innerHTML = h;
   }
 
   function bahnListe(d) {

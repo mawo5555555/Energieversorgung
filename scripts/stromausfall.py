@@ -203,6 +203,32 @@ def _vergleich(werte, tick_s, weglassen=0, fenster=3):
     return out
 
 
+ERZ_TYPEN = {"kohle": ("Fossil brown coal / lignite", "Fossil hard coal"), "gas": ("Fossil gas",), "saldo": ("Cross border electricity trading",)}
+
+
+def _erzeugung(d):
+    """Kohle, Gas und Import-Saldo (positiv = Import) jetzt gegen den Median derselben Uhrzeit der letzten 7 Tage (MW)."""
+    ts = d.get("unix_seconds") or []
+    reihen = {p.get("name"): p.get("data") or [] for p in d.get("production_types", [])}
+    out = {}
+    for k, namen in ERZ_TYPEN.items():
+        serien = [reihen[n] for n in namen if n in reihen]
+        if not serien:
+            continue
+        werte = [None if any(x[i] is None for x in serien) else sum(x[i] for x in serien) for i in range(len(ts))]
+        i = next((j for j in range(len(werte) - 2, -1, -1) if werte[j] is not None), None)   # letzten (oft unvollständigen) Wert weglassen
+        if i is None:
+            continue
+        idx = {t: j for j, t in enumerate(ts)}
+        frueher = [werte[idx[ts[i] - k2 * 86400]] for k2 in range(1, 8) if (ts[i] - k2 * 86400) in idx and werte[idx[ts[i] - k2 * 86400]] is not None]
+        out[k] = round(werte[i])
+        if len(frueher) >= 4:
+            out[k + "_ueblich"] = round(median(frueher))
+    if out:
+        out["zeit"] = datetime.fromtimestamp(ts[i], timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    return out
+
+
 def q_last_ec(alt):
     """Energy-Charts (Fraunhofer ISE, Daten ENTSO-E): Last je Land, 8 Tage. Höchstens alle 2 h neu (Rücksicht auf die API)."""
     vorher = (alt.get("last") or {})
@@ -223,6 +249,9 @@ def q_last_ec(alt):
                     v = _vergleich(list(zip(ts, load)), tick, weglassen=1)
                     if v:
                         v["q"] = "ec"
+                        e = _erzeugung(d)
+                        if e:
+                            v["erz"] = e
                         out[c.upper()] = v
                 break
             except urllib.error.HTTPError as e:
@@ -597,6 +626,111 @@ def q_cloudflare():
     return out
 
 
+CF_VERKEHR_LAENDER = ["DE", "AT", "CH", "FR", "NL", "BE", "LU", "PL", "CZ", "DK", "IT", "ES", "GB"]
+
+
+def q_cf_verkehr():
+    """Cloudflare Radar: Internetverkehr je Land (stündlich, gegen die gleiche Stunde der letzten 7 Tage)
+    und automatisch erkannte Verkehrseinbrüche (Anomalien, 2 Tage). Bricht der Verkehr plötzlich ein,
+    steckt oft ein Strom- oder Netzausfall dahinter – meist Stunden vor offiziellen Meldungen."""
+    tok = os.environ.get("CLOUDFLARE_RADAR_TOKEN", "").strip()
+    if not tok:
+        raise RuntimeError("kein Schlüssel (CLOUDFLARE_RADAR_TOKEN)")
+    kopf = {"Authorization": "Bearer " + tok}
+    out = {}
+    for code in CF_VERKEHR_LAENDER:
+        try:
+            d = get_json(f"https://api.cloudflare.com/client/v4/radar/netflows/timeseries?location={code}&dateRange=8d&aggInterval=1h&format=json", headers=kopf, timeout=30)
+            se = (d.get("result") or {}).get("serie_0") or {}
+            ts = [int(datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp()) for t in se.get("timestamps") or []]
+            vals = [zahl(x) for x in se.get("values") or []]
+            if len(ts) < 30:
+                continue
+            i = len(ts) - 2   # letzte Stunde ist oft noch unvollständig
+            idx = {t: j for j, t in enumerate(ts)}
+            frueher = [vals[idx[ts[i] - k * 86400]] for k in range(1, 8) if (ts[i] - k * 86400) in idx and vals[idx[ts[i] - k * 86400]]]
+            if len(frueher) >= 4 and vals[i] is not None:
+                ue = median(frueher)
+                out[code] = {"abw": round((vals[i] / ue - 1) * 100), "zeit": datetime.fromtimestamp(ts[i], timezone.utc).strftime("%Y-%m-%dT%H:%MZ")}
+        except Exception:  # noqa: BLE001
+            continue
+        time.sleep(0.3)
+    d = get_json("https://api.cloudflare.com/client/v4/radar/traffic_anomalies?dateRange=2d&limit=200&format=json", headers=kopf, timeout=30)
+    for a in ((d.get("result") or {}).get("trafficAnomalies") or []):
+        code = ((a.get("locationDetails") or {}).get("code") or "").upper()
+        if code in LAENDER and not a.get("endDate"):
+            e = out.setdefault(code, {})
+            e["anomalie"] = e.get("anomalie", 0) + 1
+            e["anomalie_seit"] = a.get("startDate")
+            e["anomalie_status"] = a.get("status")
+    if not out:
+        raise RuntimeError("keine Verkehrsdaten")
+    return out
+
+
+# ENTSO-E Gebotszonen (EIC) für ungeplante Kraftwerksausfälle
+ENTSOE_ZONEN = {"DE": "10Y1001A1001A82H", "FR": "10YFR-RTE------C", "NL": "10YNL----------L", "BE": "10YBE----------2",
+                "PL": "10YPL-AREA-----S", "CZ": "10YCZ-CEPS-----N", "AT": "10YAT-APG------L", "CH": "10YCH-SWISSGRIDZ",
+                "DK": "10Y1001A1001A65H", "IT": "10YIT-GRTN-----B", "ES": "10YES-REE------0"}
+
+
+def q_entsoe():
+    """ENTSO-E Transparency: aktuell ungeplant nicht verfügbare Kraftwerksleistung je Land (Dokument A80, Geschäftsart A54).
+    Fallen große Blöcke unerwartet aus, wird es im Netz knapp. Schlüssel: GitHub-Secret ENTSOE_TOKEN (wartet auf Freischaltung)."""
+    tok = os.environ.get("ENTSOE_TOKEN", "").strip()
+    if not tok:
+        raise RuntimeError("wartet auf Schlüssel (ENTSOE_TOKEN)")
+    import zipfile
+    von = (NOW - timedelta(days=1)).strftime("%Y%m%d%H00")
+    bis = (NOW + timedelta(hours=1)).strftime("%Y%m%d%H00")
+    out = {}
+    for land, eic in ENTSOE_ZONEN.items():
+        url = ("https://web-api.tp.entsoe.eu/api?" + urllib.parse.urlencode({"securityToken": tok, "documentType": "A80", "businessType": "A54",
+               "BiddingZone_Domain": eic, "periodStart": von, "periodEnd": bis}))
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                roh = resp.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 404):   # „keine Daten“ liefert ENTSO-E als Fehler
+                out[land] = {"mw": 0, "bloecke": 0}
+                continue
+            raise
+        docs = []
+        if roh[:2] == b"PK":
+            with zipfile.ZipFile(io.BytesIO(roh)) as z:
+                docs = [z.read(n) for n in z.namelist()]
+        else:
+            docs = [roh]
+        mw, bloecke, gross = 0.0, 0, []
+        for x in docs:
+            try:
+                root = ET.fromstring(x)
+            except ET.ParseError:
+                continue
+            for tsr in root.iter():
+                if not tsr.tag.endswith("TimeSeries"):
+                    continue
+                nenn = next((zahl(e.text) for e in tsr.iter() if e.tag.endswith("nominalP")), None)
+                name = next((e.text for e in tsr.iter() if e.tag.endswith("production_RegisteredResource.name") or e.tag.endswith("registeredResource.name")), "")
+                verf = None
+                for per in tsr.iter():
+                    if not per.tag.endswith("Available_Period"):
+                        continue
+                    a = next((e.text for e in per.iter() if e.tag.endswith("start")), None)
+                    b = next((e.text for e in per.iter() if e.tag.endswith("end")), None)
+                    if a and b and iso(a) and iso(b) and iso(a) <= NOW.strftime("%Y-%m-%dT%H:%MZ") <= iso(b):
+                        verf = next((zahl(e.text) for e in per.iter() if e.tag.endswith("quantity")), None)
+                if nenn and verf is not None and nenn > verf:
+                    mw += nenn - verf
+                    bloecke += 1
+                    gross.append((round(nenn - verf), name))
+        gross.sort(reverse=True)
+        out[land] = {"mw": round(mw), "bloecke": bloecke, "top": [{"mw": m, "name": n} for m, n in gross[:5]]}
+        time.sleep(1)
+    return out
+
+
 # Großbahnhöfe je Region (EVA-Nummer, Name, Breite, Länge) für die Ausfallquote der Bahn
 BAHNHOEFE = [
     ("8011160", "Berlin Hbf", 52.525, 13.369), ("8002549", "Hamburg Hbf", 53.553, 10.007),
@@ -648,7 +782,7 @@ def median(xs):
     return xs[len(xs) // 2] if xs else None
 
 
-def ampel(land, punkte, news, ioda, warnungen, basis, last=None, cf=None, bahn=None):
+def ampel(land, punkte, news, ioda, warnungen, basis, last=None, cf=None, bahn=None, verkehr=None):
     """Einstufung je Land: 0 ruhig, 1 lokale Meldungen, 2 auffällig, 3 großflächig.
     Nachrichten zählen relativ zum Üblichen (Median der letzten 7 Tage), weil manche Länder
     dauernd Ausfallmeldungen haben (z. B. Abschaltpläne)."""
@@ -671,6 +805,11 @@ def ampel(land, punkte, news, ioda, warnungen, basis, last=None, cf=None, bahn=N
             stufe = max(stufe, 2)
         if hoch >= 8:
             stufe = max(stufe, 3)
+    vk = verkehr or {}
+    if vk.get("anomalie"):
+        stufe = max(stufe, 1)
+    if (vk.get("abw") or 0) <= -30 and (vk.get("anomalie") or k >= 20000 or nn >= max(5, 2 * b)):
+        stufe = max(stufe, 2)
     cf = cf or {}
     if cf.get("aktiv"):
         stufe = max(stufe, 3 if cf.get("landesweit") else 2)
@@ -681,7 +820,7 @@ def ampel(land, punkte, news, ioda, warnungen, basis, last=None, cf=None, bahn=N
         stufe = max(stufe, 2)
     if la is not None and la <= -max(30, 4 * rs) and bestaetigt:
         stufe = 3
-    return {"stufe": stufe, "kunden": k, "news": n, "basis": basis, "ioda": sc, "warnungen": w, "last": last, "cf": cf.get("aktiv", 0)}
+    return {"stufe": stufe, "kunden": k, "news": n, "basis": basis, "ioda": sc, "warnungen": w, "last": last, "cf": cf.get("aktiv", 0), "verkehr": vk or None}
 
 
 def lauf(alt=None):
@@ -735,6 +874,8 @@ def lauf(alt=None):
         bahn = bres[0]; quellen[-1]["n"] = len(bahn)
         if bres[1]:
             quellen[-1]["hinweis"] = f"{len(bres[1])} Bahnhöfe ohne Antwort: " + "; ".join(bres[1][:2])
+    kw = versuch("entsoe", "ENTSO-E: ungeplant ausgefallene Kraftwerksleistung je Land", "EU", "https://transparency.entsoe.eu", q_entsoe) or {}
+    verkehr = versuch("cf_verkehr", "Cloudflare Radar: Internetverkehr je Land (stündlich) und Verkehrseinbrüche", "EU", "https://radar.cloudflare.com", q_cf_verkehr) or {}
     cfl = versuch("cloudflare", "Cloudflare Radar: bestätigte Ausfälle mit Ursache Strom (7 Tage)", "EU", "https://radar.cloudflare.com/outage-center", q_cloudflare) or {}
     ioda = versuch("ioda", "IODA Internetausfälle je Land (Georgia Tech)", "EU", "https://ioda.inetintel.cc.gatech.edu", q_ioda) or {}
 
@@ -761,7 +902,7 @@ def lauf(alt=None):
     laender = {}
     for code, (name, lat, lon, *_r) in LAENDER.items():
         hist = [x[1] for x in verlauf.get(code, [])[:-1]]
-        a = ampel(code, punkte, news, ioda, warnungen, median(hist) if len(hist) >= 6 else None, last.get(code), cfl.get(code), bahn)
+        a = ampel(code, punkte, news, ioda, warnungen, median(hist) if len(hist) >= 6 else None, last.get(code), cfl.get(code), bahn, verkehr.get(code))
         if masto.get(code, {}).get("n"):
             a["social"] = masto[code]["n"]
         a.update({"name": name, "la": lat, "lo": lon, "top": (cfl.get(code) or {}).get("top", [])[:3] + (news.get(code) or {}).get("top", []) + (masto.get(code) or {}).get("top", []),
@@ -769,7 +910,7 @@ def lauf(alt=None):
         laender[code] = a
     return {"stand": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "quellen": quellen, "punkte": punkte, "punkte_gesamt": gesamt,
             "warnungen": warnungen, "gdacs": gdacs, "laender": laender, "news_verlauf": verlauf,
-            "last": {**last, "_ec_stand": ec_stand or (alt.get("last") or {}).get("_ec_stand")}, "statnett_verlauf": statnett_verlauf, "frequenz": frequenz, "bahn": bahn,
+            "last": {**last, "_ec_stand": ec_stand or (alt.get("last") or {}).get("_ec_stand")}, "statnett_verlauf": statnett_verlauf, "frequenz": frequenz, "bahn": bahn, "kraftwerksausfall": kw,
             "abdeckung": sorted({p["l"] for p in punkte} | {"DE"}),
             "hinweis": "Genaue Punkte nur, wo Netzbetreiber offene Live-Daten anbieten. Übrige Länder: Lagebild aus Nachrichten der letzten 24 h, Katastrophenmeldungen und Internetausfällen."}
 

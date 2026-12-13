@@ -407,3 +407,11 @@ details > summary { cursor: pointer; font-size: 14px; padding: 4px 0; color: #c7
   .r-gross i { display: none; }
   .ring .fuell { transition: none; }
 }
+
+/* Kraftwerke und Import (Reiter Ausfälle) */
+.af-kw { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.af-kw th, .af-kw td { padding: .38rem .4rem; text-align: right; border-bottom: 1px solid rgba(255,255,255,.06); }
+.af-kw th:first-child { text-align: left; font-weight: 500; }
+.af-kw thead th { font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; opacity: .65; }
+.af-kw td small { display: block; opacity: .6; font-size: .72rem; }
+.af-kw td.orange { color: #ffb020; } .af-kw td.rot { color: #ff6b6b; }
