@@ -567,12 +567,42 @@ def q_ioda():
     return out
 
 
+def q_cloudflare():
+    """Cloudflare Radar: von Cloudflare bestätigte Internetausfälle mit Ursache, 7 Tage.
+    Nur Ursache Stromausfall zählt für die Einstufung. Schlüssel als GitHub-Secret CLOUDFLARE_RADAR_TOKEN."""
+    tok = os.environ.get("CLOUDFLARE_RADAR_TOKEN", "").strip()
+    if not tok:
+        raise RuntimeError("kein Schlüssel (CLOUDFLARE_RADAR_TOKEN)")
+    d = get_json("https://api.cloudflare.com/client/v4/radar/annotations/outages?dateRange=7d&limit=200&format=json",
+                 headers={"Authorization": "Bearer " + tok}, timeout=40)
+    out = {}
+    for a in ((d.get("result") or {}).get("annotations") or []):
+        o = a.get("outage") or {}
+        ursache = str(o.get("outageCause") or "")
+        if "power" not in ursache.lower():
+            continue
+        ende = a.get("endDate")
+        for code in a.get("locations") or []:
+            code = (code or "").upper()
+            if code not in LAENDER:
+                continue
+            e = out.setdefault(code, {"aktiv": 0, "landesweit": 0, "top": []})
+            if not ende:
+                e["aktiv"] += 1
+                if "nation" in str(o.get("outageType") or "").lower():
+                    e["landesweit"] += 1
+            text = (a.get("description") or "Stromausfall").strip()
+            e["top"].append({"t": ("Läuft noch: " if not ende else "") + text[:160], "u": a.get("linkedUrl") or "https://radar.cloudflare.com/outage-center",
+                             "z": (a.get("startDate") or "")[:16] + "Z", "s": "Cloudflare Radar (Stromausfall)"})
+    return out
+
+
 def median(xs):
     xs = sorted(xs)
     return xs[len(xs) // 2] if xs else None
 
 
-def ampel(land, punkte, news, ioda, warnungen, basis, last=None):
+def ampel(land, punkte, news, ioda, warnungen, basis, last=None, cf=None):
     """Einstufung je Land: 0 ruhig, 1 lokale Meldungen, 2 auffällig, 3 großflächig.
     Nachrichten zählen relativ zum Üblichen (Median der letzten 7 Tage), weil manche Länder
     dauernd Ausfallmeldungen haben (z. B. Abschaltpläne)."""
@@ -589,6 +619,9 @@ def ampel(land, punkte, news, ioda, warnungen, basis, last=None):
         stufe = 2
     if k >= 200000 or (basis is not None and nn >= max(30, 4 * b)) or sc >= 50000:
         stufe = 3
+    cf = cf or {}
+    if cf.get("aktiv"):
+        stufe = max(stufe, 3 if cf.get("landesweit") else 2)
     la = None if (last or {}).get("unsicher") else (last or {}).get("sprung", (last or {}).get("abw"))
     bestaetigt = nn >= max(5, 2 * b) or w or k >= 20000 or (last or {}).get("q") in ("elexon", "ree", "statnett")
     rs = (last or {}).get("rauschen") or 0
@@ -596,7 +629,7 @@ def ampel(land, punkte, news, ioda, warnungen, basis, last=None):
         stufe = max(stufe, 2)
     if la is not None and la <= -max(30, 4 * rs) and bestaetigt:
         stufe = 3
-    return {"stufe": stufe, "kunden": k, "news": n, "basis": basis, "ioda": sc, "warnungen": w, "last": last}
+    return {"stufe": stufe, "kunden": k, "news": n, "basis": basis, "ioda": sc, "warnungen": w, "last": last, "cf": cf.get("aktiv", 0)}
 
 
 def lauf(alt=None):
@@ -644,6 +677,7 @@ def lauf(alt=None):
         quellen[-1]["n"] = sum(v["n"] for v in news.values())
     gdacs = versuch("gdacs", "GDACS Katastrophen (UN/EU JRC), 7 Tage", "EU", "https://www.gdacs.org", q_gdacs) or []
     gdacs += versuch("ems", "Copernicus EMS Aktivierungen (EU)", "EU", "https://mapping.emergency.copernicus.eu", q_copernicus) or []
+    cfl = versuch("cloudflare", "Cloudflare Radar: bestätigte Ausfälle mit Ursache Strom (7 Tage)", "EU", "https://radar.cloudflare.com/outage-center", q_cloudflare) or {}
     ioda = versuch("ioda", "IODA Internetausfälle je Land (Georgia Tech)", "EU", "https://ioda.inetintel.cc.gatech.edu", q_ioda) or {}
 
     # gleiche Störung mehrfach (je Postleitzahl ein Eintrag) zusammenfassen
@@ -669,10 +703,10 @@ def lauf(alt=None):
     laender = {}
     for code, (name, lat, lon, *_r) in LAENDER.items():
         hist = [x[1] for x in verlauf.get(code, [])[:-1]]
-        a = ampel(code, punkte, news, ioda, warnungen, median(hist) if len(hist) >= 6 else None, last.get(code))
+        a = ampel(code, punkte, news, ioda, warnungen, median(hist) if len(hist) >= 6 else None, last.get(code), cfl.get(code))
         if masto.get(code, {}).get("n"):
             a["social"] = masto[code]["n"]
-        a.update({"name": name, "la": lat, "lo": lon, "top": (news.get(code) or {}).get("top", []) + (masto.get(code) or {}).get("top", []),
+        a.update({"name": name, "la": lat, "lo": lon, "top": (cfl.get(code) or {}).get("top", [])[:3] + (news.get(code) or {}).get("top", []) + (masto.get(code) or {}).get("top", []),
                   "punkte": sum(1 for p in punkte if p["l"] == code)})
         laender[code] = a
     return {"stand": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "quellen": quellen, "punkte": punkte, "punkte_gesamt": gesamt,

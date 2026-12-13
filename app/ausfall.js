@@ -188,6 +188,7 @@
       if (x.last && x.last.abw != null) teile.push("Verbrauch " + (x.last.abw > 0 ? "+" : "") + x.last.abw.toLocaleString("de-DE") + " % ggü. üblich");
       if (x.social) teile.push(x.social + " Mastodon-Beiträge");
       if (x.news != null) teile.push(x.news + " Meldung" + (x.news === 1 ? "" : "en") + " in 24 h" + (x.basis != null ? " (üblich " + x.basis + ")" : ""));
+      if (x.cf) teile.push(x.cf + " laufender Ausfall laut Cloudflare (Ursache Strom)");
       if (x.ioda) teile.push("Internetausfall-Wert " + zahl(x.ioda));
       return '<details class="af-land" data-land="' + c + '"><summary class="zeile"><span class="af-punkt" style="background:' + st.f + '"></span><span class="z-t">' + esc(x.name) + " <em>" + esc(st.n) + "</em><small>" + esc(teile.join(" · ") || "keine Meldungen") + "</small></span></summary>" +
         '<div class="af-news">' + ((x.top || []).length ? (x.top || []).map(function (n) { return '<a href="' + esc(n.u) + '" target="_blank" rel="noopener noreferrer">' + esc(n.t) + "<small>" + esc(n.s) + " · " + zeit(n.z) + "</small></a>"; }).join("") : '<p class="meta">Keine Schlagzeilen in den letzten 24 Stunden.</p>') +
