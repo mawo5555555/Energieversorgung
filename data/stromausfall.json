@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T04:35:03Z",
+ "stand": "2026-12-13T04:43:36Z",
  "quellen": [
   {
    "id": "ukpn",
@@ -8,7 +8,7 @@
    "link": "https://ukpowernetworks.opendatasoft.com/explore/dataset/ukpn-live-faults/",
    "ok": true,
    "n": 18,
-   "ms": 776
+   "ms": 623
   },
   {
    "id": "npg",
@@ -17,7 +17,7 @@
    "link": "https://northernpowergrid.opendatasoft.com/explore/dataset/live-power-cuts-data/",
    "ok": true,
    "n": 40,
-   "ms": 790
+   "ms": 764
   },
   {
    "id": "nged",
@@ -26,7 +26,7 @@
    "link": "https://connecteddata.nationalgrid.co.uk/dataset/live-power-cuts",
    "ok": true,
    "n": 7,
-   "ms": 349
+   "ms": 329
   },
   {
    "id": "last_ec",
@@ -35,7 +35,7 @@
    "link": "https://www.energy-charts.info",
    "ok": true,
    "n": 29,
-   "ms": 273462
+   "ms": 229900
   },
   {
    "id": "last_gb",
@@ -44,7 +44,7 @@
    "link": "https://bmrs.elexon.co.uk",
    "ok": true,
    "n": 1,
-   "ms": 569
+   "ms": 589
   },
   {
    "id": "last_es",
@@ -53,7 +53,7 @@
    "link": "https://www.ree.es/es/datos",
    "ok": true,
    "n": 1,
-   "ms": 1049
+   "ms": 1426
   },
   {
    "id": "statnett",
@@ -62,7 +62,7 @@
    "link": "https://driftsdata.statnett.no",
    "ok": true,
    "n": 7,
-   "ms": 952
+   "ms": 1221
   },
   {
    "id": "frequenz",
@@ -71,7 +71,7 @@
    "link": "https://data.elexon.co.uk",
    "ok": true,
    "n": 2,
-   "ms": 1698
+   "ms": 1910
   },
   {
    "id": "nina",
@@ -80,7 +80,7 @@
    "link": "https://warnung.bund.de",
    "ok": true,
    "n": 0,
-   "ms": 1976
+   "ms": 1434
   },
   {
    "id": "krisinfo",
@@ -89,7 +89,7 @@
    "link": "https://www.krisinformation.se",
    "ok": true,
    "n": 0,
-   "ms": 597
+   "ms": 626
   },
   {
    "id": "mastodon",
@@ -98,7 +98,7 @@
    "link": "https://mastodon.social",
    "ok": true,
    "n": 6,
-   "ms": 9058
+   "ms": 9786
   },
   {
    "id": "news",
@@ -107,7 +107,7 @@
    "link": "https://news.google.com",
    "ok": true,
    "n": 186,
-   "ms": 33312
+   "ms": 34376
   },
   {
    "id": "gdacs",
@@ -116,7 +116,7 @@
    "link": "https://www.gdacs.org",
    "ok": true,
    "n": 1,
-   "ms": 1530
+   "ms": 1073
   },
   {
    "id": "ems",
@@ -125,7 +125,7 @@
    "link": "https://mapping.emergency.copernicus.eu",
    "ok": true,
    "n": 0,
-   "ms": 795
+   "ms": 708
   },
   {
    "id": "bahn",
@@ -134,7 +134,24 @@
    "link": "https://developers.deutschebahn.com/db-api-marketplace/apis/product/open-boards",
    "ok": true,
    "n": 20,
-   "ms": 17462
+   "ms": 16053
+  },
+  {
+   "id": "entsoe",
+   "name": "ENTSO-E: ungeplant ausgefallene Kraftwerksleistung je Land",
+   "land": "EU",
+   "link": "https://transparency.entsoe.eu",
+   "ok": false,
+   "fehler": "wartet auf Schlüssel (ENTSOE_TOKEN)"
+  },
+  {
+   "id": "cf_verkehr",
+   "name": "Cloudflare Radar: Internetverkehr je Land (stündlich) und Verkehrseinbrüche",
+   "land": "EU",
+   "link": "https://radar.cloudflare.com",
+   "ok": true,
+   "n": 13,
+   "ms": 11247
   },
   {
    "id": "cloudflare",
@@ -143,7 +160,7 @@
    "link": "https://radar.cloudflare.com/outage-center",
    "ok": true,
    "n": 0,
-   "ms": 358
+   "ms": 433
   },
   {
    "id": "ioda",
@@ -152,20 +169,20 @@
    "link": "https://ioda.inetintel.cc.gatech.edu",
    "ok": true,
    "n": 2,
-   "ms": 7369
+   "ms": 5478
   }
  ],
  "punkte": [
   {
    "q": "npg",
    "l": "GB",
-   "la": 53.3754,
-   "lo": -1.4877,
+   "la": 53.3758,
+   "lo": -1.4857,
    "k": 160,
    "s": "2026-12-13T02:08Z",
    "e": "2026-12-13T05:32Z",
    "g": 0,
-   "o": "S10 2BT",
+   "o": "S10 2DH",
    "t": "Localised Fault Unknown P2",
    "r": "INCD-848119-A"
   },
@@ -196,11 +213,24 @@
    "r": "INCD-81324-m"
   },
   {
+   "q": "npg",
+   "l": "GB",
+   "la": 53.7985,
+   "lo": -1.5545,
+   "k": 72,
+   "s": "2026-12-13T04:03Z",
+   "e": "2026-12-13T07:25Z",
+   "g": 0,
+   "o": "LS1 2FH",
+   "t": "Localised Fault Unknown P2",
+   "r": "INCD-848126-A"
+  },
+  {
    "q": "ukpn",
    "l": "GB",
    "la": 51.1366,
    "lo": 0.8697,
-   "k": 79,
+   "k": 61,
    "s": "2026-12-13T00:43Z",
    "e": "2026-12-13T06:00Z",
    "g": 0,
@@ -211,25 +241,12 @@
   {
    "q": "npg",
    "l": "GB",
-   "la": 53.7973,
-   "lo": -1.5549,
-   "k": 72,
-   "s": "2026-12-13T04:03Z",
-   "e": "2026-12-13T07:25Z",
-   "g": 0,
-   "o": "LS1 2TW",
-   "t": "Localised Fault Unknown P2",
-   "r": "INCD-848126-A"
-  },
-  {
-   "q": "npg",
-   "l": "GB",
-   "la": 54.1131,
-   "lo": -0.1374,
+   "la": 54.1176,
+   "lo": -0.088,
    "k": 53,
    "s": "2026-11-13T18:36Z",
    "g": 0,
-   "o": "YO15 1AB",
+   "o": "YO15 1AN",
    "t": "Large Area Fault O/H HV Mains Repair",
    "r": "INCD-836650-A"
   },
@@ -422,6 +439,28 @@
   {
    "q": "ukpn",
    "l": "GB",
+   "la": 50.9571,
+   "lo": 0.1184,
+   "k": 0,
+   "s": "1-01-01T00:00Z",
+   "g": 0,
+   "o": "TN22 4 +1",
+   "r": "MULT-c10ca6d3-0313-4593-8e88-3a70580e1226"
+  },
+  {
+   "q": "ukpn",
+   "l": "GB",
+   "la": 52.0478,
+   "lo": 0.7819,
+   "k": 0,
+   "s": "1-01-01T00:00Z",
+   "g": 0,
+   "o": "CO10 0",
+   "r": "MULT-46b194a1-16aa-49ac-b8d4-124c3ed96c6e"
+  },
+  {
+   "q": "ukpn",
+   "l": "GB",
    "la": 51.3525,
    "lo": -0.1367,
    "k": 0,
@@ -452,18 +491,7 @@
    "s": "1-01-01T00:00Z",
    "g": 0,
    "o": "SW3 4",
-   "r": "MULT-55920e60-082e-46e2-9cfe-5c852e8b466b"
-  },
-  {
-   "q": "ukpn",
-   "l": "GB",
-   "la": 50.9571,
-   "lo": 0.1184,
-   "k": 0,
-   "s": "1-01-01T00:00Z",
-   "g": 0,
-   "o": "TN22 4 +1",
-   "r": "MULT-615b7095-c29b-4eb1-878a-679628ec8a8f"
+   "r": "MULT-7a5c56f6-9f9f-443b-a5e5-b6732e940445"
   },
   {
    "q": "ukpn",
@@ -474,7 +502,7 @@
    "s": "1-01-01T00:00Z",
    "g": 0,
    "o": "NR29 4",
-   "r": "MULT-31c7d96e-68f1-4516-a3e7-3be0817397f0"
+   "r": "MULT-f90fcbc6-4e9d-4fb2-99b1-18b47064eb2e"
   },
   {
    "q": "ukpn",
@@ -501,17 +529,6 @@
    "r": "INCD-653738-Z"
   },
   {
-   "q": "ukpn",
-   "l": "GB",
-   "la": 52.0478,
-   "lo": 0.7819,
-   "k": 0,
-   "s": "1-01-01T00:00Z",
-   "g": 0,
-   "o": "CO10 0",
-   "r": "MULT-94b03794-d62b-481d-b2f9-c5ae5bc36103"
-  },
-  {
    "q": "npg",
    "l": "GB",
    "la": 54.9843,
@@ -527,13 +544,13 @@
   {
    "q": "npg",
    "l": "GB",
-   "la": 53.6842,
-   "lo": -0.4775,
+   "la": 53.6867,
+   "lo": -0.4627,
    "k": 20,
    "s": "2026-12-13T09:00Z",
    "e": "2026-12-13T13:30Z",
    "g": 1,
-   "o": "DN18 5RH",
+   "o": "DN18 5RQ",
    "t": "Planned Work on System 8",
    "r": "PPCR81470"
   },
@@ -598,16 +615,29 @@
    "ioda": 5197,
    "warnungen": 0,
    "last": {
-    "mw": 44733,
-    "ueblich": 49452,
-    "abw": -9.5,
-    "zeit": "2026-12-13T02:00Z",
+    "mw": 44821,
+    "ueblich": 50013,
+    "abw": -10.4,
+    "zeit": "2026-12-13T02:45Z",
     "trend": -5.4,
-    "sprung": -4.1,
-    "rauschen": 2.0,
-    "q": "ec"
+    "sprung": -5.0,
+    "rauschen": 2.1,
+    "q": "ec",
+    "erz": {
+     "kohle": 10352,
+     "kohle_ueblich": 15131,
+     "gas": 8017,
+     "gas_ueblich": 13716,
+     "saldo": -6297,
+     "saldo_ueblich": -6825,
+     "zeit": "2026-12-13T02:45Z"
+    }
    },
    "cf": 0,
+   "verkehr": {
+    "abw": 12,
+    "zeit": "2026-12-13T01:00Z"
+   },
    "social": 2,
    "name": "Deutschland",
    "la": 51.1,
@@ -667,9 +697,20 @@
     "trend": -1.5,
     "sprung": -0.1,
     "rauschen": 1.0,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "gas": 2090,
+     "gas_ueblich": 2331,
+     "saldo": -308,
+     "saldo_ueblich": 2164,
+     "zeit": "2026-12-13T01:30Z"
+    }
    },
    "cf": 0,
+   "verkehr": {
+    "abw": 14,
+    "zeit": "2026-12-13T01:00Z"
+   },
    "name": "Österreich",
    "la": 47.6,
    "lo": 14.1,
@@ -691,9 +732,18 @@
     "trend": 11.4,
     "sprung": 42.7,
     "rauschen": 74.2,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "saldo": 1966,
+     "saldo_ueblich": 2886,
+     "zeit": "2026-12-12T23:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": {
+    "abw": 16,
+    "zeit": "2026-12-13T01:00Z"
+   },
    "name": "Schweiz",
    "la": 46.8,
    "lo": 8.2,
@@ -715,9 +765,22 @@
     "trend": -2.0,
     "sprung": -1.0,
     "rauschen": 2.4,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 0,
+     "kohle_ueblich": 0,
+     "gas": 1484,
+     "gas_ueblich": 5925,
+     "saldo": -9278,
+     "saldo_ueblich": -3858,
+     "zeit": "2026-12-13T01:30Z"
+    }
    },
    "cf": 0,
+   "verkehr": {
+    "abw": 12,
+    "zeit": "2026-12-13T01:00Z"
+   },
    "name": "Frankreich",
    "la": 46.6,
    "lo": 2.4,
@@ -739,9 +802,20 @@
     "trend": 5.4,
     "sprung": -1.8,
     "rauschen": 2.0,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "gas": 1677,
+     "gas_ueblich": 4841,
+     "saldo": 197,
+     "saldo_ueblich": 1107,
+     "zeit": "2026-12-12T23:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": {
+    "abw": 0,
+    "zeit": "2026-12-13T01:00Z"
+   },
    "name": "Belgien",
    "la": 50.6,
    "lo": 4.6,
@@ -776,9 +850,22 @@
     "trend": 0.9,
     "sprung": 3.6,
     "rauschen": 5.9,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 3244,
+     "kohle_ueblich": 3122,
+     "gas": 1046,
+     "gas_ueblich": 6712,
+     "saldo": -4662,
+     "saldo_ueblich": -4531,
+     "zeit": "2026-12-13T01:45Z"
+    }
    },
    "cf": 0,
+   "verkehr": {
+    "abw": 0,
+    "zeit": "2026-12-13T01:00Z"
+   },
    "social": 1,
    "name": "Niederlande",
    "la": 52.2,
@@ -797,16 +884,16 @@
      "s": "De Telegraaf"
     },
     {
-     "t": "Stroomstoring op Nieuwlandsedijk in Lage Zwaluwe op dit moment - BN DeStem",
-     "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOenVrekJZd0N0OGRXb2ZacmlVOExWWjhvQmhKa0U1a0sxeU5EVnBnclpLYVY1Vlp3d00yQnlic0FldnBUMDNscTdPbVpYVkdDMC1ZanlVa3BvZ21UYUtNSmhweWxyRmhVZTMxZVJIdUtScEIwZjhubXZsUkZUMVpRU1RwZm9uSUxKaHVzUWwyX1g3dEhtdVgyOHBiWmtfZFlneExLUTQxSGlzQQ?oc=5",
-     "z": "2026-12-13T01:53Z",
-     "s": "BN DeStem"
-    },
-    {
      "t": "Stroomstoring op Nieuwlandsedijk in Lage Zwaluwe op dit moment - AD.nl",
      "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQ3lQeXF3Yk9UQkFKajAzU3lLWDF4TWcyaHNtajE3ZEpOaW5CTHNiYTVfakI4bzhRamV4OWpjZFlSX0ZlSDJfWG5PRWZadkViNFgyLTctcVpIM1VZS0pUX3Jtd1I4aFZmNXdpbjZUdDhOQzNQS0RoUVZJSW4yVWFHWVhNeGpiSkxEeTFjZ2dUNnZJd2xoVWE0VGVWdDNUbjRTQ1E?oc=5",
      "z": "2026-12-13T01:53Z",
      "s": "AD.nl"
+    },
+    {
+     "t": "Stroomstoring op Nieuwlandsedijk in Lage Zwaluwe op dit moment - BN DeStem",
+     "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOenVrekJZd0N0OGRXb2ZacmlVOExWWjhvQmhKa0U1a0sxeU5EVnBnclpLYVY1Vlp3d00yQnlic0FldnBUMDNscTdPbVpYVkdDMC1ZanlVa3BvZ21UYUtNSmhweWxyRmhVZTMxZVJIdUtScEIwZjhubXZsUkZUMVpRU1RwZm9uSUxKaHVzUWwyX1g3dEhtdVgyOHBiWmtfZFlneExLUTQxSGlzQQ?oc=5",
+     "z": "2026-12-13T01:53Z",
+     "s": "BN DeStem"
     },
     {
      "t": "Stroomstoring in Raalte en omgeving na ruim 41 uur voorbij https:// desnips.nl/191f4c2-stroomstori ng-enexis/ # Raalte # Stroomstoring # Enexis",
@@ -826,6 +913,10 @@
    "warnungen": 0,
    "last": null,
    "cf": 0,
+   "verkehr": {
+    "abw": 13,
+    "zeit": "2026-12-13T01:00Z"
+   },
    "name": "Luxemburg",
    "la": 49.8,
    "lo": 6.1,
@@ -834,7 +925,7 @@
   },
   "GB": {
    "stufe": 1,
-   "kunden": 609,
+   "kunden": 591,
    "news": 1,
    "basis": null,
    "ioda": 0,
@@ -850,6 +941,10 @@
     "q": "elexon"
    },
    "cf": 0,
+   "verkehr": {
+    "abw": 5,
+    "zeit": "2026-12-13T01:00Z"
+   },
    "social": 2,
    "name": "Vereinigtes Königreich",
    "la": 53.5,
@@ -891,9 +986,19 @@
     "trend": -0.1,
     "sprung": -0.7,
     "rauschen": 5.3,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 0,
+     "kohle_ueblich": 0,
+     "gas": 712,
+     "gas_ueblich": 1587,
+     "saldo": 906,
+     "saldo_ueblich": -52,
+     "zeit": "2026-12-13T01:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Irland",
    "la": 53.2,
    "lo": -8.0,
@@ -908,14 +1013,18 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 23130,
-    "ueblich": 23068,
-    "abw": 0.3,
-    "zeit": "2026-12-13T05:30Z",
+    "mw": 22936,
+    "ueblich": 23103,
+    "abw": -0.7,
+    "zeit": "2026-12-13T05:35Z",
     "q": "ree",
     "basis": "Vorhersage REE"
    },
    "cf": 0,
+   "verkehr": {
+    "abw": 6,
+    "zeit": "2026-12-13T01:00Z"
+   },
    "social": 1,
    "name": "Spanien",
    "la": 40.2,
@@ -951,9 +1060,17 @@
     "trend": 4.0,
     "sprung": -0.1,
     "rauschen": 2.0,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "gas": 1056,
+     "gas_ueblich": 1022,
+     "saldo": 3466,
+     "saldo_ueblich": 2883,
+     "zeit": "2026-12-12T23:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Portugal",
    "la": 39.6,
    "lo": -8.0,
@@ -988,9 +1105,20 @@
     "trend": -1.4,
     "sprung": 3.3,
     "rauschen": 9.7,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "gas": 11055,
+     "gas_ueblich": 16703,
+     "saldo": 7117,
+     "saldo_ueblich": -411,
+     "zeit": "2026-12-13T02:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": {
+    "abw": 5,
+    "zeit": "2026-12-13T01:00Z"
+   },
    "name": "Italien",
    "la": 42.8,
    "lo": 12.6,
@@ -1007,10 +1135,14 @@
    "last": {
     "mw": 5475,
     "q": "statnett",
-    "zeit": "2026-12-13T04:35Z",
+    "zeit": "2026-12-13T04:43Z",
     "hinweis": "Vergleich ab 2 Tagen Verlauf"
    },
    "cf": 0,
+   "verkehr": {
+    "abw": 29,
+    "zeit": "2026-12-13T01:00Z"
+   },
    "name": "Dänemark",
    "la": 56.0,
    "lo": 9.6,
@@ -1032,9 +1164,17 @@
     "trend": 11.7,
     "sprung": 8.2,
     "rauschen": 2.8,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "gas": 156,
+     "gas_ueblich": 153,
+     "saldo": 5384,
+     "saldo_ueblich": 1195,
+     "zeit": "2026-12-13T01:30Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Norwegen",
    "la": 61.5,
    "lo": 9.0,
@@ -1063,9 +1203,17 @@
     "trend": 18.0,
     "sprung": 8.2,
     "rauschen": 3.1,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "gas": 1,
+     "gas_ueblich": 1,
+     "saldo": -1792,
+     "saldo_ueblich": -3418,
+     "zeit": "2026-12-13T02:15Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Schweden",
    "la": 62.5,
    "lo": 16.0,
@@ -1112,9 +1260,19 @@
     "trend": 6.2,
     "sprung": 1.0,
     "rauschen": 1.5,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 7,
+     "kohle_ueblich": 1,
+     "gas": 1,
+     "gas_ueblich": 1,
+     "saldo": -514,
+     "saldo_ueblich": -7,
+     "zeit": "2026-12-13T01:30Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Finnland",
    "la": 63.5,
    "lo": 26.0,
@@ -1136,9 +1294,17 @@
     "trend": 9.3,
     "sprung": 0.3,
     "rauschen": 5.1,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "gas": 6,
+     "gas_ueblich": 6,
+     "saldo": 301,
+     "saldo_ueblich": 334,
+     "zeit": "2026-12-13T01:30Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Estland",
    "la": 58.7,
    "lo": 25.5,
@@ -1160,9 +1326,17 @@
     "trend": 3.0,
     "sprung": 6.3,
     "rauschen": 4.7,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "gas": 545,
+     "gas_ueblich": 526,
+     "saldo": 112,
+     "saldo_ueblich": -93,
+     "zeit": "2026-12-13T01:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Lettland",
    "la": 56.9,
    "lo": 24.8,
@@ -1184,9 +1358,17 @@
     "trend": 3.2,
     "sprung": 3.8,
     "rauschen": 1.2,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "gas": 30,
+     "gas_ueblich": 55,
+     "saldo": 1512,
+     "saldo_ueblich": 516,
+     "zeit": "2026-12-13T02:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Litauen",
    "la": 55.3,
    "lo": 23.9,
@@ -1208,9 +1390,22 @@
     "trend": 1.4,
     "sprung": -1.7,
     "rauschen": 1.1,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 10276,
+     "kohle_ueblich": 12084,
+     "gas": 1915,
+     "gas_ueblich": 2559,
+     "saldo": -1777,
+     "saldo_ueblich": -1441,
+     "zeit": "2026-12-13T01:45Z"
+    }
    },
    "cf": 0,
+   "verkehr": {
+    "abw": 33,
+    "zeit": "2026-12-13T01:00Z"
+   },
    "name": "Polen",
    "la": 52.1,
    "lo": 19.4,
@@ -1239,9 +1434,22 @@
     "trend": -5.0,
     "sprung": -3.0,
     "rauschen": 1.3,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 3644,
+     "kohle_ueblich": 4399,
+     "gas": 265,
+     "gas_ueblich": 1139,
+     "saldo": -684,
+     "saldo_ueblich": -923,
+     "zeit": "2026-12-13T02:15Z"
+    }
    },
    "cf": 0,
+   "verkehr": {
+    "abw": 29,
+    "zeit": "2026-12-13T01:00Z"
+   },
    "name": "Tschechien",
    "la": 49.8,
    "lo": 15.5,
@@ -1263,9 +1471,19 @@
     "trend": -2.8,
     "sprung": 0.1,
     "rauschen": 1.3,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 14,
+     "kohle_ueblich": 14,
+     "gas": 203,
+     "gas_ueblich": 502,
+     "saldo": -326,
+     "saldo_ueblich": -76,
+     "zeit": "2026-12-13T00:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Slowakei",
    "la": 48.7,
    "lo": 19.6,
@@ -1287,9 +1505,19 @@
     "trend": -6.2,
     "sprung": 1.3,
     "rauschen": 6.3,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 164,
+     "kohle_ueblich": 203,
+     "gas": 1358,
+     "gas_ueblich": 1858,
+     "saldo": 1698,
+     "saldo_ueblich": 1902,
+     "zeit": "2026-12-13T02:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Ungarn",
    "la": 47.2,
    "lo": 19.4,
@@ -1330,9 +1558,19 @@
     "trend": -0.9,
     "sprung": 6.6,
     "rauschen": 8.6,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 272,
+     "kohle_ueblich": 507,
+     "gas": 160,
+     "gas_ueblich": 162,
+     "saldo": 458,
+     "saldo_ueblich": 360,
+     "zeit": "2026-12-13T01:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Slowenien",
    "la": 46.1,
    "lo": 14.9,
@@ -1354,9 +1592,19 @@
     "trend": -5.6,
     "sprung": 4.6,
     "rauschen": 5.8,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 198,
+     "kohle_ueblich": 201,
+     "gas": 612,
+     "gas_ueblich": 583,
+     "saldo": 707,
+     "saldo_ueblich": 212,
+     "zeit": "2026-12-13T02:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Kroatien",
    "la": 45.3,
    "lo": 16.0,
@@ -1378,9 +1626,17 @@
     "trend": -34.1,
     "sprung": 2.8,
     "rauschen": 11.6,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 803,
+     "kohle_ueblich": 978,
+     "saldo": -171,
+     "saldo_ueblich": -328,
+     "zeit": "2026-12-12T23:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Bosnien-Herzegowina",
    "la": 44.2,
    "lo": 17.8,
@@ -1402,9 +1658,19 @@
     "trend": -10.3,
     "sprung": 1.8,
     "rauschen": 2.6,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 234,
+     "kohle_ueblich": 2713,
+     "gas": 213,
+     "gas_ueblich": 260,
+     "saldo": 1597,
+     "saldo_ueblich": 1488,
+     "zeit": "2026-12-12T23:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Serbien",
    "la": 44.0,
    "lo": 20.8,
@@ -1448,9 +1714,17 @@
     "ueblich": 592,
     "abw": -3.3,
     "zeit": "2026-12-10T21:00Z",
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 196,
+     "kohle_ueblich": 203,
+     "saldo": -48,
+     "saldo_ueblich": -31,
+     "zeit": "2026-12-10T21:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Montenegro",
    "la": 42.8,
    "lo": 19.3,
@@ -1466,6 +1740,7 @@
    "warnungen": 0,
    "last": null,
    "cf": 0,
+   "verkehr": null,
    "name": "Albanien",
    "la": 41.1,
    "lo": 20.1,
@@ -1484,9 +1759,19 @@
     "ueblich": 1234,
     "abw": 0.9,
     "zeit": "2026-12-10T21:00Z",
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 258,
+     "kohle_ueblich": 261,
+     "gas": 226,
+     "gas_ueblich": 230,
+     "saldo": 485,
+     "saldo_ueblich": 405,
+     "zeit": "2026-12-10T21:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Nordmazedonien",
    "la": 41.6,
    "lo": 21.7,
@@ -1508,9 +1793,19 @@
     "trend": -3.0,
     "sprung": 1.7,
     "rauschen": 5.3,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 361,
+     "kohle_ueblich": 530,
+     "gas": 1801,
+     "gas_ueblich": 3680,
+     "saldo": -501,
+     "saldo_ueblich": -1405,
+     "zeit": "2026-12-13T01:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Griechenland",
    "la": 39.3,
    "lo": 22.0,
@@ -1543,9 +1838,9 @@
    "punkte": 0
   },
   "BG": {
-   "stufe": 2,
+   "stufe": 1,
    "kunden": 0,
-   "news": 10,
+   "news": 9,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
@@ -1557,9 +1852,19 @@
     "trend": -10.8,
     "sprung": 0.9,
     "rauschen": 2.0,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 2042,
+     "kohle_ueblich": 1998,
+     "gas": 326,
+     "gas_ueblich": 338,
+     "saldo": -49,
+     "saldo_ueblich": 411,
+     "zeit": "2026-12-12T19:00Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Bulgarien",
    "la": 42.7,
    "lo": 25.3,
@@ -1606,9 +1911,19 @@
     "trend": -4.3,
     "sprung": 4.9,
     "rauschen": 3.2,
-    "q": "ec"
+    "q": "ec",
+    "erz": {
+     "kohle": 520,
+     "kohle_ueblich": 588,
+     "gas": 1832,
+     "gas_ueblich": 1804,
+     "saldo": 253,
+     "saldo_ueblich": 487,
+     "zeit": "2026-12-13T02:15Z"
+    }
    },
    "cf": 0,
+   "verkehr": null,
    "name": "Rumänien",
    "la": 45.9,
    "lo": 24.9,
@@ -1637,6 +1952,7 @@
    "warnungen": 0,
    "last": null,
    "cf": 0,
+   "verkehr": null,
    "name": "Moldau",
    "la": 47.2,
    "lo": 28.5,
@@ -1646,12 +1962,13 @@
   "UA": {
    "stufe": 2,
    "kunden": 0,
-   "news": 18,
+   "news": 17,
    "basis": null,
-   "ioda": 1808,
+   "ioda": 1817,
    "warnungen": 0,
    "last": null,
    "cf": 0,
+   "verkehr": null,
    "name": "Ukraine",
    "la": 49.0,
    "lo": 31.4,
@@ -1669,16 +1986,16 @@
      "s": "Перший Вільний"
     },
     {
-     "t": "Відключення світла 13 грудня: як діятимуть графіки - Комерсант Український",
-     "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPaU0xcWw0dkt1VGYzcUlXYUFmUkI0U2diNDU3eE1lVTF6RVl2WEgxb2pYcUZCN2o0R2JBWWllSjBrQXpRSU5xaEhzdGlQUTVad0dhMDJjV2pUSEdwWTdJbURHeURLbWlGRUhZTGU0ZHNfNU4tSWVNNVllcDNfaC0xR0Vn?oc=5",
-     "z": "2026-12-13T00:28Z",
-     "s": "Комерсант Український"
-    },
-    {
      "t": "Неділя в темряві: які графіки відключення світла діятимуть 13 грудня в Києві та регіонах - ТСН",
      "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOalF5QjRUV3l0dnMwMV9mdlVtWktJejVYTklLZW8wSHRFNFg1RjZqMlprd1VQTGJQalg2UVg1VGhmY2lyT3ZHaFZ4MjlINTczVXZubGpNQ2drejUwUWpiQklDLUctaFREck1TZEpPcnEwX24yN3NBc3d0NFZtM1N4Z3dfWnc2S1F0WTVicTU2SUxFSGhscTF4NlVTdzVZSzZNd2E4UFh3bGx3RlgzeFBaSjZudGhrd0FZQmNCLWZ6Q3hjVGJlOUNPM3Q5OHZSZ9IB0wFBVV95cUxQN0J1SHR5Wi11QVprMjZKTksxOWx4dWZleHpsS2Z3WTBsY0MyOHNNYmg4a3F5ZGsxY2tKZ29tX3FDRmVCbWNReUtzVkYtSldTMm1vMW91bDY4SHU4TGM1cU9LNGVqSnhybDdHWnNwUl9oaENfdk1vT1FFNTUyZWVLOUpPQnVhMVp6XzhPSlloSzZreXRZdG4zOUtmWmE4dDFmazd6T2hTRDlqa1V3QlQwSFctbUZnZk1CMkNoZHV1VDNxbW9yV25OaUhZVkFOM0laZkdB?oc=5",
      "z": "2026-12-13T00:12Z",
      "s": "ТСН"
+    },
+    {
+     "t": "Графік відключення світла у Хмельницькому та області 13 грудня (ОНОВЛЕНО) - Всім - Новини Хмельницького",
+     "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNOTRjTmswYXdhejl4d2RKa211Q0hNcGJqLXYyalQ3RUZtM3dHSkhhQ3NkVWQwV3RweEVMdHRUZS1LY2Y5emNwT2kyS2piSkdOVkFjZnRjUTZEM1ZCVFUzb3lCNGFNR3haSXRKaEtHejI5clp5cHVOTUx3UzR2TDh5a0hlUmhRdi02X0tDd3ZoOG1tTXZ3NzZ6dWlTUnROcEY1X3Fn?oc=5",
+     "z": "2026-12-12T22:21Z",
+     "s": "Всім - Новини Хмельницького"
     }
    ],
    "punkte": 0
@@ -1692,6 +2009,7 @@
    "warnungen": 0,
    "last": null,
    "cf": 0,
+   "verkehr": null,
    "name": "Zypern",
    "la": 35.0,
    "lo": 33.2,
@@ -1707,6 +2025,7 @@
    "warnungen": 0,
    "last": null,
    "cf": 0,
+   "verkehr": null,
    "name": "Malta",
    "la": 35.9,
    "lo": 14.4,
@@ -1722,6 +2041,7 @@
    "warnungen": 0,
    "last": null,
    "cf": 0,
+   "verkehr": null,
    "name": "Island",
    "la": 64.9,
    "lo": -18.6,
@@ -1731,12 +2051,13 @@
   "TR": {
    "stufe": 2,
    "kunden": 0,
-   "news": 33,
+   "news": 35,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
    "last": null,
    "cf": 0,
+   "verkehr": null,
    "name": "Türkei",
    "la": 39.0,
    "lo": 35.2,
@@ -1786,6 +2107,10 @@
    [
     1797136503,
     8
+   ],
+   [
+    1797137016,
+    8
    ]
   ],
   "AT": [
@@ -1803,6 +2128,10 @@
    ],
    [
     1797136503,
+    0
+   ],
+   [
+    1797137016,
     0
    ]
   ],
@@ -1822,6 +2151,10 @@
    [
     1797136503,
     0
+   ],
+   [
+    1797137016,
+    0
    ]
   ],
   "FR": [
@@ -1839,6 +2172,10 @@
    ],
    [
     1797136503,
+    0
+   ],
+   [
+    1797137016,
     0
    ]
   ],
@@ -1858,6 +2195,10 @@
    [
     1797136503,
     2
+   ],
+   [
+    1797137016,
+    2
    ]
   ],
   "NL": [
@@ -1875,6 +2216,10 @@
    ],
    [
     1797136503,
+    79
+   ],
+   [
+    1797137016,
     79
    ]
   ],
@@ -1894,6 +2239,10 @@
    [
     1797136503,
     0
+   ],
+   [
+    1797137016,
+    0
    ]
   ],
   "GB": [
@@ -1911,6 +2260,10 @@
    ],
    [
     1797136503,
+    1
+   ],
+   [
+    1797137016,
     1
    ]
   ],
@@ -1930,6 +2283,10 @@
    [
     1797136503,
     0
+   ],
+   [
+    1797137016,
+    0
    ]
   ],
   "ES": [
@@ -1948,6 +2305,10 @@
    [
     1797136503,
     1
+   ],
+   [
+    1797137016,
+    1
    ]
   ],
   "PT": [
@@ -1961,6 +2322,10 @@
    ],
    [
     1797136503,
+    2
+   ],
+   [
+    1797137016,
     2
    ]
   ],
@@ -1980,6 +2345,10 @@
    [
     1797136503,
     0
+   ],
+   [
+    1797137016,
+    0
    ]
   ],
   "DK": [
@@ -1997,6 +2366,10 @@
    ],
    [
     1797136503,
+    0
+   ],
+   [
+    1797137016,
     0
    ]
   ],
@@ -2016,6 +2389,10 @@
    [
     1797136503,
     1
+   ],
+   [
+    1797137016,
+    1
    ]
   ],
   "SE": [
@@ -2033,6 +2410,10 @@
    ],
    [
     1797136503,
+    4
+   ],
+   [
+    1797137016,
     4
    ]
   ],
@@ -2052,6 +2433,10 @@
    [
     1797136503,
     0
+   ],
+   [
+    1797137016,
+    0
    ]
   ],
   "EE": [
@@ -2069,6 +2454,10 @@
    ],
    [
     1797136503,
+    0
+   ],
+   [
+    1797137016,
     0
    ]
   ],
@@ -2088,6 +2477,10 @@
    [
     1797136503,
     0
+   ],
+   [
+    1797137016,
+    0
    ]
   ],
   "LT": [
@@ -2105,6 +2498,10 @@
    ],
    [
     1797136503,
+    0
+   ],
+   [
+    1797137016,
     0
    ]
   ],
@@ -2124,6 +2521,10 @@
    [
     1797136503,
     1
+   ],
+   [
+    1797137016,
+    1
    ]
   ],
   "CZ": [
@@ -2141,6 +2542,10 @@
    ],
    [
     1797136503,
+    0
+   ],
+   [
+    1797137016,
     0
    ]
   ],
@@ -2160,6 +2565,10 @@
    [
     1797136503,
     0
+   ],
+   [
+    1797137016,
+    0
    ]
   ],
   "HU": [
@@ -2177,6 +2586,10 @@
    ],
    [
     1797136503,
+    3
+   ],
+   [
+    1797137016,
     3
    ]
   ],
@@ -2196,6 +2609,10 @@
    [
     1797136503,
     0
+   ],
+   [
+    1797137016,
+    0
    ]
   ],
   "HR": [
@@ -2213,6 +2630,10 @@
    ],
    [
     1797136503,
+    0
+   ],
+   [
+    1797137016,
     0
    ]
   ],
@@ -2232,6 +2653,10 @@
    [
     1797136503,
     0
+   ],
+   [
+    1797137016,
+    0
    ]
   ],
   "RS": [
@@ -2249,6 +2674,10 @@
    ],
    [
     1797136503,
+    17
+   ],
+   [
+    1797137016,
     17
    ]
   ],
@@ -2268,6 +2697,10 @@
    [
     1797136503,
     0
+   ],
+   [
+    1797137016,
+    0
    ]
   ],
   "AL": [
@@ -2281,6 +2714,10 @@
    ],
    [
     1797136503,
+    0
+   ],
+   [
+    1797137016,
     0
    ]
   ],
@@ -2300,6 +2737,10 @@
    [
     1797136503,
     0
+   ],
+   [
+    1797137016,
+    0
    ]
   ],
   "GR": [
@@ -2318,6 +2759,10 @@
    [
     1797136503,
     4
+   ],
+   [
+    1797137016,
+    4
    ]
   ],
   "BG": [
@@ -2332,6 +2777,10 @@
    [
     1797136503,
     10
+   ],
+   [
+    1797137016,
+    9
    ]
   ],
   "RO": [
@@ -2349,6 +2798,10 @@
    ],
    [
     1797136503,
+    2
+   ],
+   [
+    1797137016,
     2
    ]
   ],
@@ -2368,6 +2821,10 @@
    [
     1797136503,
     0
+   ],
+   [
+    1797137016,
+    0
    ]
   ],
   "UA": [
@@ -2382,6 +2839,10 @@
    [
     1797136503,
     18
+   ],
+   [
+    1797137016,
+    17
    ]
   ],
   "CY": [
@@ -2395,6 +2856,10 @@
    ],
    [
     1797136503,
+    0
+   ],
+   [
+    1797137016,
     0
    ]
   ],
@@ -2414,6 +2879,10 @@
    [
     1797136503,
     0
+   ],
+   [
+    1797137016,
+    0
    ]
   ],
   "IS": [
@@ -2431,6 +2900,10 @@
    ],
    [
     1797136503,
+    0
+   ],
+   [
+    1797137016,
     0
    ]
   ],
@@ -2450,19 +2923,32 @@
    [
     1797136503,
     33
+   ],
+   [
+    1797137016,
+    35
    ]
   ]
  },
  "last": {
   "DE": {
-   "mw": 44733,
-   "ueblich": 49452,
-   "abw": -9.5,
-   "zeit": "2026-12-13T02:00Z",
+   "mw": 44821,
+   "ueblich": 50013,
+   "abw": -10.4,
+   "zeit": "2026-12-13T02:45Z",
    "trend": -5.4,
-   "sprung": -4.1,
-   "rauschen": 2.0,
-   "q": "ec"
+   "sprung": -5.0,
+   "rauschen": 2.1,
+   "q": "ec",
+   "erz": {
+    "kohle": 10352,
+    "kohle_ueblich": 15131,
+    "gas": 8017,
+    "gas_ueblich": 13716,
+    "saldo": -6297,
+    "saldo_ueblich": -6825,
+    "zeit": "2026-12-13T02:45Z"
+   }
   },
   "AT": {
    "mw": 6099,
@@ -2472,7 +2958,14 @@
    "trend": -1.5,
    "sprung": -0.1,
    "rauschen": 1.0,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "gas": 2090,
+    "gas_ueblich": 2331,
+    "saldo": -308,
+    "saldo_ueblich": 2164,
+    "zeit": "2026-12-13T01:30Z"
+   }
   },
   "FR": {
    "mw": 54366,
@@ -2482,7 +2975,16 @@
    "trend": -2.0,
    "sprung": -1.0,
    "rauschen": 2.4,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 0,
+    "kohle_ueblich": 0,
+    "gas": 1484,
+    "gas_ueblich": 5925,
+    "saldo": -9278,
+    "saldo_ueblich": -3858,
+    "zeit": "2026-12-13T01:30Z"
+   }
   },
   "BE": {
    "mw": 9777,
@@ -2492,7 +2994,14 @@
    "trend": 5.4,
    "sprung": -1.8,
    "rauschen": 2.0,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "gas": 1677,
+    "gas_ueblich": 4841,
+    "saldo": 197,
+    "saldo_ueblich": 1107,
+    "zeit": "2026-12-12T23:00Z"
+   }
   },
   "NL": {
    "mw": 13661,
@@ -2502,7 +3011,16 @@
    "trend": 0.9,
    "sprung": 3.6,
    "rauschen": 5.9,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 3244,
+    "kohle_ueblich": 3122,
+    "gas": 1046,
+    "gas_ueblich": 6712,
+    "saldo": -4662,
+    "saldo_ueblich": -4531,
+    "zeit": "2026-12-13T01:45Z"
+   }
   },
   "IE": {
    "mw": 4017,
@@ -2512,13 +3030,22 @@
    "trend": -0.1,
    "sprung": -0.7,
    "rauschen": 5.3,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 0,
+    "kohle_ueblich": 0,
+    "gas": 712,
+    "gas_ueblich": 1587,
+    "saldo": 906,
+    "saldo_ueblich": -52,
+    "zeit": "2026-12-13T01:00Z"
+   }
   },
   "ES": {
-   "mw": 23130,
-   "ueblich": 23068,
-   "abw": 0.3,
-   "zeit": "2026-12-13T05:30Z",
+   "mw": 22936,
+   "ueblich": 23103,
+   "abw": -0.7,
+   "zeit": "2026-12-13T05:35Z",
    "q": "ree",
    "basis": "Vorhersage REE"
   },
@@ -2530,7 +3057,14 @@
    "trend": 4.0,
    "sprung": -0.1,
    "rauschen": 2.0,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "gas": 1056,
+    "gas_ueblich": 1022,
+    "saldo": 3466,
+    "saldo_ueblich": 2883,
+    "zeit": "2026-12-12T23:00Z"
+   }
   },
   "IT": {
    "mw": 23803,
@@ -2540,7 +3074,14 @@
    "trend": -1.4,
    "sprung": 3.3,
    "rauschen": 9.7,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "gas": 11055,
+    "gas_ueblich": 16703,
+    "saldo": 7117,
+    "saldo_ueblich": -411,
+    "zeit": "2026-12-13T02:00Z"
+   }
   },
   "SE": {
    "mw": 19130,
@@ -2550,7 +3091,14 @@
    "trend": 18.0,
    "sprung": 8.2,
    "rauschen": 3.1,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "gas": 1,
+    "gas_ueblich": 1,
+    "saldo": -1792,
+    "saldo_ueblich": -3418,
+    "zeit": "2026-12-13T02:15Z"
+   }
   },
   "FI": {
    "mw": 11582,
@@ -2560,7 +3108,16 @@
    "trend": 6.2,
    "sprung": 1.0,
    "rauschen": 1.5,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 7,
+    "kohle_ueblich": 1,
+    "gas": 1,
+    "gas_ueblich": 1,
+    "saldo": -514,
+    "saldo_ueblich": -7,
+    "zeit": "2026-12-13T01:30Z"
+   }
   },
   "EE": {
    "mw": 977,
@@ -2570,7 +3127,14 @@
    "trend": 9.3,
    "sprung": 0.3,
    "rauschen": 5.1,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "gas": 6,
+    "gas_ueblich": 6,
+    "saldo": 301,
+    "saldo_ueblich": 334,
+    "zeit": "2026-12-13T01:30Z"
+   }
   },
   "LV": {
    "mw": 817,
@@ -2580,7 +3144,14 @@
    "trend": 3.0,
    "sprung": 6.3,
    "rauschen": 4.7,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "gas": 545,
+    "gas_ueblich": 526,
+    "saldo": 112,
+    "saldo_ueblich": -93,
+    "zeit": "2026-12-13T01:00Z"
+   }
   },
   "LT": {
    "mw": 1409,
@@ -2590,7 +3161,14 @@
    "trend": 3.2,
    "sprung": 3.8,
    "rauschen": 1.2,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "gas": 30,
+    "gas_ueblich": 55,
+    "saldo": 1512,
+    "saldo_ueblich": 516,
+    "zeit": "2026-12-13T02:00Z"
+   }
   },
   "PL": {
    "mw": 15961,
@@ -2600,7 +3178,16 @@
    "trend": 1.4,
    "sprung": -1.7,
    "rauschen": 1.1,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 10276,
+    "kohle_ueblich": 12084,
+    "gas": 1915,
+    "gas_ueblich": 2559,
+    "saldo": -1777,
+    "saldo_ueblich": -1441,
+    "zeit": "2026-12-13T01:45Z"
+   }
   },
   "CZ": {
    "mw": 6516,
@@ -2610,7 +3197,16 @@
    "trend": -5.0,
    "sprung": -3.0,
    "rauschen": 1.3,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 3644,
+    "kohle_ueblich": 4399,
+    "gas": 265,
+    "gas_ueblich": 1139,
+    "saldo": -684,
+    "saldo_ueblich": -923,
+    "zeit": "2026-12-13T02:15Z"
+   }
   },
   "SK": {
    "mw": 3068,
@@ -2620,7 +3216,16 @@
    "trend": -2.8,
    "sprung": 0.1,
    "rauschen": 1.3,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 14,
+    "kohle_ueblich": 14,
+    "gas": 203,
+    "gas_ueblich": 502,
+    "saldo": -326,
+    "saldo_ueblich": -76,
+    "zeit": "2026-12-13T00:00Z"
+   }
   },
   "HU": {
    "mw": 5095,
@@ -2630,7 +3235,16 @@
    "trend": -6.2,
    "sprung": 1.3,
    "rauschen": 6.3,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 164,
+    "kohle_ueblich": 203,
+    "gas": 1358,
+    "gas_ueblich": 1858,
+    "saldo": 1698,
+    "saldo_ueblich": 1902,
+    "zeit": "2026-12-13T02:00Z"
+   }
   },
   "SI": {
    "mw": 1651,
@@ -2640,7 +3254,16 @@
    "trend": -0.9,
    "sprung": 6.6,
    "rauschen": 8.6,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 272,
+    "kohle_ueblich": 507,
+    "gas": 160,
+    "gas_ueblich": 162,
+    "saldo": 458,
+    "saldo_ueblich": 360,
+    "zeit": "2026-12-13T01:00Z"
+   }
   },
   "HR": {
    "mw": 1903,
@@ -2650,7 +3273,16 @@
    "trend": -5.6,
    "sprung": 4.6,
    "rauschen": 5.8,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 198,
+    "kohle_ueblich": 201,
+    "gas": 612,
+    "gas_ueblich": 583,
+    "saldo": 707,
+    "saldo_ueblich": 212,
+    "zeit": "2026-12-13T02:00Z"
+   }
   },
   "BA": {
    "mw": 930,
@@ -2660,7 +3292,14 @@
    "trend": -34.1,
    "sprung": 2.8,
    "rauschen": 11.6,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 803,
+    "kohle_ueblich": 978,
+    "saldo": -171,
+    "saldo_ueblich": -328,
+    "zeit": "2026-12-12T23:00Z"
+   }
   },
   "RS": {
    "mw": 4864,
@@ -2670,21 +3309,46 @@
    "trend": -10.3,
    "sprung": 1.8,
    "rauschen": 2.6,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 234,
+    "kohle_ueblich": 2713,
+    "gas": 213,
+    "gas_ueblich": 260,
+    "saldo": 1597,
+    "saldo_ueblich": 1488,
+    "zeit": "2026-12-12T23:00Z"
+   }
   },
   "ME": {
    "mw": 572,
    "ueblich": 592,
    "abw": -3.3,
    "zeit": "2026-12-10T21:00Z",
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 196,
+    "kohle_ueblich": 203,
+    "saldo": -48,
+    "saldo_ueblich": -31,
+    "zeit": "2026-12-10T21:00Z"
+   }
   },
   "MK": {
    "mw": 1245,
    "ueblich": 1234,
    "abw": 0.9,
    "zeit": "2026-12-10T21:00Z",
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 258,
+    "kohle_ueblich": 261,
+    "gas": 226,
+    "gas_ueblich": 230,
+    "saldo": 485,
+    "saldo_ueblich": 405,
+    "zeit": "2026-12-10T21:00Z"
+   }
   },
   "GR": {
    "mw": 5057,
@@ -2694,7 +3358,16 @@
    "trend": -3.0,
    "sprung": 1.7,
    "rauschen": 5.3,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 361,
+    "kohle_ueblich": 530,
+    "gas": 1801,
+    "gas_ueblich": 3680,
+    "saldo": -501,
+    "saldo_ueblich": -1405,
+    "zeit": "2026-12-13T01:00Z"
+   }
   },
   "BG": {
    "mw": 6151,
@@ -2704,7 +3377,16 @@
    "trend": -10.8,
    "sprung": 0.9,
    "rauschen": 2.0,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 2042,
+    "kohle_ueblich": 1998,
+    "gas": 326,
+    "gas_ueblich": 338,
+    "saldo": -49,
+    "saldo_ueblich": 411,
+    "zeit": "2026-12-12T19:00Z"
+   }
   },
   "RO": {
    "mw": 5880,
@@ -2714,7 +3396,16 @@
    "trend": -4.3,
    "sprung": 4.9,
    "rauschen": 3.2,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "kohle": 520,
+    "kohle_ueblich": 588,
+    "gas": 1832,
+    "gas_ueblich": 1804,
+    "saldo": 253,
+    "saldo_ueblich": 487,
+    "zeit": "2026-12-13T02:15Z"
+   }
   },
   "CH": {
    "mw": 8990,
@@ -2724,7 +3415,12 @@
    "trend": 11.4,
    "sprung": 42.7,
    "rauschen": 74.2,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "saldo": 1966,
+    "saldo_ueblich": 2886,
+    "zeit": "2026-12-12T23:00Z"
+   }
   },
   "NO": {
    "mw": 19420,
@@ -2734,7 +3430,14 @@
    "trend": 11.7,
    "sprung": 8.2,
    "rauschen": 2.8,
-   "q": "ec"
+   "q": "ec",
+   "erz": {
+    "gas": 156,
+    "gas_ueblich": 153,
+    "saldo": 5384,
+    "saldo_ueblich": 1195,
+    "zeit": "2026-12-13T01:30Z"
+   }
   },
   "GB": {
    "mw": 22227,
@@ -2749,10 +3452,10 @@
   "DK": {
    "mw": 5475,
    "q": "statnett",
-   "zeit": "2026-12-13T04:35Z",
+   "zeit": "2026-12-13T04:43Z",
    "hinweis": "Vergleich ab 2 Tagen Verlauf"
   },
-  "_ec_stand": "2026-12-13T04:35:03Z"
+  "_ec_stand": "2026-12-13T04:43:36Z"
  },
  "statnett_verlauf": {
   "SE": [
@@ -2782,7 +3485,7 @@
    ],
    [
     1797134400,
-    19264.0
+    19235.0
    ]
   ],
   "FI": [
@@ -2812,7 +3515,7 @@
    ],
    [
     1797134400,
-    1478.0
+    1489.0
    ]
   ],
   "LV": [
@@ -2828,7 +3531,7 @@
  },
  "frequenz": {
   "GB": {
-   "hz": 49.966,
+   "hz": 49.943,
    "min": 49.885,
    "max": 50.097,
    "abw_mhz": 115,
@@ -2837,7 +3540,7 @@
    "quelle": "Elexon"
   },
   "NORD": {
-   "hz": 50.005,
+   "hz": 49.966,
    "min": 49.965,
    "max": 50.03,
    "abw_mhz": 35,
@@ -2851,7 +3554,7 @@
    "name": "Berlin Hbf",
    "la": 52.525,
    "lo": 13.369,
-   "n": 57,
+   "n": 58,
    "aus": 3,
    "quote": 5,
    "stoerungen": 0
@@ -2860,7 +3563,7 @@
    "name": "Hamburg Hbf",
    "la": 53.553,
    "lo": 10.007,
-   "n": 51,
+   "n": 53,
    "aus": 2,
    "quote": 4,
    "stoerungen": 0
@@ -2869,7 +3572,7 @@
    "name": "München Hbf",
    "la": 48.14,
    "lo": 11.558,
-   "n": 49,
+   "n": 52,
    "aus": 0,
    "quote": 0,
    "stoerungen": 0
@@ -2878,7 +3581,7 @@
    "name": "Köln Hbf",
    "la": 50.943,
    "lo": 6.959,
-   "n": 38,
+   "n": 42,
    "aus": 2,
    "quote": 5,
    "stoerungen": 0
@@ -2887,25 +3590,25 @@
    "name": "Frankfurt (Main) Hbf",
    "la": 50.107,
    "lo": 8.663,
-   "n": 52,
-   "aus": 4,
-   "quote": 8,
+   "n": 51,
+   "aus": 6,
+   "quote": 12,
    "stoerungen": 0
   },
   {
    "name": "Leipzig Hbf",
    "la": 51.346,
    "lo": 12.382,
-   "n": 41,
-   "aus": 8,
-   "quote": 20,
+   "n": 39,
+   "aus": 7,
+   "quote": 18,
    "stoerungen": 0
   },
   {
    "name": "Hannover Hbf",
    "la": 52.377,
    "lo": 9.742,
-   "n": 26,
+   "n": 27,
    "aus": 1,
    "quote": 4,
    "stoerungen": 0
@@ -2914,7 +3617,7 @@
    "name": "Stuttgart Hbf",
    "la": 48.784,
    "lo": 9.182,
-   "n": 38,
+   "n": 37,
    "aus": 0,
    "quote": 0,
    "stoerungen": 0
@@ -2923,16 +3626,16 @@
    "name": "Dresden Hbf",
    "la": 51.04,
    "lo": 13.733,
-   "n": 24,
+   "n": 23,
    "aus": 3,
-   "quote": 12,
+   "quote": 13,
    "stoerungen": 0
   },
   {
    "name": "Nürnberg Hbf",
    "la": 49.446,
    "lo": 11.082,
-   "n": 43,
+   "n": 48,
    "aus": 0,
    "quote": 0,
    "stoerungen": 0
@@ -2941,7 +3644,7 @@
    "name": "Dortmund Hbf",
    "la": 51.518,
    "lo": 7.459,
-   "n": 26,
+   "n": 28,
    "aus": 1,
    "quote": 4,
    "stoerungen": 0
@@ -2950,7 +3653,7 @@
    "name": "Erfurt Hbf",
    "la": 50.973,
    "lo": 11.038,
-   "n": 9,
+   "n": 12,
    "aus": 0,
    "quote": 0,
    "stoerungen": 0
@@ -2959,7 +3662,7 @@
    "name": "Magdeburg Hbf",
    "la": 52.13,
    "lo": 11.627,
-   "n": 15,
+   "n": 16,
    "aus": 0,
    "quote": 0,
    "stoerungen": 0
@@ -2968,7 +3671,7 @@
    "name": "Rostock Hbf",
    "la": 54.078,
    "lo": 12.131,
-   "n": 11,
+   "n": 9,
    "aus": 0,
    "quote": 0,
    "stoerungen": 0
@@ -2986,7 +3689,7 @@
    "name": "Bremen Hbf",
    "la": 53.083,
    "lo": 8.813,
-   "n": 15,
+   "n": 14,
    "aus": 0,
    "quote": 0,
    "stoerungen": 0
@@ -2995,9 +3698,9 @@
    "name": "Kiel Hbf",
    "la": 54.315,
    "lo": 10.132,
-   "n": 9,
+   "n": 12,
    "aus": 1,
-   "quote": 11,
+   "quote": 8,
    "stoerungen": 0
   },
   {
@@ -3013,7 +3716,7 @@
    "name": "Mainz Hbf",
    "la": 50.001,
    "lo": 8.259,
-   "n": 15,
+   "n": 16,
    "aus": 0,
    "quote": 0,
    "stoerungen": 0
@@ -3022,12 +3725,13 @@
    "name": "Schwerin Hbf",
    "la": 53.635,
    "lo": 11.407,
-   "n": 5,
+   "n": 4,
    "aus": 0,
    "quote": 0,
    "stoerungen": 0
   }
  ],
+ "kraftwerksausfall": {},
  "abdeckung": [
   "DE",
   "GB"
