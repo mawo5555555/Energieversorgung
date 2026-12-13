@@ -597,12 +597,58 @@ def q_cloudflare():
     return out
 
 
+# Großbahnhöfe je Region (EVA-Nummer, Name, Breite, Länge) für die Ausfallquote der Bahn
+BAHNHOEFE = [
+    ("8011160", "Berlin Hbf", 52.525, 13.369), ("8002549", "Hamburg Hbf", 53.553, 10.007),
+    ("8000261", "München Hbf", 48.140, 11.558), ("8000207", "Köln Hbf", 50.943, 6.959),
+    ("8000105", "Frankfurt (Main) Hbf", 50.107, 8.663), ("8010205", "Leipzig Hbf", 51.346, 12.382),
+    ("8000152", "Hannover Hbf", 52.377, 9.742), ("8000096", "Stuttgart Hbf", 48.784, 9.182),
+    ("8010085", "Dresden Hbf", 51.040, 13.733), ("8000284", "Nürnberg Hbf", 49.446, 11.082),
+    ("8000080", "Dortmund Hbf", 51.518, 7.459), ("8010101", "Erfurt Hbf", 50.973, 11.038),
+    ("8010224", "Magdeburg Hbf", 52.130, 11.627), ("8010304", "Rostock Hbf", 54.078, 12.131),
+    ("8012666", "Potsdam Hbf", 52.392, 13.067), ("8000050", "Bremen Hbf", 53.083, 8.813),
+    ("8000199", "Kiel Hbf", 54.315, 10.132), ("8000323", "Saarbrücken Hbf", 49.241, 6.991),
+    ("8000240", "Mainz Hbf", 50.001, 8.259), ("8010324", "Schwerin Hbf", 53.635, 11.407),
+]
+
+
+def q_bahn():
+    """DB OpenBoards: Anteil ausgefallener Abfahrten je Großbahnhof (letzte 30 min bis nächste 60 min).
+    Fallen in einer Region plötzlich viele Züge aus, sind oft Stellwerke oder Fahrstrom betroffen.
+    Schlüssel als GitHub-Secrets DB_CLIENT_ID und DB_API_KEY."""
+    cid, key = os.environ.get("DB_CLIENT_ID", "").strip(), os.environ.get("DB_API_KEY", "").strip()
+    if not (cid and key):
+        raise RuntimeError("keine Schlüssel (DB_CLIENT_ID, DB_API_KEY)")
+    from datetime import timedelta
+    von = (NOW - timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    bis = (NOW + timedelta(minutes=60)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    kopf = {"DB-Client-ID": cid, "DB-Api-Key": key, "Content-Type": "application/json", "Accept": "application/json"}
+    out, fehler = [], []
+    for eva, name, la, lo in BAHNHOEFE:
+        body = json.dumps({"stopPlaceOrStation": {"evaNumbers": [eva]}, "timeWindow": {"timeStart": von, "timeEnd": bis},
+                           "noCancellations": False, "maxViaStops": 0}).encode()
+        try:
+            d = json.loads(http("https://apis.deutschebahn.com/db-api-marketplace/apis/open-boards/v1/departures", headers=kopf, timeout=30, data=body))
+        except Exception as e:  # noqa: BLE001
+            fehler.append(f"{name}: {str(e)[:60]}")
+            continue
+        dep = d.get("departures") or []
+        n = len(dep)
+        aus = sum(1 for x in dep if x.get("cancelled"))
+        out.append({"name": name, "la": la, "lo": lo, "n": n, "aus": aus,
+                    "quote": round(100 * aus / n) if n else None, "stoerungen": len(d.get("disruptionCommunications") or [])})
+        time.sleep(0.15)
+    if not out and fehler:
+        raise RuntimeError("; ".join(fehler[:3]))
+    return out, fehler
+
+
 def median(xs):
     xs = sorted(xs)
     return xs[len(xs) // 2] if xs else None
 
 
-def ampel(land, punkte, news, ioda, warnungen, basis, last=None, cf=None):
+def ampel(land, punkte, news, ioda, warnungen, basis, last=None, cf=None, bahn=None):
     """Einstufung je Land: 0 ruhig, 1 lokale Meldungen, 2 auffällig, 3 großflächig.
     Nachrichten zählen relativ zum Üblichen (Median der letzten 7 Tage), weil manche Länder
     dauernd Ausfallmeldungen haben (z. B. Abschaltpläne)."""
@@ -619,6 +665,12 @@ def ampel(land, punkte, news, ioda, warnungen, basis, last=None, cf=None):
         stufe = 2
     if k >= 200000 or (basis is not None and nn >= max(30, 4 * b)) or sc >= 50000:
         stufe = 3
+    if land == "DE" and bahn:
+        hoch = sum(1 for b in bahn if (b.get("n") or 0) >= 8 and (b.get("quote") or 0) >= 40)
+        if hoch >= 3:
+            stufe = max(stufe, 2)
+        if hoch >= 8:
+            stufe = max(stufe, 3)
     cf = cf or {}
     if cf.get("aktiv"):
         stufe = max(stufe, 3 if cf.get("landesweit") else 2)
@@ -677,6 +729,12 @@ def lauf(alt=None):
         quellen[-1]["n"] = sum(v["n"] for v in news.values())
     gdacs = versuch("gdacs", "GDACS Katastrophen (UN/EU JRC), 7 Tage", "EU", "https://www.gdacs.org", q_gdacs) or []
     gdacs += versuch("ems", "Copernicus EMS Aktivierungen (EU)", "EU", "https://mapping.emergency.copernicus.eu", q_copernicus) or []
+    bres = versuch("bahn", "Deutsche Bahn OpenBoards: Zugausfälle an 20 Großbahnhöfen", "DE", "https://developers.deutschebahn.com/db-api-marketplace/apis/product/open-boards", q_bahn)
+    bahn = []
+    if bres:
+        bahn = bres[0]; quellen[-1]["n"] = len(bahn)
+        if bres[1]:
+            quellen[-1]["hinweis"] = f"{len(bres[1])} Bahnhöfe ohne Antwort: " + "; ".join(bres[1][:2])
     cfl = versuch("cloudflare", "Cloudflare Radar: bestätigte Ausfälle mit Ursache Strom (7 Tage)", "EU", "https://radar.cloudflare.com/outage-center", q_cloudflare) or {}
     ioda = versuch("ioda", "IODA Internetausfälle je Land (Georgia Tech)", "EU", "https://ioda.inetintel.cc.gatech.edu", q_ioda) or {}
 
@@ -703,7 +761,7 @@ def lauf(alt=None):
     laender = {}
     for code, (name, lat, lon, *_r) in LAENDER.items():
         hist = [x[1] for x in verlauf.get(code, [])[:-1]]
-        a = ampel(code, punkte, news, ioda, warnungen, median(hist) if len(hist) >= 6 else None, last.get(code), cfl.get(code))
+        a = ampel(code, punkte, news, ioda, warnungen, median(hist) if len(hist) >= 6 else None, last.get(code), cfl.get(code), bahn)
         if masto.get(code, {}).get("n"):
             a["social"] = masto[code]["n"]
         a.update({"name": name, "la": lat, "lo": lon, "top": (cfl.get(code) or {}).get("top", [])[:3] + (news.get(code) or {}).get("top", []) + (masto.get(code) or {}).get("top", []),
@@ -711,7 +769,7 @@ def lauf(alt=None):
         laender[code] = a
     return {"stand": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "quellen": quellen, "punkte": punkte, "punkte_gesamt": gesamt,
             "warnungen": warnungen, "gdacs": gdacs, "laender": laender, "news_verlauf": verlauf,
-            "last": {**last, "_ec_stand": ec_stand or (alt.get("last") or {}).get("_ec_stand")}, "statnett_verlauf": statnett_verlauf, "frequenz": frequenz,
+            "last": {**last, "_ec_stand": ec_stand or (alt.get("last") or {}).get("_ec_stand")}, "statnett_verlauf": statnett_verlauf, "frequenz": frequenz, "bahn": bahn,
             "abdeckung": sorted({p["l"] for p in punkte} | {"DE"}),
             "hinweis": "Genaue Punkte nur, wo Netzbetreiber offene Live-Daten anbieten. Übrige Länder: Lagebild aus Nachrichten der letzten 24 h, Katastrophenmeldungen und Internetausfällen."}
 

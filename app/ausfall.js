@@ -14,7 +14,7 @@
   var FARBE = { ungeplant: "#ff7a2f", geplant: "#4fb3ff", warnung: "#ff4d4d", kat: "#b48cff" };
   var QNAME = { ukpn: "UK Power Networks", npg: "Northern Powergrid", nged: "National Grid ED", nina: "NINA (BBK)", krisinfo: "Krisinformation.se" };
   var LQ = { ec: "Energy-Charts/ENTSO-E", elexon: "Elexon", ree: "Red Eléctrica", statnett: "Statnett" };
-  var karte = null, ebenen = {}, sichtbar = { laender: true, ungeplant: true, geplant: false, warnung: true, kat: true, nacht: false, normal: false }, root = null, leafletLaedt = null, gebaut = false;
+  var karte = null, ebenen = {}, sichtbar = { laender: true, ungeplant: true, geplant: false, warnung: true, kat: true, bahn: true, nacht: false, normal: false }, root = null, leafletLaedt = null, gebaut = false;
 
   function leaflet() {
     if (window.L && window.L.map) return Promise.resolve();
@@ -39,11 +39,12 @@
       '<section class="kachel af-karte-k st"><div class="af-karte" id="af-karte" role="region" aria-label="Karte der Stromausfälle in Europa"><div class="af-lade">Karte lädt …</div></div>' +
       '<div class="af-filter" id="af-filter" role="group" aria-label="Ebenen"></div><div class="af-legende" id="af-legende"></div></section>' +
       '<div class="abschnitt st">Stromverbrauch je Land</div><section class="kachel st" id="af-last"></section>' +
+      '<div class="abschnitt st">Bahn: Zugausfälle an Großbahnhöfen</div><section class="kachel st" id="af-bahn"></section>' +
       '<div class="abschnitt st">Länder</div><div class="zeilen st af-laender" id="af-laender"></div>' +
       '<div class="abschnitt st">Größte Ausfälle mit Ort</div><div class="kachel st" id="af-gross"></div>' +
       '<div class="abschnitt st">Quellen</div><div class="kachel st" id="af-quellen"></div>';
     var f = s.querySelector("#af-filter");
-    [["laender", "Länder-Lage"], ["ungeplant", "Störungen"], ["geplant", "Geplant"], ["warnung", "Warnungen"], ["kat", "Unwetter/Katastrophen"], ["nacht", "Satellit: Nachtlicht"], ["normal", "Satellit: normal"]].forEach(function (x) {
+    [["laender", "Länder-Lage"], ["ungeplant", "Störungen"], ["geplant", "Geplant"], ["warnung", "Warnungen"], ["kat", "Unwetter/Katastrophen"], ["bahn", "Bahn"], ["nacht", "Satellit: Nachtlicht"], ["normal", "Satellit: normal"]].forEach(function (x) {
       var b = document.createElement("button"); b.type = "button"; b.className = "af-chip-btn"; b.setAttribute("data-e", x[0]); b.setAttribute("aria-pressed", String(sichtbar[x[0]]));
       b.innerHTML = '<i style="background:' + (x[0] === "laender" ? STUFE[2].f : FARBE[x[0]] || "#e8e3a0") + '"></i>' + x[1];
       b.addEventListener("click", function () { sichtbar[x[0]] = !sichtbar[x[0]]; b.setAttribute("aria-pressed", String(sichtbar[x[0]])); A().log("bedienung", "Ausfälle: Ebene " + x[1] + (sichtbar[x[0]] ? " an" : " aus")); ebenenSetzen(); });
@@ -149,7 +150,7 @@
     liveStart();
     var d = daten();
     if (!d) { root.querySelector("#af-karte").innerHTML = '<div class="af-lade">Noch keine Ausfalldaten. Der stündliche Abruf legt sie an.</div>'; return; }
-    chips(d); lastListe(d); laenderListe(d); gross(d); quellen(d);
+    chips(d); lastListe(d); bahnListe(d); laenderListe(d); gross(d); quellen(d);
     leaflet().then(function () { karteBauen(d); }).catch(function (e) { A().log("fehler", e.message); root.querySelector("#af-karte").innerHTML = '<div class="af-lade">Karte nicht ladbar (offline?). Liste unten gilt trotzdem.</div>'; });
   }
 
@@ -211,6 +212,16 @@
     }).join("") + '</div><p class="meta">Aktueller Verbrauch gegenüber derselben Uhrzeit vor einer Woche (Spanien: gegen die Vorhersage von Red Eléctrica). Gefärbt wird nur ein plötzlicher Einbruch gegenüber dem eigenen Tagestrend, denn Wetter und Feiertage verschieben das Niveau über den ganzen Tag. Länder mit stark schwankenden Daten sind mit ? markiert und zählen nicht. Messwerte kommen je nach Land 5 Minuten bis einige Stunden verzögert.</p>';
   }
 
+  function bahnListe(d) {
+    var el = root.querySelector("#af-bahn"), b = (d.bahn || []).filter(function (x) { return x.n; }).sort(function (a, c) { return (c.quote || 0) - (a.quote || 0); });
+    if (!b.length) { el.innerHTML = '<p class="leer">Noch keine Bahndaten.</p>'; return; }
+    var hoch = b.filter(function (x) { return x.n >= 8 && x.quote >= 40; }).length;
+    el.innerHTML = '<div class="af-last">' + b.map(function (x, i) {
+      var q = x.quote || 0, kl = q >= 40 ? "rot" : q >= 20 ? "orange" : q >= 10 ? "gelb" : "ok";
+      return '<div class="af-lz" style="--i:' + i + '" title="' + esc(x.aus + " von " + x.n + " Abfahrten fallen aus" + (x.stoerungen ? ", " + x.stoerungen + " Störungsmeldung(en)" : "")) + '"><span class="af-ln">' + esc(x.name.replace(/ Hbf$/, "")) + '</span><span class="af-lb"><i class="balken ' + kl + '" style="left:0;width:' + Math.max(1, Math.min(100, q)).toFixed(1) + '%"></i></span><span class="af-lw ' + kl + '">' + q + " %</span></div>";
+    }).join("") + '</div><p class="meta">Anteil ausgefallener Abfahrten (letzte 30 bis nächste 60 Minuten), Deutsche Bahn OpenBoards, stündlich. ' + (hoch >= 3 ? "<b>An " + hoch + " Bahnhöfen fallen gleichzeitig viele Züge aus. Das kann auf großflächige Strom- oder Stellwerksausfälle hindeuten.</b>" : "Fallen an mehreren Bahnhöfen gleichzeitig viele Züge aus, kann das auf großflächige Strom- oder Stellwerksausfälle hindeuten.") + "</p>";
+  }
+
   function gross(d) {
     var p = (d.punkte || []).filter(function (x) { return !x.g && x.k; }).slice().sort(function (a, b) { return b.k - a.k; }).slice(0, 8);
     var w = d.warnungen || [];
@@ -238,7 +249,7 @@
     }
     setTimeout(function () { karte.invalidateSize(); }, 60);
     Object.keys(ebenen).forEach(function (k) { karte.removeLayer(ebenen[k]); });
-    ebenen = { nacht: nachtEbene(), normal: L.tileLayer("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png", { maxNativeZoom: 8, maxZoom: 18, opacity: 0.9, attribution: "NASA Black Marble 2016 (GIBS)" }), laender: L.layerGroup(), ungeplant: L.layerGroup(), geplant: L.layerGroup(), warnung: L.layerGroup(), kat: L.layerGroup() };
+    ebenen = { nacht: nachtEbene(), normal: L.tileLayer("https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png", { maxNativeZoom: 8, maxZoom: 18, opacity: 0.9, attribution: "NASA Black Marble 2016 (GIBS)" }), laender: L.layerGroup(), ungeplant: L.layerGroup(), geplant: L.layerGroup(), warnung: L.layerGroup(), kat: L.layerGroup(), bahn: L.layerGroup() };
     var Ld = d.laender || {};
     Object.keys(Ld).forEach(function (c) {
       var x = Ld[c], st = STUFE[x.stufe] || STUFE[0];
@@ -260,6 +271,12 @@
         (p.o ? "<br>" + esc(p.o) : "") + (p.k ? "<br>" + zahl(p.k) + " Kunden betroffen" : "") +
         "<br>" + (p.g ? "Beginn " : "seit ") + zeit(p.s) + (p.e ? "<br>voraussichtlich bis " + zeit(p.e) : "") + (p.t ? '<br><small>' + esc(p.t) + "</small>" : ""));
       ziel.addLayer(m);
+    });
+    (d.bahn || []).forEach(function (b) {
+      if (!b.n) return;
+      var q = b.quote || 0, f = q >= 40 ? "#ff4d4d" : q >= 20 ? "#ffb020" : "#3ddc84";
+      ebenen.bahn.addLayer(L.circleMarker([b.la, b.lo], { radius: 6, color: f, weight: 2, fillOpacity: 0.15, fillColor: f, className: q >= 40 ? "af-puls" : "" })
+        .bindPopup("<b>" + esc(b.name) + "</b><br>" + b.aus + " von " + b.n + " Abfahrten fallen aus (" + q + " %)" + (b.stoerungen ? "<br>" + b.stoerungen + " Störungsmeldung(en)" : "") + "<br><small>Zeitraum: letzte 30 bis nächste 60 Minuten</small>"));
     });
     (d.warnungen || []).forEach(function (p) {
       ebenen.warnung.addLayer(L.circleMarker([p.la, p.lo], { radius: 11, color: FARBE.warnung, weight: 2, fillOpacity: 0.35, fillColor: FARBE.warnung, className: "af-puls" })
@@ -286,7 +303,7 @@
   }
   function ebenenSetzen() {
     if (!karte) return;
-    ["normal", "nacht", "laender", "kat", "geplant", "ungeplant", "warnung"].forEach(function (k) { if (!ebenen[k]) return; if (sichtbar[k]) ebenen[k].addTo(karte); else karte.removeLayer(ebenen[k]); });
+    ["normal", "nacht", "laender", "kat", "bahn", "geplant", "ungeplant", "warnung"].forEach(function (k) { if (!ebenen[k]) return; if (sichtbar[k]) ebenen[k].addTo(karte); else karte.removeLayer(ebenen[k]); });
   }
 
   window.Ausfall = { bauen: bauen, laden: laden, render: render };

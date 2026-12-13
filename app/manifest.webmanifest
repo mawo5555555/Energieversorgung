@@ -1,7 +1,7 @@
 {
   "name": "Energie Brandenburg",
   "short_name": "Energie",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Wie lange reicht das Gas? Gasspeicher, Strom, Preise und Netzfrequenz für Deutschland und Brandenburg.",
   "lang": "de",
   "start_url": "./",

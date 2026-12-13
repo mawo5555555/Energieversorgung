@@ -27,6 +27,8 @@ jobs:
           GIE_API_KEY: ${{ secrets.GIE_API_KEY }}
           TANKERKOENIG_API_KEY: ${{ secrets.TANKERKOENIG_API_KEY }}
           CLOUDFLARE_RADAR_TOKEN: ${{ secrets.CLOUDFLARE_RADAR_TOKEN }}
+          DB_CLIENT_ID: ${{ secrets.DB_CLIENT_ID }}
+          DB_API_KEY: ${{ secrets.DB_API_KEY }}
         run: python scripts/fetch_data.py
       - name: Änderungen speichern
         run: |

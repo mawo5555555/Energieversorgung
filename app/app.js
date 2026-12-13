@@ -1,10 +1,10 @@
-/* Energie Brandenburg · App v1.2.1
+/* Energie Brandenburg · App v1.2.2
  * Rahmen, Navigation, Lage-Seite (Hero, Ampel, Mini-Kacheln, Hinweise), Sheets, Logbuch.
  * Die Detail-Kacheln (render*-Funktionen der alten Seite) kommen aus legacy-render.js (window.LegacyRender).
  * Daten: ../data/*.json (DATA_PFAD ist die einzige Stelle, die beim Umzug von app/ in die Wurzel angepasst wird). */
 (function () {
   "use strict";
-  var VERSION = "1.2.1";
+  var VERSION = "1.2.2";
   var DATA_PFAD = "../data/";
   var L = window.LegacyRender;
   var esc = L.esc, nf = L.nf, nf0 = L.nf0, nf2 = L.nf2, nf3 = L.nf3;
@@ -426,6 +426,7 @@
   }
   function versionKachel() {
     var k = kachelHtml('<dl class="kv" id="version-kv"></dl><details><summary>Was ist neu?</summary><ul class="plain">' +
+      '<li><strong>1.2.2</strong> (13.12.2026): Ausfälle: Zugausfälle an 20 Großbahnhöfen (Deutsche Bahn OpenBoards) als Karte und Liste; fallen an mehreren Bahnhöfen gleichzeitig viele Züge aus, steigt die Stufe für Deutschland.</li>' +
       '<li><strong>1.2.1</strong> (13.12.2026): Ausfälle: Cloudflare Radar meldet bestätigte Internetausfälle mit Ursache Strom; laufender Ausfall hebt das Land auf auffällig, landesweiter auf großflächig. Eigene Wechselrichter-Frequenzen live über Home Assistant (alle 10 s).</li>' +
       '<li><strong>1.2.0</strong> (13.12.2026): Neuer Reiter Ausfälle: Karte der Stromausfälle in Europa (britische Netzbetreiber mit Ort, NINA-Warnungen, Lagebild aus 39 Ländern, Copernicus/GDACS, Netzfrequenz).</li>' +
       '<li><strong>1.1.2</strong> (09.12.2026): Netzfrequenz-Seite mit 7 Tagen, Ereignissen und Sekunden-Lupe; eigene Messpunkte aus Home Assistant; Blackout-Risiko mit Vorsorge und Region; Treffsicherheit der Gasprognose mit begrenzter Selbstkorrektur.</li>' +
