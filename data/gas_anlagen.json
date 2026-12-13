@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-12T21:05:14Z",
+ "stand": "2026-12-13T03:31:36Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "anlagen": [
   {
@@ -101,6 +101,16 @@
    "kapazitaet_twh": 6.3936,
    "einspeicherung_gwh": 0.73,
    "ausspeicherung_gwh": 2.0
+  },
+  {
+   "name": "Inzenham-West",
+   "firma": "NAFTA Speicher Inzenham GmbH",
+   "gastag": "2026-12-11",
+   "fuellstand_prozent": 3.2,
+   "gas_twh": 0.1537,
+   "kapazitaet_twh": 4.8025,
+   "einspeicherung_gwh": 0.0,
+   "ausspeicherung_gwh": 0.0
   },
   {
    "name": "Etzel ESE (OMV)",
