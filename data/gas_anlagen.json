@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T10:05:07Z",
+ "stand": "2026-12-13T16:05:09Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "anlagen": [
   {
@@ -151,16 +151,6 @@
    "kapazitaet_twh": 3.3968,
    "einspeicherung_gwh": 4.15,
    "ausspeicherung_gwh": 22.3
-  },
-  {
-   "name": "Ronnenberg-Empelde",
-   "firma": "enercity Speichervermarktungsgesellschaft mbH",
-   "gastag": "2026-12-11",
-   "fuellstand_prozent": 89.52,
-   "gas_twh": 2.8219,
-   "kapazitaet_twh": 3.1523,
-   "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 16.7
   },
   {
    "name": "Enschede - Epe (Nuon)",
