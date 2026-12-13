@@ -1661,6 +1661,11 @@ def bnetza_gas():
     return out
 
 
+def stromausfall():
+    import stromausfall as sa
+    return sa.lauf(read("stromausfall.json", {}))
+
+
 def main():
     nur = set(sys.argv[1:])
     jobs = [
@@ -1669,6 +1674,7 @@ def main():
         ("wetter.json", wetter), ("gas_historie.json", gas_historie), ("reichweite.json", reichweite),
         ("gas_europa.json", gas_europa), ("gas_anlagen.json", gas_anlagen),
         ("gaspreis.json", gaspreis), ("lng_tanks.json", lng_tanks), ("gas_umfeld.json", gas_umfeld), ("gas_stoerungen.json", gas_stoerungen), ("faktoren_extra.json", faktoren_extra), ("auslandseinfluss.json", auslandseinfluss), ("verbraucherpreise.json", verbraucherpreise), ("bnetza_gas.json", bnetza_gas), ("gas_vorausschau.json", gas_vorausschau),
+        ("stromausfall.json", stromausfall),
     ]
     for name, fn in jobs:
         if nur and name.split(".")[0] not in nur:

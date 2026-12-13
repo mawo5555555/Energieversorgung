@@ -8,7 +8,7 @@
   function A() { return window.EnergieApp; }
   function log(art, t) { A().log(art, t); }
   var VKEY = "energie.ha.zugang", AKEY = "energie.ha.anmeldung", QKEY = "energie.ha.quellen";
-  var MUSTER = /^sensor\.[a-z0-9_]*(grid_frequency|netzfrequenz|wr_frequenz)(_\d+)?$/, REF_MUSTER = /^sensor\.netzfrequenz_referenz(_min|_max|_zeit)?$/;
+  var MUSTER = /^sensor\.[a-z0-9_]*(grid_frequency|netzfrequenz|wr_frequenz)(_\d+)?$/, REF_MUSTER = /^sensor\.netzfrequenz_referenz(_min|_max|_zeit|_live)?$/;
   function lesen(k) { try { return JSON.parse(localStorage.getItem(k) || "null") || {}; } catch (e) { return {}; } }
   function schreiben(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
   var verb = lesen(VKEY), wahl = lesen(QKEY);   // wahl: { entity_id: {name, an} }
@@ -115,6 +115,7 @@
       (liste || []).forEach(function (s) {
         var id = s.entity_id, m = id.match(REF_MUSTER);
         if (m) { ref[m[1] ? m[1].slice(1) : "mittel"] = id; return; }
+        if (id === "sensor.netzfrequenz_nordeuropa") { ref.nord = id; return; }   // Paket stromausfall_live.yaml (Reiter Ausfälle)
         if (!MUSTER.test(id)) return;
         var w = wahl[id] || {};
         quellen.push({ id: id, vorschlag: nameAus(id, s.attributes), name: w.name || nameAus(id, s.attributes), an: w.an !== false, cloud: /grid_frequency/.test(id) });

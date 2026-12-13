@@ -1,10 +1,10 @@
-/* Energie Brandenburg · App v1.1.2
+/* Energie Brandenburg · App v1.2.0
  * Rahmen, Navigation, Lage-Seite (Hero, Ampel, Mini-Kacheln, Hinweise), Sheets, Logbuch.
  * Die Detail-Kacheln (render*-Funktionen der alten Seite) kommen aus legacy-render.js (window.LegacyRender).
  * Daten: ../data/*.json (DATA_PFAD ist die einzige Stelle, die beim Umzug von app/ in die Wurzel angepasst wird). */
 (function () {
   "use strict";
-  var VERSION = "1.1.2";
+  var VERSION = "1.2.0";
   var DATA_PFAD = "../data/";
   var L = window.LegacyRender;
   var esc = L.esc, nf = L.nf, nf0 = L.nf0, nf2 = L.nf2, nf3 = L.nf3;
@@ -309,8 +309,8 @@
   function renderLage() { renderHero(); renderMini(); renderHinweise(); window.Risiko.kachel(); }
 
   /* ============================== Seiten ============================== */
-  var SEITEN = ["lage", "gas", "strom", "preise", "mehr"], aktuell = null, seitenGebaut = {};
-  var TITEL = { lage: "Lage", gas: "Gas", strom: "Strom", preise: "Preise", mehr: "Mehr" };
+  var SEITEN = ["lage", "gas", "strom", "ausfall", "preise", "mehr"], aktuell = null, seitenGebaut = {};
+  var TITEL = { lage: "Lage", gas: "Gas", strom: "Strom", ausfall: "Ausfälle", preise: "Preise", mehr: "Mehr" };
   var ZEILEN = {   // Sheets: [ids], Titel, Untertitel, Scope
     europa: [["cEuropa"], "Europa im Vergleich", "Füllstand der Länder", "de"],
     anlagen: [["cAnlagen"], "Größte Speicher", "Anlagen in Deutschland", "de"],
@@ -335,6 +335,7 @@
     massnahmen: [["cMassnahmen"], "Maßnahmen gegen Mangellage", "Möglichkeiten und Erfahrungen", "de"]
   };
   var SEITENBAU = {
+    ausfall: function (s) { window.Ausfall.bauen(s); },
     lage: function (s) {
       s.innerHTML = '<div class="lage"><section class="kachel hero st" id="hero" data-ampel="grau" style="--i:0"></section><div class="seitlich"><button type="button" class="risiko-kachel st" id="risiko-kachel" data-sicht="risiko" data-ampel="grau" style="--i:1"></button><div class="mini" id="mini"></div><div class="hinweise st" id="hinweise" style="--i:6"></div></div></div>';
     },
@@ -425,6 +426,7 @@
   }
   function versionKachel() {
     var k = kachelHtml('<dl class="kv" id="version-kv"></dl><details><summary>Was ist neu?</summary><ul class="plain">' +
+      '<li><strong>1.2.0</strong> (13.12.2026): Neuer Reiter Ausfälle: Karte der Stromausfälle in Europa (britische Netzbetreiber mit Ort, NINA-Warnungen, Lagebild aus 39 Ländern, Copernicus/GDACS, Netzfrequenz).</li>' +
       '<li><strong>1.1.2</strong> (09.12.2026): Netzfrequenz-Seite mit 7 Tagen, Ereignissen und Sekunden-Lupe; eigene Messpunkte aus Home Assistant; Blackout-Risiko mit Vorsorge und Region; Treffsicherheit der Gasprognose mit begrenzter Selbstkorrektur.</li>' +
       '<li><strong>1.0.0</strong> (09.12.2026): Neue Oberfläche, Prognoseband, Ampel.</li></ul></details>'); return k;
   }
@@ -440,6 +442,7 @@
     return $$(".kachel[id]", $("#s-" + s)).filter(function (a) { var d = a.getAttribute("data-scope"); return !d || d === sc; }).map(function (a) { return a.id; });
   }
   function ladeSeite(s) {
+    if (s === "ausfall") return sicher(["meta"]).then(function () { renderStandPille(); return window.Ausfall.laden(); });
     if (s === "lage") window.Risiko.laden();
     if (s === "lage") return sicher(["meta", "gas_speicher", "gas_vorausschau", "gas_umfeld_vorausschau", "reichweite", "strom", "frequenz", "kraftstoff", "wetter", "gas_stoerungen"]).then(function () { renderLage(); renderStandPille(); });
     var ids = pageIds(s).filter(function (i) { return KAT[i]; });
@@ -565,6 +568,7 @@
         heroAnim = false; renderLage(); Object.keys(gerendert).forEach(rendern); renderVersion();
       }
       renderStandPille(); renderHinweise();
+      if (aktuell === "ausfall") window.Ausfall.render();
       if (sicht && sicht.tick) sicht.tick(); else if (aktuell === "lage") window.Risiko.laden(manuell);
       if (manuell) toast(geaendert ? "Daten aktualisiert" : "Daten sind aktuell");
     }).catch(function (e) { log("fehler", "Aktualisieren: " + e.message); }).then(function () { laeuft = false; });
