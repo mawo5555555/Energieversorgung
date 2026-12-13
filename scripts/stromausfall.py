@@ -879,6 +879,12 @@ def lauf(alt=None):
     cfl = versuch("cloudflare", "Cloudflare Radar: bestätigte Ausfälle mit Ursache Strom (7 Tage)", "EU", "https://radar.cloudflare.com/outage-center", q_cloudflare) or {}
     ioda = versuch("ioda", "IODA Internetausfälle je Land (Georgia Tech)", "EU", "https://ioda.inetintel.cc.gatech.edu", q_ioda) or {}
 
+    # Fallen mehrere Quellen mit Servern auf dem europäischen Festland gleichzeitig aus, ist das selbst ein Warnzeichen
+    festland = {"last_ec": "Energy-Charts (Freiburg)", "nina": "NINA (Bonn)", "last_es": "Red Eléctrica (Madrid)",
+                "krisinfo": "Krisinformation (Stockholm)", "gdacs": "GDACS (Ispra)", "ems": "Copernicus EMS"}
+    weg = [festland[q["id"]] for q in quellen if q["id"] in festland and not q["ok"]]
+    quellen_alarm = weg if len(weg) >= 3 else []
+
     # gleiche Störung mehrfach (je Postleitzahl ein Eintrag) zusammenfassen
     seen, uniq = set(), []
     for p in punkte:
@@ -910,7 +916,7 @@ def lauf(alt=None):
         laender[code] = a
     return {"stand": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), "quellen": quellen, "punkte": punkte, "punkte_gesamt": gesamt,
             "warnungen": warnungen, "gdacs": gdacs, "laender": laender, "news_verlauf": verlauf,
-            "last": {**last, "_ec_stand": ec_stand or (alt.get("last") or {}).get("_ec_stand")}, "statnett_verlauf": statnett_verlauf, "frequenz": frequenz, "bahn": bahn, "kraftwerksausfall": kw,
+            "last": {**last, "_ec_stand": ec_stand or (alt.get("last") or {}).get("_ec_stand")}, "statnett_verlauf": statnett_verlauf, "frequenz": frequenz, "bahn": bahn, "kraftwerksausfall": kw, "quellen_alarm": quellen_alarm,
             "abdeckung": sorted({p["l"] for p in punkte} | {"DE"}),
             "hinweis": "Genaue Punkte nur, wo Netzbetreiber offene Live-Daten anbieten. Übrige Länder: Lagebild aus Nachrichten der letzten 24 h, Katastrophenmeldungen und Internetausfällen."}
 

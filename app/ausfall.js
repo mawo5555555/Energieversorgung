@@ -162,6 +162,7 @@
     var stoer = (d.punkte || []).filter(function (p) { return !p.g; }).length;
     var fq = A().daten.frequenz, hz = fq && fq.hz, dv = hz ? Math.abs(hz - 50) : null;
     var h = [];
+    if ((d.quellen_alarm || []).length) h.push(chip("schlecht", d.quellen_alarm.length + " europäische Quellen antworten nicht", "Gleichzeitig ausgefallen: " + d.quellen_alarm.join(", ") + ". Das kann auf einen Großausfall hindeuten."));
     h.push(chip(gelb.length ? "warn" : "gut", gelb.length ? gelb.length + " Länder auffällig" : "Europa ruhig", gelb.map(function (c) { return L[c].name; }).join(", ") || "keine Häufung"));
     h.push(chip(stoer ? "" : "gut", zahl(stoer) + " Störungen mit Ort", zahl(kunden) + " Kunden ohne Strom (nur Gebiete mit offenen Daten)"));
     var fz = [];
