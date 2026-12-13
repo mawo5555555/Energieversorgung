@@ -1,81 +1,81 @@
 {
- "stand": "2026-12-12T00:13:04Z",
- "datum": "2026-12-12",
+ "stand": "2026-12-13T00:03:37Z",
+ "datum": "2026-12-13",
  "einheit": "Prozentpunkte Füllstand, Vorhersage minus Ist (plus = zu optimistisch)",
  "alle": {
   "3": {
-   "n": 28,
-   "mae": 0.32,
-   "bias": -0.03,
-   "unabhaengig": 10,
-   "trefferquote": null,
-   "treffer_n": 0
+   "n": 31,
+   "mae": 0.35,
+   "bias": -0.07,
+   "unabhaengig": 11,
+   "trefferquote": 0.333,
+   "treffer_n": 3
   },
   "7": {
-   "n": 24,
-   "mae": 0.59,
-   "bias": -0.06,
-   "unabhaengig": 4,
-   "trefferquote": null,
-   "treffer_n": 0
+   "n": 27,
+   "mae": 0.68,
+   "bias": -0.12,
+   "unabhaengig": 5,
+   "trefferquote": 1.0,
+   "treffer_n": 1
   },
   "14": {
-   "n": 17,
+   "n": 20,
    "mae": 0.84,
-   "bias": 0.1,
-   "unabhaengig": 2,
-   "trefferquote": null,
-   "treffer_n": 0
+   "bias": -0.04,
+   "unabhaengig": 3,
+   "trefferquote": 1.0,
+   "treffer_n": 1
   },
   "30": {
-   "n": 0,
-   "mae": null,
-   "bias": null,
-   "unabhaengig": 0,
-   "trefferquote": null,
-   "treffer_n": 0
+   "n": 1,
+   "mae": 7.13,
+   "bias": -7.13,
+   "unabhaengig": 1,
+   "trefferquote": 0.0,
+   "treffer_n": 1
   }
  },
  "seit_modell_11": {
   "3": {
-   "n": 0,
-   "mae": null,
-   "bias": null,
-   "unabhaengig": 0,
-   "trefferquote": null,
-   "treffer_n": 0
+   "n": 3,
+   "mae": 0.61,
+   "bias": -0.37,
+   "unabhaengig": 2,
+   "trefferquote": 0.333,
+   "treffer_n": 3
   },
   "7": {
-   "n": 0,
-   "mae": null,
-   "bias": null,
-   "unabhaengig": 0,
-   "trefferquote": null,
-   "treffer_n": 0
+   "n": 1,
+   "mae": 1.16,
+   "bias": 1.16,
+   "unabhaengig": 1,
+   "trefferquote": 1.0,
+   "treffer_n": 1
   },
   "14": {
-   "n": 0,
-   "mae": null,
-   "bias": null,
-   "unabhaengig": 0,
-   "trefferquote": null,
-   "treffer_n": 0
+   "n": 1,
+   "mae": 1.03,
+   "bias": -1.03,
+   "unabhaengig": 1,
+   "trefferquote": 1.0,
+   "treffer_n": 1
   },
   "30": {
-   "n": 0,
-   "mae": null,
-   "bias": null,
-   "unabhaengig": 0,
-   "trefferquote": null,
-   "treffer_n": 0
+   "n": 1,
+   "mae": 7.13,
+   "bias": -7.13,
+   "unabhaengig": 1,
+   "trefferquote": 0.0,
+   "treffer_n": 1
   }
  },
  "band": {
-  "trefferquote": null,
-  "n": 0,
+  "trefferquote": 0.5,
+  "n": 6,
   "soll": 0.8
  },
- "unabhaengig": 0,
+ "unabhaengig": 2,
  "noetig": 14,
  "naechste_pruefung": "2026-12-23",
  "verlauf": [
@@ -110,6 +110,14 @@
    "bias7": null,
    "trefferquote": null,
    "n": 0
+  },
+  {
+   "datum": "2026-12-13",
+   "mae3": 0.61,
+   "mae7": 1.16,
+   "bias7": 1.16,
+   "trefferquote": 0.5,
+   "n": 6
   }
  ]
 }
