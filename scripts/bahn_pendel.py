@@ -32,8 +32,22 @@ def zeit(s):
         return None
 
 
+def explizit(x, soll, ist):
+    ps = x.get("platform") or {}
+    pp = x.get("platformSchedule") or {}
+    tr = x.get("transport") or (x.get("journeyInfo") or {}).get("transportAtStart") or {}
+    ds = ((tr.get("direction") or {}).get("stopPlaces") or [{}])[0].get("evaNumber") or ((x.get("journeyInfo") or {}).get("destination") or {}).get("evaNumber")
+    return {"cancelled": bool(x.get("cancelled")), "soll": soll, "ist": ist, "gleis": ps.get("name"), "gleis_soll": pp.get("name"),
+            "linie": (tr.get("line") or {}).get("name") or tr.get("journeyDescription"), "ziel": ds,
+            "msgs": x.get("messages") or []}
+
+
 def auswerten(x):
     f = list(flat(x))
+    soll = zeit(x.get("timeSchedule")) if isinstance(x, dict) and x.get("timeSchedule") else None
+    ist = zeit(x.get("time")) if isinstance(x, dict) and x.get("time") else None
+    if soll or ist:
+        return explizit(x, soll, ist)
     soll = ist = None
     for p, v in f:
         if not (isinstance(v, str) and ISO.match(v)):
@@ -67,6 +81,34 @@ def auswerten(x):
             "gleis": gleis, "gleis_soll": gleis_soll, "linie": linie, "ziel": ziel}
 
 
+def namen(d):
+    m = {}
+    def walk(o):
+        if isinstance(o, dict):
+            if o.get("evaNumber") and isinstance(o.get("name"), str):
+                m[str(o["evaNumber"])] = o["name"]
+            for v in o.values():
+                walk(v)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v)
+    walk(d.get("stations")); walk(d.get("stopPlaces"))
+    return m
+
+
+def meldungen(d):
+    m = {}
+    src = d.get("messages")
+    items = src.items() if isinstance(src, dict) else enumerate(src or [])
+    for k, v in items:
+        if isinstance(v, dict):
+            i = v.get("id", k)
+            t = v.get("text") or v.get("title") or v.get("headline") or v.get("message")
+            if t:
+                m[str(i)] = str(t)[:160]
+    return m
+
+
 def main():
     cid, key = os.environ.get("DB_CLIENT_ID", "").strip(), os.environ.get("DB_API_KEY", "").strip()
     if not (cid and key):
@@ -87,15 +129,19 @@ def main():
             continue
         dep = d.get("departures") or []
         if probe is None and dep:
-            probe = {"keys": sorted(d.keys()), "beispiel": dep[:2]}
+            probe = {"keys": sorted(d.keys()), "beispiel": dep[:1]}
+            for k in ("stations", "stopPlaces", "messages", "meta"):
+                v = d.get(k)
+                probe[k] = (list(v.items())[:2] if isinstance(v, dict) else (v or [])[:2])
+        nm, mm = namen(d), meldungen(d)
         zeilen = []
         for x in dep:
             a = auswerten(x)
             t = a["soll"] or a["ist"]
             ver = round((a["ist"] - a["soll"]).total_seconds() / 60) if a["ist"] and a["soll"] else None
-            zeilen.append({"l": a["linie"], "z": a["ziel"], "soll": a["soll"].isoformat() if a["soll"] else None,
+            zeilen.append({"l": a["linie"], "z": nm.get(str(a["ziel"]), a["ziel"]), "soll": a["soll"].isoformat() if a["soll"] else None,
                            "ist": a["ist"].isoformat() if a["ist"] else None, "v": ver, "g": a["gleis"] or a["gleis_soll"],
-                           "aus": a["cancelled"], "_t": t.timestamp() if t else 9e12})
+                           "aus": a["cancelled"], "m": [mm[str(i)] for i in (a.get("msgs") or []) if str(i) in mm][:2], "_t": t.timestamp() if t else 9e12})
         zeilen.sort(key=lambda r: r["_t"])
         for r in zeilen:
             r.pop("_t")
