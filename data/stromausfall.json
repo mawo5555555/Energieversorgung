@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T03:36:24Z",
+ "stand": "2026-12-13T04:08:41Z",
  "quellen": [
   {
    "id": "ukpn",
@@ -7,8 +7,8 @@
    "land": "GB",
    "link": "https://ukpowernetworks.opendatasoft.com/explore/dataset/ukpn-live-faults/",
    "ok": true,
-   "n": 18,
-   "ms": 926
+   "n": 19,
+   "ms": 574
   },
   {
    "id": "npg",
@@ -16,8 +16,8 @@
    "land": "GB",
    "link": "https://northernpowergrid.opendatasoft.com/explore/dataset/live-power-cuts-data/",
    "ok": true,
-   "n": 43,
-   "ms": 873
+   "n": 38,
+   "ms": 471
   },
   {
    "id": "nged",
@@ -26,7 +26,7 @@
    "link": "https://connecteddata.nationalgrid.co.uk/dataset/live-power-cuts",
    "ok": true,
    "n": 7,
-   "ms": 507
+   "ms": 266
   },
   {
    "id": "last_ec",
@@ -35,7 +35,7 @@
    "link": "https://www.energy-charts.info",
    "ok": true,
    "n": 29,
-   "ms": 236416
+   "ms": 252425
   },
   {
    "id": "last_gb",
@@ -44,7 +44,7 @@
    "link": "https://bmrs.elexon.co.uk",
    "ok": true,
    "n": 1,
-   "ms": 786
+   "ms": 490
   },
   {
    "id": "last_es",
@@ -53,7 +53,7 @@
    "link": "https://www.ree.es/es/datos",
    "ok": true,
    "n": 1,
-   "ms": 1483
+   "ms": 1547
   },
   {
    "id": "statnett",
@@ -62,7 +62,7 @@
    "link": "https://driftsdata.statnett.no",
    "ok": true,
    "n": 7,
-   "ms": 1644
+   "ms": 912
   },
   {
    "id": "frequenz",
@@ -71,7 +71,7 @@
    "link": "https://data.elexon.co.uk",
    "ok": true,
    "n": 2,
-   "ms": 2079
+   "ms": 1103
   },
   {
    "id": "nina",
@@ -80,7 +80,7 @@
    "link": "https://warnung.bund.de",
    "ok": true,
    "n": 0,
-   "ms": 2370
+   "ms": 1290
   },
   {
    "id": "krisinfo",
@@ -89,7 +89,7 @@
    "link": "https://www.krisinformation.se",
    "ok": true,
    "n": 0,
-   "ms": 891
+   "ms": 593
   },
   {
    "id": "mastodon",
@@ -98,7 +98,7 @@
    "link": "https://mastodon.social",
    "ok": true,
    "n": 6,
-   "ms": 10646
+   "ms": 11088
   },
   {
    "id": "news",
@@ -106,9 +106,8 @@
    "land": "EU",
    "link": "https://news.google.com",
    "ok": true,
-   "n": 179,
-   "ms": 37255,
-   "hinweis": "2 Länder ohne Antwort"
+   "n": 190,
+   "ms": 33630
   },
   {
    "id": "gdacs",
@@ -117,7 +116,7 @@
    "link": "https://www.gdacs.org",
    "ok": true,
    "n": 1,
-   "ms": 1797
+   "ms": 1464
   },
   {
    "id": "ems",
@@ -126,7 +125,7 @@
    "link": "https://mapping.emergency.copernicus.eu",
    "ok": true,
    "n": 0,
-   "ms": 822
+   "ms": 558
   },
   {
    "id": "ioda",
@@ -135,20 +134,20 @@
    "link": "https://ioda.inetintel.cc.gatech.edu",
    "ok": true,
    "n": 2,
-   "ms": 5015
+   "ms": 3550
   }
  ],
  "punkte": [
   {
    "q": "npg",
    "l": "GB",
-   "la": 53.3791,
-   "lo": -1.4852,
+   "la": 53.3754,
+   "lo": -1.4877,
    "k": 160,
    "s": "2026-12-13T02:08Z",
    "e": "2026-12-13T05:32Z",
    "g": 0,
-   "o": "S3 7BR",
+   "o": "S10 2BT",
    "t": "Localised Fault Unknown P2",
    "r": "INCD-848119-A"
   },
@@ -194,19 +193,6 @@
   {
    "q": "npg",
    "l": "GB",
-   "la": 53.9782,
-   "lo": -1.0593,
-   "k": 67,
-   "s": "2026-12-12T22:24Z",
-   "e": "2026-12-13T06:30Z",
-   "g": 0,
-   "o": "YO31 9AW",
-   "t": "Localised Fault LV Restoration",
-   "r": "INCD-848104-A"
-  },
-  {
-   "q": "npg",
-   "l": "GB",
    "la": 54.1131,
    "lo": -0.1374,
    "k": 53,
@@ -215,19 +201,6 @@
    "o": "YO15 1AB",
    "t": "Large Area Fault O/H HV Mains Repair",
    "r": "INCD-836650-A"
-  },
-  {
-   "q": "ukpn",
-   "l": "GB",
-   "la": 51.5742,
-   "lo": 0.5523,
-   "k": 35,
-   "s": "2026-12-12T17:24Z",
-   "e": "2026-12-13T05:00Z",
-   "g": 0,
-   "o": "SS7 4",
-   "t": "A fault has occurred on an underground electricity cable affecting the local area, we may have to dig up the road to carry out repairs.",
-   "r": "INCD-653720-Z"
   },
   {
    "q": "ukpn",
@@ -241,19 +214,6 @@
    "o": "HA0 4",
    "t": "A fault has occurred on a piece of our electrical equipment which controls the power to your home.",
    "r": "INCD-653758-Z"
-  },
-  {
-   "q": "npg",
-   "l": "GB",
-   "la": 53.6586,
-   "lo": -1.8426,
-   "k": 13,
-   "s": "2026-12-12T20:29Z",
-   "e": "2026-12-13T05:00Z",
-   "g": 0,
-   "o": "HD3 3TU",
-   "t": "Localised Fault U/G LV Mains Repair (Other)",
-   "r": "INCD-848098-A"
   },
   {
    "q": "ukpn",
@@ -278,6 +238,19 @@
    "o": "CO1 2",
    "t": "A fault has occurred on an underground electricity cable affecting the local area, we may have to dig up the road to carry out repairs.",
    "r": "INCD-653731-Z"
+  },
+  {
+   "q": "ukpn",
+   "l": "GB",
+   "la": 51.5742,
+   "lo": 0.5523,
+   "k": 3,
+   "s": "2026-12-12T17:24Z",
+   "e": "2026-12-13T05:00Z",
+   "g": 0,
+   "o": "SS7 4",
+   "t": "A fault has occurred on an underground electricity cable affecting the local area, we may have to dig up the road to carry out repairs.",
+   "r": "INCD-653720-Z"
   },
   {
    "q": "nged",
@@ -367,6 +340,19 @@
    "r": "INCD-653678-Z"
   },
   {
+   "q": "npg",
+   "l": "GB",
+   "la": 53.6591,
+   "lo": -1.8422,
+   "k": 1,
+   "s": "2026-12-12T20:29Z",
+   "e": "2026-12-13T04:30Z",
+   "g": 0,
+   "o": "HD3 3GT",
+   "t": "Localised Fault U/G LV Mains Repair (Other)",
+   "r": "INCD-848098-A"
+  },
+  {
    "q": "ukpn",
    "l": "GB",
    "la": 50.9652,
@@ -394,37 +380,13 @@
   {
    "q": "ukpn",
    "l": "GB",
-   "la": 51.4245,
-   "lo": -0.0957,
-   "k": 0,
-   "s": "2026-12-13T03:06Z",
-   "e": "2026-12-13T07:00Z",
-   "g": 0,
-   "o": "SE27 9",
-   "t": "A fault has occurred on a piece of our electrical equipment which controls the power to your home.",
-   "r": "INCD-422420-J"
-  },
-  {
-   "q": "ukpn",
-   "l": "GB",
-   "la": 50.9571,
-   "lo": 0.1184,
+   "la": 51.4872,
+   "lo": -0.1579,
    "k": 0,
    "s": "1-01-01T00:00Z",
    "g": 0,
-   "o": "TN22 4 +1",
-   "r": "MULT-2397cc21-a0c8-4615-a06a-75ffe4a48975"
-  },
-  {
-   "q": "ukpn",
-   "l": "GB",
-   "la": 52.0478,
-   "lo": 0.7819,
-   "k": 0,
-   "s": "1-01-01T00:00Z",
-   "g": 0,
-   "o": "CO10 0",
-   "r": "MULT-1bfe5b3f-73a7-4945-95ee-27315faed2bb"
+   "o": "SW3 4",
+   "r": "MULT-ab021202-6b84-4ba4-be82-6eab1bd88229"
   },
   {
    "q": "ukpn",
@@ -453,13 +415,26 @@
   {
    "q": "ukpn",
    "l": "GB",
-   "la": 51.4872,
-   "lo": -0.1579,
+   "la": 51.4245,
+   "lo": -0.0957,
+   "k": 0,
+   "s": "2026-12-13T03:06Z",
+   "e": "2026-12-13T07:00Z",
+   "g": 0,
+   "o": "SE27 9",
+   "t": "A fault has occurred on a piece of our electrical equipment which controls the power to your home.",
+   "r": "INCD-422420-J"
+  },
+  {
+   "q": "ukpn",
+   "l": "GB",
+   "la": 50.9571,
+   "lo": 0.1184,
    "k": 0,
    "s": "1-01-01T00:00Z",
    "g": 0,
-   "o": "SW3 4",
-   "r": "MULT-ae837160-5013-4d8f-a147-9acb34d64179"
+   "o": "TN22 4 +1",
+   "r": "MULT-b032b1e5-e5e1-4366-b911-357a08160120"
   },
   {
    "q": "ukpn",
@@ -472,6 +447,18 @@
    "o": "TN5 7",
    "t": "A problem on the electricity network is causing power to go on and off in the area.",
    "r": "INCD-106981-V"
+  },
+  {
+   "q": "ukpn",
+   "l": "GB",
+   "la": 52.4307,
+   "lo": 0.1812,
+   "k": 0,
+   "s": "2026-12-12T20:14Z",
+   "g": 0,
+   "o": "CB6 2",
+   "t": "A fault has occurred on an underground electricity cable affecting the local area, we may have to dig up the road to carry out repairs.",
+   "r": "INCD-653738-Z"
   },
   {
    "q": "ukpn",
@@ -489,24 +476,35 @@
   {
    "q": "ukpn",
    "l": "GB",
+   "la": 52.0478,
+   "lo": 0.7819,
+   "k": 0,
+   "s": "1-01-01T00:00Z",
+   "g": 0,
+   "o": "CO10 0",
+   "r": "MULT-d349700b-9c31-4b09-bc61-ddf327efdd56"
+  },
+  {
+   "q": "ukpn",
+   "l": "GB",
    "la": 52.7262,
    "lo": 1.6527,
    "k": 0,
    "s": "1-01-01T00:00Z",
    "g": 0,
    "o": "NR29 4",
-   "r": "MULT-086256d3-4d9f-463f-b88e-063532ae6121"
+   "r": "MULT-28413f0a-86a5-4ae8-bf8c-76f9e02a5e56"
   },
   {
    "q": "npg",
    "l": "GB",
-   "la": 54.9843,
-   "lo": -1.4307,
+   "la": 54.9852,
+   "lo": -1.4304,
    "k": 28,
    "s": "2026-12-13T09:30Z",
    "e": "2026-12-13T13:30Z",
    "g": 1,
-   "o": "NE33 4BT",
+   "o": "NE33 4BU",
    "t": "Planned Work on System 1",
    "r": "PPCR81747"
   },
@@ -691,12 +689,12 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 56726,
-    "ueblich": 58062,
-    "abw": -2.3,
-    "zeit": "2026-12-13T00:30Z",
+    "mw": 54366,
+    "ueblich": 56060,
+    "abw": -3.0,
+    "zeit": "2026-12-13T01:30Z",
     "trend": -2.0,
-    "sprung": -0.3,
+    "sprung": -1.0,
     "rauschen": 2.4,
     "q": "ec"
    },
@@ -745,18 +743,18 @@
   "NL": {
    "stufe": 2,
    "kunden": 0,
-   "news": 79,
+   "news": 78,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 14302,
-    "ueblich": 13683,
+    "mw": 13661,
+    "ueblich": 13073,
     "abw": 4.5,
-    "zeit": "2026-12-13T00:15Z",
-    "trend": 1.8,
-    "sprung": 2.7,
-    "rauschen": 6.1,
+    "zeit": "2026-12-13T01:45Z",
+    "trend": 0.9,
+    "sprung": 3.6,
+    "rauschen": 5.9,
     "q": "ec"
    },
    "social": 1,
@@ -777,16 +775,16 @@
      "s": "De Telegraaf"
     },
     {
+     "t": "Stroomstoring op Nieuwlandsedijk in Lage Zwaluwe op dit moment - BN DeStem",
+     "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOenVrekJZd0N0OGRXb2ZacmlVOExWWjhvQmhKa0U1a0sxeU5EVnBnclpLYVY1Vlp3d00yQnlic0FldnBUMDNscTdPbVpYVkdDMC1ZanlVa3BvZ21UYUtNSmhweWxyRmhVZTMxZVJIdUtScEIwZjhubXZsUkZUMVpRU1RwZm9uSUxKaHVzUWwyX1g3dEhtdVgyOHBiWmtfZFlneExLUTQxSGlzQQ?oc=5",
+     "z": "2026-12-13T01:53Z",
+     "s": "BN DeStem"
+    },
+    {
      "t": "Stroomstoring op Nieuwlandsedijk in Lage Zwaluwe op dit moment - AD.nl",
      "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQ3lQeXF3Yk9UQkFKajAzU3lLWDF4TWcyaHNtajE3ZEpOaW5CTHNiYTVfakI4bzhRamV4OWpjZFlSX0ZlSDJfWG5PRWZadkViNFgyLTctcVpIM1VZS0pUX3Jtd1I4aFZmNXdpbjZUdDhOQzNQS0RoUVZJSW4yVWFHWVhNeGpiSkxEeTFjZ2dUNnZJd2xoVWE0VGVWdDNUbjRTQ1E?oc=5",
      "z": "2026-12-13T01:53Z",
      "s": "AD.nl"
-    },
-    {
-     "t": "Stroomstoring treft tientallen straten in Aldeboarn, Haskerdijken en Terband - Groot Heerenveen",
-     "u": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQOHRUVy1xT3FHUWhPSlQydU9UNE16Q1N1VF9XTUNzQ0o5X0gzSGZYVzNpQXVMNk1OMENUZ3lERWxnVG5oaWVXTDFuUDJMbGJJQUdNUk9NUHVHVWdsRFFISXB1ZTJsN3J0NnlNMTFHQk01T0JxT2xzNUVteUFjdE1EejUtdmdWSUc5VnFTY2pjZ2QxRzFaMmgyWWljakJma3h6WkV0OHdNYUlybHZKWXJmT2NxZ3RmbDhzMVVZdDlyOW1Ya0s2WkdvVQ?oc=5",
-     "z": "2026-12-12T22:52Z",
-     "s": "Groot Heerenveen"
     },
     {
      "t": "Stroomstoring in Raalte en omgeving na ruim 41 uur voorbij https:// desnips.nl/191f4c2-stroomstori ng-enexis/ # Raalte # Stroomstoring # Enexis",
@@ -813,19 +811,19 @@
   },
   "GB": {
    "stufe": 1,
-   "kunden": 648,
+   "kunden": 537,
    "news": 1,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 23333,
-    "ueblich": 25429,
-    "abw": -8.2,
-    "zeit": "2026-12-13T03:00Z",
-    "trend": 2.2,
-    "sprung": -10.4,
-    "rauschen": 8.0,
+    "mw": 22710,
+    "ueblich": 24607,
+    "abw": -7.7,
+    "zeit": "2026-12-13T03:30Z",
+    "trend": 2.1,
+    "sprung": -9.8,
+    "rauschen": 7.9,
     "q": "elexon"
    },
    "social": 2,
@@ -862,13 +860,13 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 4116,
-    "ueblich": 4163,
-    "abw": -1.1,
-    "zeit": "2026-12-13T00:00Z",
-    "trend": -0.0,
-    "sprung": -1.1,
-    "rauschen": 5.4,
+    "mw": 4017,
+    "ueblich": 4051,
+    "abw": -0.8,
+    "zeit": "2026-12-13T01:00Z",
+    "trend": -0.1,
+    "sprung": -0.7,
+    "rauschen": 5.3,
     "q": "ec"
    },
    "name": "Irland",
@@ -885,10 +883,10 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 23113,
-    "ueblich": 22906,
-    "abw": 0.9,
-    "zeit": "2026-12-13T04:30Z",
+    "mw": 22900,
+    "ueblich": 22941,
+    "abw": -0.2,
+    "zeit": "2026-12-13T05:05Z",
     "q": "ree",
     "basis": "Vorhersage REE"
    },
@@ -913,26 +911,39 @@
    "punkte": 0
   },
   "PT": {
-   "stufe": 0,
+   "stufe": 1,
    "kunden": 0,
-   "news": null,
+   "news": 2,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 7913,
-    "ueblich": 7538,
-    "abw": 5.0,
-    "zeit": "2026-12-12T22:00Z",
-    "trend": 4.1,
-    "sprung": 0.9,
-    "rauschen": 1.8,
+    "mw": 7380,
+    "ueblich": 7102,
+    "abw": 3.9,
+    "zeit": "2026-12-12T23:00Z",
+    "trend": 4.0,
+    "sprung": -0.1,
+    "rauschen": 2.0,
     "q": "ec"
    },
    "name": "Portugal",
    "la": 39.6,
    "lo": -8.0,
-   "top": [],
+   "top": [
+    {
+     "t": "Portugal é um país \"apetecível\": especialistas admitem possibilidade de novo apagão e portugueses devem estar preparados para crises de longa duração - Postal do Algarve",
+     "u": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPUUx1U2VpckNrdnA5bXMzU2FXdkE2WEZKMEtwM01NUFZrcWdkVlF6aF84czJkTGg5dFA2QUtTajNqbUxjTGJUbEdQdmRuM3FrNm11YlNGRG13V1hPSjRnNFQ0VzVjZEE2SkJlUUtWZjhKVjVtNjRmZ2RFVGR6YUNsZElQQ015a1VkckF1VlV0VjhRWks4TWFDeS00NlF6clBTRFJabUNxWnBxX2d3cURsN0lZRlNlQ2VRTV9hM1RLcDVSeXFKVDkwZER6U2FmRS1mTzNOMFplUkJ5Y3VBNlcwMnkzYk9WM09HdTZjUm1VVEdfb2ZlbDBvTkdIREVBN0RlakVkUg?oc=5",
+     "z": "2026-12-12T22:36Z",
+     "s": "Postal do Algarve"
+    },
+    {
+     "t": "Outro apagão à vista? A IA pode ter planos para isso! - Leak.pt",
+     "u": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5tcjE0bUFHSDhCX214SE5FYlNEdkhSTGhVWGh2aEIwMHowU19Ra0ZfLVZPU1RSQm1jTTBZZWFteDNFOTB6QkxQZEFLclJNT0xKbVRXMDRIa1JLQVVxMi1tRzFPdC1UOTM0YmF1T3JzUFNrMjJ2TEphVmZGSzg?oc=5",
+     "z": "2026-12-12T17:05Z",
+     "s": "Leak.pt"
+    }
+   ],
    "punkte": 0
   },
   "IT": {
@@ -943,14 +954,13 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 21478,
-    "ueblich": 25159,
-    "abw": -14.6,
-    "zeit": "2026-12-13T00:15Z",
-    "unsicher": 1,
-    "trend": -1.7,
-    "sprung": -12.9,
-    "rauschen": 1.4,
+    "mw": 23803,
+    "ueblich": 23369,
+    "abw": 1.9,
+    "zeit": "2026-12-13T02:00Z",
+    "trend": -1.4,
+    "sprung": 3.3,
+    "rauschen": 9.7,
     "q": "ec"
    },
    "name": "Italien",
@@ -967,9 +977,9 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 5466,
+    "mw": 5475,
     "q": "statnett",
-    "zeit": "2026-12-13T03:36Z",
+    "zeit": "2026-12-13T04:08Z",
     "hinweis": "Vergleich ab 2 Tagen Verlauf"
    },
    "name": "Dänemark",
@@ -986,13 +996,13 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 19606,
-    "ueblich": 16338,
-    "abw": 20.0,
-    "zeit": "2026-12-13T00:30Z",
-    "trend": 11.6,
-    "sprung": 8.4,
-    "rauschen": 2.5,
+    "mw": 19420,
+    "ueblich": 16191,
+    "abw": 19.9,
+    "zeit": "2026-12-13T01:30Z",
+    "trend": 11.7,
+    "sprung": 8.2,
+    "rauschen": 2.8,
     "q": "ec"
    },
    "name": "Norwegen",
@@ -1011,7 +1021,7 @@
   "SE": {
    "stufe": 1,
    "kunden": 0,
-   "news": 4,
+   "news": 3,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
@@ -1042,16 +1052,10 @@
      "s": "Mitt i Stockholm"
     },
     {
-     "t": "Strömavbrott på Djurgården – Skansen stänger - TV4 Nyheterna",
-     "u": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPYWtuZFV3ZDFRY3hYYUZ4VHJjQ1JDa09vOVlJM3BPVmZFTWJ4R0J5dGRSZDRXZGRCZl80Tl9PeE9yOExid3pDZzhaa3JLMHJlMS1CNFkyLWduX3RoS0lfVXVseUd6eTFOcGtLNk9tbE5tTjIwcVk5QkliQkw3ZlVoM0s3dkpZeGdyVFEzNG5Waw?oc=5",
-     "z": "2026-12-12T09:56Z",
-     "s": "TV4 Nyheterna"
-    },
-    {
-     "t": "Strömavbrott på Stockholms centralstation - TV4 Nyheterna",
-     "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPTXNVUVJMUkQyOXBoM2ZlRkhMZE1zU1B4M2hlZTlTc283QWRJcm1XZDh2VlVKaGgwNTZjMVVHV2RKRHAzVklua194NXhHRW1xQUVUenZ6UlkwbTRGTjAxRVp2Q1R1aFdLd3dNcjJ3dGx2bEdaTC1QSmpEX3pNVkFId0VERDBfa1NVTVlhempueURMUUpu?oc=5",
-     "z": "2026-12-12T09:44Z",
-     "s": "TV4 Nyheterna"
+     "t": "Åskoväder gav strömavbrott - ENERGInyheter.se",
+     "u": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNejkzS3JZR2dJU0JiWThFeG9lQWdZRElGVEZXWGtwNXdJSnBNcERXLUFtanp2aXlWRzllblJQQWVVcXhUMEg0a2h5bXBpcDhlXzNtWWc4dUdVNkQxVEVtYXFabTBGaU1QZXZFRWRwREpOWmNBMEJHTmpKckc3ajcxM21xaXhacE5nWFpwMklfZzVaa2NrUGxhdHRuNEpTempMUTc3Si1wb0dxdGJoUlE0d3ltUllDM25VckJRdmJjOXpLRzFhZDdBeC1Tb0E0ZFYtYWJqTXRtZE5kOTA?oc=5",
+     "z": "2026-12-12T14:38Z",
+     "s": "ENERGInyheter.se"
     }
    ],
    "punkte": 0
@@ -1064,13 +1068,13 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 11696,
-    "ueblich": 10926,
-    "abw": 7.0,
-    "zeit": "2026-12-13T00:30Z",
-    "trend": 6.1,
-    "sprung": 0.9,
-    "rauschen": 1.7,
+    "mw": 11582,
+    "ueblich": 10802,
+    "abw": 7.2,
+    "zeit": "2026-12-13T01:30Z",
+    "trend": 6.2,
+    "sprung": 1.0,
+    "rauschen": 1.5,
     "q": "ec"
    },
    "name": "Finnland",
@@ -1087,13 +1091,13 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 1004,
-    "ueblich": 938,
-    "abw": 7.0,
-    "zeit": "2026-12-13T00:30Z",
+    "mw": 977,
+    "ueblich": 892,
+    "abw": 9.6,
+    "zeit": "2026-12-13T01:30Z",
     "trend": 9.3,
-    "sprung": -2.3,
-    "rauschen": 4.6,
+    "sprung": 0.3,
+    "rauschen": 5.1,
     "q": "ec"
    },
    "name": "Estland",
@@ -1110,13 +1114,13 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 893,
-    "ueblich": 859,
-    "abw": 4.0,
-    "zeit": "2026-12-12T22:00Z",
+    "mw": 817,
+    "ueblich": 747,
+    "abw": 9.3,
+    "zeit": "2026-12-13T00:00Z",
     "trend": 3.0,
-    "sprung": 1.0,
-    "rauschen": 4.9,
+    "sprung": 6.3,
+    "rauschen": 4.7,
     "q": "ec"
    },
    "name": "Lettland",
@@ -1133,13 +1137,13 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 1408,
-    "ueblich": 1342,
-    "abw": 5.0,
-    "zeit": "2026-12-13T00:30Z",
-    "trend": 3.0,
-    "sprung": 2.0,
-    "rauschen": 1.3,
+    "mw": 1409,
+    "ueblich": 1317,
+    "abw": 7.0,
+    "zeit": "2026-12-13T02:00Z",
+    "trend": 3.2,
+    "sprung": 3.8,
+    "rauschen": 1.2,
     "q": "ec"
    },
    "name": "Litauen",
@@ -1156,13 +1160,13 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 16785,
-    "ueblich": 16925,
-    "abw": -0.8,
-    "zeit": "2026-12-12T23:45Z",
-    "trend": 1.3,
-    "sprung": -2.1,
-    "rauschen": 1.2,
+    "mw": 15961,
+    "ueblich": 16016,
+    "abw": -0.3,
+    "zeit": "2026-12-13T01:30Z",
+    "trend": 1.4,
+    "sprung": -1.7,
+    "rauschen": 1.1,
     "q": "ec"
    },
    "name": "Polen",
@@ -1186,12 +1190,12 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 6439,
-    "ueblich": 7036,
-    "abw": -8.5,
-    "zeit": "2026-12-13T00:45Z",
+    "mw": 6516,
+    "ueblich": 7081,
+    "abw": -8.0,
+    "zeit": "2026-12-13T02:15Z",
     "trend": -5.0,
-    "sprung": -3.5,
+    "sprung": -3.0,
     "rauschen": 1.3,
     "q": "ec"
    },
@@ -1209,12 +1213,12 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 3367,
-    "ueblich": 3429,
-    "abw": -1.8,
-    "zeit": "2026-12-12T22:00Z",
-    "trend": -3.2,
-    "sprung": 1.4,
+    "mw": 3068,
+    "ueblich": 3153,
+    "abw": -2.7,
+    "zeit": "2026-12-13T00:00Z",
+    "trend": -2.8,
+    "sprung": 0.1,
     "rauschen": 1.3,
     "q": "ec"
    },
@@ -1232,13 +1236,13 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 5171,
-    "ueblich": 5417,
-    "abw": -4.5,
-    "zeit": "2026-12-13T00:30Z",
-    "trend": -6.8,
-    "sprung": 2.3,
-    "rauschen": 6.2,
+    "mw": 5095,
+    "ueblich": 5360,
+    "abw": -4.9,
+    "zeit": "2026-12-13T02:00Z",
+    "trend": -6.2,
+    "sprung": 1.3,
+    "rauschen": 6.3,
     "q": "ec"
    },
    "name": "Ungarn",
@@ -1274,13 +1278,13 @@
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 1707,
-    "ueblich": 1675,
-    "abw": 1.9,
-    "zeit": "2026-12-12T23:00Z",
-    "trend": -2.1,
-    "sprung": 4.0,
-    "rauschen": 8.9,
+    "mw": 1651,
+    "ueblich": 1563,
+    "abw": 5.7,
+    "zeit": "2026-12-13T01:00Z",
+    "trend": -0.9,
+    "sprung": 6.6,
+    "rauschen": 8.6,
     "q": "ec"
    },
    "name": "Slowenien",
@@ -1338,17 +1342,17 @@
   "RS": {
    "stufe": 2,
    "kunden": 0,
-   "news": 18,
+   "news": 17,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 5041,
-    "ueblich": 5550,
-    "abw": -9.2,
-    "zeit": "2026-12-12T20:00Z",
-    "trend": -10.5,
-    "sprung": 1.3,
+    "mw": 4864,
+    "ueblich": 5316,
+    "abw": -8.5,
+    "zeit": "2026-12-12T23:00Z",
+    "trend": -10.3,
+    "sprung": 1.8,
     "rauschen": 2.6,
     "q": "ec"
    },
@@ -1440,17 +1444,17 @@
   "GR": {
    "stufe": 1,
    "kunden": 0,
-   "news": 5,
+   "news": 4,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 5627,
-    "ueblich": 5777,
-    "abw": -2.6,
-    "zeit": "2026-12-12T23:00Z",
+    "mw": 5057,
+    "ueblich": 5122,
+    "abw": -1.3,
+    "zeit": "2026-12-13T01:00Z",
     "trend": -3.0,
-    "sprung": 0.4,
+    "sprung": 1.7,
     "rauschen": 5.3,
     "q": "ec"
    },
@@ -1471,16 +1475,16 @@
      "s": "Messinia Live"
     },
     {
-     "t": "Μπλακ άουτ σε διάφορα σημεία της Καλαμάτας – Στο σκοτάδι και το κέντρο - εφημεριδα θαρρος",
-     "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQSmFUUHNDM3FiYWphRWxCRjN3Tlg4bElkaGZUbGR3OFMyTGVOVVVfRzVwWlRHYU5lbzNmSFV3ZUNISmhIQXdZcUQ5Tlgza0REMzFyT2ZyUjgzM2xhdVRORzVpZkNTYkxoTk8tTFJIVXNrTnZwcF8ybVp4a1VqbGpSZWs1dkJhdHMzVUFIazJVckM2WnNfMjRKUVdLQzF2cVNvNElKMWp3?oc=5",
-     "z": "2026-12-12T20:03Z",
-     "s": "εφημεριδα θαρρος"
-    },
-    {
      "t": "Σφοδρό τροχαίο στον κόμβο του ΟΣΕ στα Τρίκαλα – Κυκλοφοριακό μπλακ άουτ στην πόλη - onlarissa.gr",
      "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOUFQ1SmljX3BleEQ4VDkwNTg0NG5BY2ROOHJaVGdMWHRnS0tCcXlVLUJsQW90ZHFYMUFEUmM3UlVPRzdrR3pXVXgxZV85TzlOc1R3eFU2U3Q3V1dOS3pubGJEeF9oUHBSNHNabXVhUXVqNjcyMGozdGhPUXVUWGlWbGZ2Q0xVOEhUb3g4Q3B4Rnk4ZUpOdFhUcVNPblFkb1o5c1l2RTJyRTkzN3M5TktOSFJON0VYaXc?oc=5",
      "z": "2026-12-12T15:25Z",
      "s": "onlarissa.gr"
+    },
+    {
+     "t": "Λαμία: Κουνάβι δημιούργησε μπλακ άουτ στη μισή πόλη - Kynigesia",
+     "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVGVuMlFac0hkQm5OektQN3Z0TXNUamd2cEsyOTM3N1RFZ3VoQmZuY2I0MWNnaGhmNE9OU29VSVZQY1JSU2diS0ZkWXp0T0NsOVlMaVlhX2J4aFBpY2hBZ2RxZTBuZFdvY3NINi11Ny1MVjdsUzdPWDZ0N2RVVVNxT2syc1BnYmRJaEVyT1ppanVtczZq?oc=5",
+     "z": "2026-12-12T11:07Z",
+     "s": "Kynigesia"
     }
    ],
    "punkte": 0
@@ -1534,26 +1538,32 @@
    "punkte": 0
   },
   "RO": {
-   "stufe": 0,
+   "stufe": 1,
    "kunden": 0,
-   "news": 1,
+   "news": 2,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
    "last": {
-    "mw": 5817,
-    "ueblich": 6081,
-    "abw": -4.3,
-    "zeit": "2026-12-13T00:45Z",
+    "mw": 5880,
+    "ueblich": 5847,
+    "abw": 0.6,
+    "zeit": "2026-12-13T02:15Z",
     "trend": -4.3,
-    "sprung": 0.0,
-    "rauschen": 3.1,
+    "sprung": 4.9,
+    "rauschen": 3.2,
     "q": "ec"
    },
    "name": "Rumänien",
    "la": 45.9,
    "lo": 24.9,
    "top": [
+    {
+     "t": "Avarie de amploare la rețeaua electrică din Sibiu. Peste 70 de străzi și piețe au rămas fără curent în timpul nopții - Sibiu Independent",
+     "u": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxOR0s2NWVieEJXZmFWeEx5Wk1YNU11ZllEWnJkemhCcnFCcUJWaEhMS3ItbU5sUGoxLVg5UXdDZWN3YjVBMFY5bWRUWnVNanIwU3hyOWRLSXYtTzdUMkRoWWZmVWU1TnBkU2VZT0VSVUIya3FIZmNVUjlvRThlQzFYWC00dlJYamF6VVlqX3J1N1VtdHowMmpRY1lLcjkzSTZZS2RTX1lsSFVvS3lzT2gxbnBKSFdvWjMtTF9fQUVOLWFESTd6WnlId21xTnVvTTZuWjdHZTVsZ2NaNGx6cmx3M0dfMGh2dVVQdkJn?oc=5",
+     "z": "2026-12-13T04:08Z",
+     "s": "Sibiu Independent"
+    },
     {
      "t": "Rămâi fără curent sau căldură în weekend? Pe cine suni - Ziarul Argesul",
      "u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNMGczbDUzM3pWNGNkWUlpSkJqckF4Z1E4eEV2TjBlUC1YV0oxcHBHeGEyQnZVQXI3d3otdkFQRVZ6aW5aNlVONnlWWmluaWZhYkxMR3o3REpHdXEtUDFoRW1EM3RtMUFOWmlwTVBnU0VHZEtJNldQc0h6anFTWFBjQXFOS2FBRzM5TE9pNjVnd19fQQ?oc=5",
@@ -1582,7 +1592,7 @@
    "kunden": 0,
    "news": 16,
    "basis": null,
-   "ioda": 1743,
+   "ioda": 1779,
    "warnungen": 0,
    "last": null,
    "name": "Ukraine",
@@ -1590,10 +1600,10 @@
    "lo": 31.4,
    "top": [
     {
-     "t": "Відключення світла 13 грудня: як діятимуть графіки - Комерсант Український",
-     "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPaU0xcWw0dkt1VGYzcUlXYUFmUkI0U2diNDU3eE1lVTF6RVl2WEgxb2pYcUZCN2o0R2JBWWllSjBrQXpRSU5xaEhzdGlQUTVad0dhMDJjV2pUSEdwWTdJbURHeURLbWlGRUhZTGU0ZHNfNU4tSWVNNVllcDNfaC0xR0Vn?oc=5",
-     "z": "2026-12-13T00:28Z",
-     "s": "Комерсант Український"
+     "t": "Неділя в темряві: як діятимуть графіки відключення світла для вінничан - News.vn.ua",
+     "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxOX3FseUpjVmo0SF9EeDRycVNNSUZLVlBaOVIwWkNPLWVidGtZVmJtZVpjV3hpd3IyUWJySFdUUjFJR2RSM21qVXYybERhVUhIZHBjNEhKbnVRSFUwSlhTQzZiQ1BSMUtJR0drVVBLQ1ZObWR6cktkZjdhRE1QS2ZTeXlsZ2dMYmVuLWdCeEZGZkktcGs0ajRSd0V2U21GUQ?oc=5",
+     "z": "2026-12-13T04:00Z",
+     "s": "News.vn.ua"
     },
     {
      "t": "Неділя в темряві: які графіки відключення світла діятимуть 13 грудня в Києві та регіонах - ТСН",
@@ -1608,10 +1618,10 @@
      "s": "Всім - Новини Хмельницького"
     },
     {
-     "t": "В Івано-Франківську люди застрягли на колесі огляду через відключення світла (відео) - ФОКУС",
-     "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPb1JZb3ZlX2l5YjJFZEY0Z3Q5T053UEVWZ1FWUk44bW1UbnhuaVM2Q1ptSVhXZFVjeVFkUVVmU00wNF9SY0JfNF9odDRrVjFuUFhyOHJXWmxzcG10d0xqYUc1OW9Ma1owd2h3SGRIeUdhRGhNRkZyZHdhcEkzckVIaEtxZDJQYllHcFRfbkRfTjlaenZtUHZSZlM4Ull3b2tJZkdjci1qcl9pam5NTy1B0gG0AUFVX3lxTE9vWDF4THNkUk9JaWlIdzhfc2dsWEVPTjJqeFllUlllSkhUd1VuMm5tVEJLOXRRVGk0elNhVnFDRXRDejBUQTZOQVBFQVZCUG9tU29NSFJjOG82ZGxRUDBQbjk2Q0h6RW1nWXJKcTNOLWNqSVF1M1VJQWFaT1JaT250Wjh3Y2N0VEo2RHpkdGp0QUo1TnVWZEU1bjlXbEJ2ZGxMOEdmRFlMUXJKaEdUMldpWHdETg?oc=5",
-     "z": "2026-12-12T20:59Z",
-     "s": "ФОКУС"
+     "t": "Люди застрягли на колесі огляду через відключення світла у Франківську (відео) - ТСН",
+     "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbGtsOVlDd2VXb1ZOMExDRGpQQzRKUHRKTWxQYU84T1I1NDJvV0dtYzE3MnZpLTlWTkVuLWlZc3libVpkQ09pcGxMRC11bEJsWTJpc3F4WUIxdnBHM3Z2TGw5Z3dFOG1aUHIwYlZIM3BTWVhlcUVPbGR6d0hsYkdaWGVPXzk4MzNtd1pkT29HX2hfS0Q4WDZBVTlaaWlPUzBhT1ZrNThUTGkzZnNLN083OV9aTjY0LXUza0xB?oc=5",
+     "z": "2026-12-12T20:48Z",
+     "s": "ТСН"
     }
    ],
    "punkte": 0
@@ -1619,7 +1629,7 @@
   "CY": {
    "stufe": 0,
    "kunden": 0,
-   "news": null,
+   "news": 0,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
@@ -1661,7 +1671,7 @@
   "TR": {
    "stufe": 2,
    "kunden": 0,
-   "news": 30,
+   "news": 42,
    "basis": null,
    "ioda": 0,
    "warnungen": 0,
@@ -1670,6 +1680,12 @@
    "la": 39.0,
    "lo": 35.2,
    "top": [
+    {
+     "t": "Antalya’da 14 Aralık 2026 elektrik kesintilerinin tam listesi - Antalya Gündem Gazetesi",
+     "u": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNeVZoUDcwOGdnVUZDVk5SVHBSQ21Ua2NiOGtRTHJROHdLWUxBbG1sUmNPSDlaLXJseVZCa3BFcmVmVFl3RlBFUk9qaG9neEgxSDRLWXpCTDkxSTUzOU5WM09GczM2M3BJcVU3dzlBY0ZDY2h2bFVfbGdNajdFaGhVZmszNmdhRC1fZDFTcXhyUHVaZkdVZXJwcA?oc=5",
+     "z": "2026-12-13T03:04Z",
+     "s": "Antalya Gündem Gazetesi"
+    },
     {
      "t": "Dilovası elektrik kesintisi — 13 Aralık 2026 - Çağdaş Kocaeli Gazetesi",
      "u": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQkpOM2k1Sk1vc0dhTGwycWpzVnJvMV94cnJybTAwVk8xNldOWERaUGxLUUlwMjR4NE9ZM24tOGsxSmowWTMzdUhwUExNSlBRemZ2eDVPOTdNczlOcjhONHdEalAtWWxZZmpsZ2EyR0xPaDZkQlk2ZmVtRXh2c3kwRFBhQ0JSUFNWTWlqT05jdmlJcnpp0gGaAUFVX3lxTE1yNXBmMmJxSHpyR2NHbU5seTZzN2tfb0czWnM0NTc4YmtRdTRvUnJydS1QbEZWYmRNN2J4a2Y4YlYyZ1BDTVhWeUp3U29HLUE5alpfaHAxLVBybVgxZHpwbnctd1pPYzE4X09Gd2EycElVUDNOSzc2eHUxaXd6X3U0a2dPUjV4QndZcW5tbElOd0VKUjc5cWRqeWc?oc=5",
@@ -1687,12 +1703,6 @@
      "u": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPSFJsVTAxdXFCbG15ZzlFZUNPczBxZS1TZ2VxOVJUYXF4R1BPby1HbkRRcGh0MmZIMVpTRzVmTVdZT0NDQlA0dnRfdGNPMkU1eXlvdjZDai00T1hoYWhYTDNUSEp1aG9KdC1vSDNieGJ2dzdjS29XY1hBaU1GczlEZk9zNzlUNnpSYjlld2U0WlTSAZYBQVVfeXFMTjM2M25NT3NhLWNkWXY0UHFzanJpdHhmUGFjZ0FQQlBKYUdoNEhPWFl0Tm1DU0R4ZE43NEFiX09haUFDclRTanhzNkJuUFFFeHZKRzlycmZmRThaeHJvWm56VHBSWGNNUUtiSno1MXd6R3B6MERKeVBBcFktN1ZxX2ZGQ28zTzBTZTBhcERYb1pLTFNidlV3?oc=5",
      "z": "2026-12-13T00:52Z",
      "s": "Çağdaş Kocaeli Gazetesi"
-    },
-    {
-     "t": "Son Dakika Elazığ Elektrik Kesintisi - Enerji Ajansı",
-     "u": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5EMXI2ZF9yMHYyRjZIWGZpblhpTnFmV0FVWlJ6cDlxcWFZQnhIMFZTSnBJQ1VqcXRyNENGNzgzZVpzUmVsOHFURDM3bGFPTENNWksyZU9QbU00cUd1cHJhNjFxN3I?oc=5",
-     "z": "2026-12-13T00:32Z",
-     "s": "Enerji Ajansı"
     }
    ],
    "punkte": 0
@@ -1703,11 +1713,19 @@
    [
     1797132984,
     7
+   ],
+   [
+    1797134921,
+    7
    ]
   ],
   "AT": [
    [
     1797132984,
+    0
+   ],
+   [
+    1797134921,
     0
    ]
   ],
@@ -1715,11 +1733,19 @@
    [
     1797132984,
     0
+   ],
+   [
+    1797134921,
+    0
    ]
   ],
   "FR": [
    [
     1797132984,
+    0
+   ],
+   [
+    1797134921,
     0
    ]
   ],
@@ -1727,17 +1753,29 @@
    [
     1797132984,
     2
+   ],
+   [
+    1797134921,
+    2
    ]
   ],
   "NL": [
    [
     1797132984,
     79
+   ],
+   [
+    1797134921,
+    78
    ]
   ],
   "LU": [
    [
     1797132984,
+    0
+   ],
+   [
+    1797134921,
     0
    ]
   ],
@@ -1745,11 +1783,19 @@
    [
     1797132984,
     1
+   ],
+   [
+    1797134921,
+    1
    ]
   ],
   "IE": [
    [
     1797132984,
+    0
+   ],
+   [
+    1797134921,
     0
    ]
   ],
@@ -1757,12 +1803,25 @@
    [
     1797132984,
     1
+   ],
+   [
+    1797134921,
+    1
    ]
   ],
-  "PT": [],
+  "PT": [
+   [
+    1797134921,
+    2
+   ]
+  ],
   "IT": [
    [
     1797132984,
+    0
+   ],
+   [
+    1797134921,
     0
    ]
   ],
@@ -1770,11 +1829,19 @@
    [
     1797132984,
     0
+   ],
+   [
+    1797134921,
+    0
    ]
   ],
   "NO": [
    [
     1797132984,
+    1
+   ],
+   [
+    1797134921,
     1
    ]
   ],
@@ -1782,11 +1849,19 @@
    [
     1797132984,
     4
+   ],
+   [
+    1797134921,
+    3
    ]
   ],
   "FI": [
    [
     1797132984,
+    0
+   ],
+   [
+    1797134921,
     0
    ]
   ],
@@ -1794,11 +1869,19 @@
    [
     1797132984,
     0
+   ],
+   [
+    1797134921,
+    0
    ]
   ],
   "LV": [
    [
     1797132984,
+    0
+   ],
+   [
+    1797134921,
     0
    ]
   ],
@@ -1806,11 +1889,19 @@
    [
     1797132984,
     0
+   ],
+   [
+    1797134921,
+    0
    ]
   ],
   "PL": [
    [
     1797132984,
+    1
+   ],
+   [
+    1797134921,
     1
    ]
   ],
@@ -1818,11 +1909,19 @@
    [
     1797132984,
     0
+   ],
+   [
+    1797134921,
+    0
    ]
   ],
   "SK": [
    [
     1797132984,
+    0
+   ],
+   [
+    1797134921,
     0
    ]
   ],
@@ -1830,11 +1929,19 @@
    [
     1797132984,
     3
+   ],
+   [
+    1797134921,
+    3
    ]
   ],
   "SI": [
    [
     1797132984,
+    0
+   ],
+   [
+    1797134921,
     0
    ]
   ],
@@ -1842,11 +1949,19 @@
    [
     1797132984,
     0
+   ],
+   [
+    1797134921,
+    0
    ]
   ],
   "BA": [
    [
     1797132984,
+    0
+   ],
+   [
+    1797134921,
     0
    ]
   ],
@@ -1854,11 +1969,19 @@
    [
     1797132984,
     18
+   ],
+   [
+    1797134921,
+    17
    ]
   ],
   "ME": [
    [
     1797132984,
+    0
+   ],
+   [
+    1797134921,
     0
    ]
   ],
@@ -1866,11 +1989,19 @@
    [
     1797132984,
     0
+   ],
+   [
+    1797134921,
+    0
    ]
   ],
   "MK": [
    [
     1797132984,
+    0
+   ],
+   [
+    1797134921,
     0
    ]
   ],
@@ -1878,11 +2009,19 @@
    [
     1797132984,
     5
+   ],
+   [
+    1797134921,
+    4
    ]
   ],
   "BG": [
    [
     1797132984,
+    10
+   ],
+   [
+    1797134921,
     10
    ]
   ],
@@ -1890,11 +2029,19 @@
    [
     1797132984,
     1
+   ],
+   [
+    1797134921,
+    2
    ]
   ],
   "MD": [
    [
     1797132984,
+    0
+   ],
+   [
+    1797134921,
     0
    ]
   ],
@@ -1902,12 +2049,25 @@
    [
     1797132984,
     16
+   ],
+   [
+    1797134921,
+    16
    ]
   ],
-  "CY": [],
+  "CY": [
+   [
+    1797134921,
+    0
+   ]
+  ],
   "MT": [
    [
     1797132984,
+    0
+   ],
+   [
+    1797134921,
     0
    ]
   ],
@@ -1915,12 +2075,20 @@
    [
     1797132984,
     0
+   ],
+   [
+    1797134921,
+    0
    ]
   ],
   "TR": [
    [
     1797132984,
     30
+   ],
+   [
+    1797134921,
+    42
    ]
   ]
  },
@@ -1946,12 +2114,12 @@
    "q": "ec"
   },
   "FR": {
-   "mw": 56726,
-   "ueblich": 58062,
-   "abw": -2.3,
-   "zeit": "2026-12-13T00:30Z",
+   "mw": 54366,
+   "ueblich": 56060,
+   "abw": -3.0,
+   "zeit": "2026-12-13T01:30Z",
    "trend": -2.0,
-   "sprung": -0.3,
+   "sprung": -1.0,
    "rauschen": 2.4,
    "q": "ec"
   },
@@ -1966,52 +2134,51 @@
    "q": "ec"
   },
   "NL": {
-   "mw": 14302,
-   "ueblich": 13683,
+   "mw": 13661,
+   "ueblich": 13073,
    "abw": 4.5,
-   "zeit": "2026-12-13T00:15Z",
-   "trend": 1.8,
-   "sprung": 2.7,
-   "rauschen": 6.1,
+   "zeit": "2026-12-13T01:45Z",
+   "trend": 0.9,
+   "sprung": 3.6,
+   "rauschen": 5.9,
    "q": "ec"
   },
   "IE": {
-   "mw": 4116,
-   "ueblich": 4163,
-   "abw": -1.1,
-   "zeit": "2026-12-13T00:00Z",
-   "trend": -0.0,
-   "sprung": -1.1,
-   "rauschen": 5.4,
+   "mw": 4017,
+   "ueblich": 4051,
+   "abw": -0.8,
+   "zeit": "2026-12-13T01:00Z",
+   "trend": -0.1,
+   "sprung": -0.7,
+   "rauschen": 5.3,
    "q": "ec"
   },
   "ES": {
-   "mw": 23113,
-   "ueblich": 22906,
-   "abw": 0.9,
-   "zeit": "2026-12-13T04:30Z",
+   "mw": 22900,
+   "ueblich": 22941,
+   "abw": -0.2,
+   "zeit": "2026-12-13T05:05Z",
    "q": "ree",
    "basis": "Vorhersage REE"
   },
   "PT": {
-   "mw": 7913,
-   "ueblich": 7538,
-   "abw": 5.0,
-   "zeit": "2026-12-12T22:00Z",
-   "trend": 4.1,
-   "sprung": 0.9,
-   "rauschen": 1.8,
+   "mw": 7380,
+   "ueblich": 7102,
+   "abw": 3.9,
+   "zeit": "2026-12-12T23:00Z",
+   "trend": 4.0,
+   "sprung": -0.1,
+   "rauschen": 2.0,
    "q": "ec"
   },
   "IT": {
-   "mw": 21478,
-   "ueblich": 25159,
-   "abw": -14.6,
-   "zeit": "2026-12-13T00:15Z",
-   "unsicher": 1,
-   "trend": -1.7,
-   "sprung": -12.9,
-   "rauschen": 1.4,
+   "mw": 23803,
+   "ueblich": 23369,
+   "abw": 1.9,
+   "zeit": "2026-12-13T02:00Z",
+   "trend": -1.4,
+   "sprung": 3.3,
+   "rauschen": 9.7,
    "q": "ec"
   },
   "SE": {
@@ -2025,93 +2192,93 @@
    "q": "ec"
   },
   "FI": {
-   "mw": 11696,
-   "ueblich": 10926,
-   "abw": 7.0,
-   "zeit": "2026-12-13T00:30Z",
-   "trend": 6.1,
-   "sprung": 0.9,
-   "rauschen": 1.7,
+   "mw": 11582,
+   "ueblich": 10802,
+   "abw": 7.2,
+   "zeit": "2026-12-13T01:30Z",
+   "trend": 6.2,
+   "sprung": 1.0,
+   "rauschen": 1.5,
    "q": "ec"
   },
   "EE": {
-   "mw": 1004,
-   "ueblich": 938,
-   "abw": 7.0,
-   "zeit": "2026-12-13T00:30Z",
+   "mw": 977,
+   "ueblich": 892,
+   "abw": 9.6,
+   "zeit": "2026-12-13T01:30Z",
    "trend": 9.3,
-   "sprung": -2.3,
-   "rauschen": 4.6,
+   "sprung": 0.3,
+   "rauschen": 5.1,
    "q": "ec"
   },
   "LV": {
-   "mw": 893,
-   "ueblich": 859,
-   "abw": 4.0,
-   "zeit": "2026-12-12T22:00Z",
+   "mw": 817,
+   "ueblich": 747,
+   "abw": 9.3,
+   "zeit": "2026-12-13T00:00Z",
    "trend": 3.0,
-   "sprung": 1.0,
-   "rauschen": 4.9,
+   "sprung": 6.3,
+   "rauschen": 4.7,
    "q": "ec"
   },
   "LT": {
-   "mw": 1408,
-   "ueblich": 1342,
-   "abw": 5.0,
-   "zeit": "2026-12-13T00:30Z",
-   "trend": 3.0,
-   "sprung": 2.0,
-   "rauschen": 1.3,
-   "q": "ec"
-  },
-  "PL": {
-   "mw": 16785,
-   "ueblich": 16925,
-   "abw": -0.8,
-   "zeit": "2026-12-12T23:45Z",
-   "trend": 1.3,
-   "sprung": -2.1,
+   "mw": 1409,
+   "ueblich": 1317,
+   "abw": 7.0,
+   "zeit": "2026-12-13T02:00Z",
+   "trend": 3.2,
+   "sprung": 3.8,
    "rauschen": 1.2,
    "q": "ec"
   },
+  "PL": {
+   "mw": 15961,
+   "ueblich": 16016,
+   "abw": -0.3,
+   "zeit": "2026-12-13T01:30Z",
+   "trend": 1.4,
+   "sprung": -1.7,
+   "rauschen": 1.1,
+   "q": "ec"
+  },
   "CZ": {
-   "mw": 6439,
-   "ueblich": 7036,
-   "abw": -8.5,
-   "zeit": "2026-12-13T00:45Z",
+   "mw": 6516,
+   "ueblich": 7081,
+   "abw": -8.0,
+   "zeit": "2026-12-13T02:15Z",
    "trend": -5.0,
-   "sprung": -3.5,
+   "sprung": -3.0,
    "rauschen": 1.3,
    "q": "ec"
   },
   "SK": {
-   "mw": 3367,
-   "ueblich": 3429,
-   "abw": -1.8,
-   "zeit": "2026-12-12T22:00Z",
-   "trend": -3.2,
-   "sprung": 1.4,
+   "mw": 3068,
+   "ueblich": 3153,
+   "abw": -2.7,
+   "zeit": "2026-12-13T00:00Z",
+   "trend": -2.8,
+   "sprung": 0.1,
    "rauschen": 1.3,
    "q": "ec"
   },
   "HU": {
-   "mw": 5171,
-   "ueblich": 5417,
-   "abw": -4.5,
-   "zeit": "2026-12-13T00:30Z",
-   "trend": -6.8,
-   "sprung": 2.3,
-   "rauschen": 6.2,
+   "mw": 5095,
+   "ueblich": 5360,
+   "abw": -4.9,
+   "zeit": "2026-12-13T02:00Z",
+   "trend": -6.2,
+   "sprung": 1.3,
+   "rauschen": 6.3,
    "q": "ec"
   },
   "SI": {
-   "mw": 1707,
-   "ueblich": 1675,
-   "abw": 1.9,
-   "zeit": "2026-12-12T23:00Z",
-   "trend": -2.1,
-   "sprung": 4.0,
-   "rauschen": 8.9,
+   "mw": 1651,
+   "ueblich": 1563,
+   "abw": 5.7,
+   "zeit": "2026-12-13T01:00Z",
+   "trend": -0.9,
+   "sprung": 6.6,
+   "rauschen": 8.6,
    "q": "ec"
   },
   "HR": {
@@ -2135,12 +2302,12 @@
    "q": "ec"
   },
   "RS": {
-   "mw": 5041,
-   "ueblich": 5550,
-   "abw": -9.2,
-   "zeit": "2026-12-12T20:00Z",
-   "trend": -10.5,
-   "sprung": 1.3,
+   "mw": 4864,
+   "ueblich": 5316,
+   "abw": -8.5,
+   "zeit": "2026-12-12T23:00Z",
+   "trend": -10.3,
+   "sprung": 1.8,
    "rauschen": 2.6,
    "q": "ec"
   },
@@ -2159,12 +2326,12 @@
    "q": "ec"
   },
   "GR": {
-   "mw": 5627,
-   "ueblich": 5777,
-   "abw": -2.6,
-   "zeit": "2026-12-12T23:00Z",
+   "mw": 5057,
+   "ueblich": 5122,
+   "abw": -1.3,
+   "zeit": "2026-12-13T01:00Z",
    "trend": -3.0,
-   "sprung": 0.4,
+   "sprung": 1.7,
    "rauschen": 5.3,
    "q": "ec"
   },
@@ -2179,13 +2346,13 @@
    "q": "ec"
   },
   "RO": {
-   "mw": 5817,
-   "ueblich": 6081,
-   "abw": -4.3,
-   "zeit": "2026-12-13T00:45Z",
+   "mw": 5880,
+   "ueblich": 5847,
+   "abw": 0.6,
+   "zeit": "2026-12-13T02:15Z",
    "trend": -4.3,
-   "sprung": 0.0,
-   "rauschen": 3.1,
+   "sprung": 4.9,
+   "rauschen": 3.2,
    "q": "ec"
   },
   "CH": {
@@ -2199,92 +2366,120 @@
    "q": "ec"
   },
   "NO": {
-   "mw": 19606,
-   "ueblich": 16338,
-   "abw": 20.0,
-   "zeit": "2026-12-13T00:30Z",
-   "trend": 11.6,
-   "sprung": 8.4,
-   "rauschen": 2.5,
+   "mw": 19420,
+   "ueblich": 16191,
+   "abw": 19.9,
+   "zeit": "2026-12-13T01:30Z",
+   "trend": 11.7,
+   "sprung": 8.2,
+   "rauschen": 2.8,
    "q": "ec"
   },
   "GB": {
-   "mw": 23333,
-   "ueblich": 25429,
-   "abw": -8.2,
-   "zeit": "2026-12-13T03:00Z",
-   "trend": 2.2,
-   "sprung": -10.4,
-   "rauschen": 8.0,
+   "mw": 22710,
+   "ueblich": 24607,
+   "abw": -7.7,
+   "zeit": "2026-12-13T03:30Z",
+   "trend": 2.1,
+   "sprung": -9.8,
+   "rauschen": 7.9,
    "q": "elexon"
   },
   "DK": {
-   "mw": 5466,
+   "mw": 5475,
    "q": "statnett",
-   "zeit": "2026-12-13T03:36Z",
+   "zeit": "2026-12-13T04:08Z",
    "hinweis": "Vergleich ab 2 Tagen Verlauf"
   },
-  "_ec_stand": "2026-12-13T03:36:24Z"
+  "_ec_stand": "2026-12-13T04:08:41Z"
  },
  "statnett_verlauf": {
   "SE": [
    [
     1797130800,
     19418.0
+   ],
+   [
+    1797134400,
+    19237.0
    ]
   ],
   "DK": [
    [
     1797130800,
     5466.0
+   ],
+   [
+    1797134400,
+    5475.0
    ]
   ],
   "NO": [
    [
     1797130800,
     19265.0
+   ],
+   [
+    1797134400,
+    19277.0
    ]
   ],
   "FI": [
    [
     1797130800,
     11398.0
+   ],
+   [
+    1797134400,
+    11561.0
    ]
   ],
   "EE": [
    [
     1797130800,
     1033.0
+   ],
+   [
+    1797134400,
+    1027.0
    ]
   ],
   "LT": [
    [
     1797130800,
     1431.0
+   ],
+   [
+    1797134400,
+    1450.0
    ]
   ],
   "LV": [
    [
     1797130800,
     815.0
+   ],
+   [
+    1797134400,
+    838.0
    ]
   ]
  },
  "frequenz": {
   "GB": {
-   "hz": 49.987,
-   "min": 49.954,
-   "max": 50.102,
-   "abw_mhz": 102,
+   "hz": 50.041,
+   "min": 49.885,
+   "max": 50.097,
+   "abw_mhz": 115,
    "stufe": 1,
    "name": "Großbritannien",
    "quelle": "Elexon"
   },
   "NORD": {
-   "hz": 49.979,
-   "min": 49.968,
-   "max": 50.017,
-   "abw_mhz": 32,
+   "hz": 49.978,
+   "min": 49.965,
+   "max": 50.016,
+   "abw_mhz": 35,
    "stufe": 0,
    "name": "Nordeuropa",
    "quelle": "Statnett"
