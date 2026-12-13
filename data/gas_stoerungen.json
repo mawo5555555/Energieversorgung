@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-13T07:55:14Z",
+ "stand": "2026-12-13T09:05:11Z",
  "quelle": "ENTSOG Transparency Platform, Urgent Market Messages (Deutschland)",
  "anzahl": 6,
  "geplant": 3,
@@ -99,7 +99,5 @@
    "aktiv_jetzt": true,
    "dauer": true
   }
- ],
- "fehler": "HTTPError: HTTP Error 502: Bad Gateway",
- "fehler_stand": "2026-12-13T08:05:07Z"
+ ]
 }
