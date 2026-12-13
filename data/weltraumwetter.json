@@ -1,11 +1,11 @@
 {
- "stand": "2026-12-13T16:05:09Z",
+ "stand": "2026-12-13T17:05:07Z",
  "g_stufe_heute": 0,
  "g_vorhersage_3_tage": [
   {
    "datum": "2026-12-13",
    "g_stufe": 0,
-   "r_minor_prozent": 15.0,
+   "r_minor_prozent": 10.0,
    "s_prozent": 1.0
   },
   {
