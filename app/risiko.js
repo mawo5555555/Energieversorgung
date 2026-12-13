@@ -5,9 +5,9 @@
   var F = window.Fmt, $ = F.$, $$ = F.$$, esc = F.esc, zahl = F.zahl, zeit = F.zeit, alter = F.alter;
   function A() { return window.EnergieApp; }
   var MIN = 60e3, STD = 3600e3, RANG = { grau: 0, info: 0, gruen: 1, gelb: 2, rot: 3 };
-  var MAX_ALTER = { freq: 90 * MIN, preis: 2 * STD, dwd: STD, kp: 6 * STD, gas: 72 * STD, dunkel: 36 * STD, fluesse: 3 * STD };
+  var MAX_ALTER = { freq: 90 * MIN, preis: 2 * STD, dwd: STD, kp: 6 * STD, gas: window.Schwellen.gasGueltig, dunkel: 36 * STD, fluesse: 3 * STD };
   var istAlt = function (t, max) { return t == null || !isFinite(t) || Date.now() - t > max; };
-  var stufeMhz = function (m) { return m == null || !isFinite(m) ? "grau" : m > 200 ? "rot" : m >= 100 ? "gelb" : "gruen"; };
+  var stufeMhz = function (m) { return window.Schwellen.freqStufe(m); };   // gemeinsame Tabelle: gelb ab 100, rot ab 200 mHz
   var hoeher = function (a, b) { return RANG[b] > RANG[a] ? b : a; };
   var deckeln = function (s, d) { return d && RANG[s] > RANG[d] ? d : s; };
 
@@ -60,6 +60,22 @@
     stunden.forEach(function (x, i) { if (x.t < Date.now() - STD) return; if (x.t <= bis) { temps.push(x.temp); } if (x.lauf > max && x.t - (x.lauf - 1) * STD <= bis) { max = x.lauf; maxEnde = x.t; } });
     var temp = mittel(temps), jetztAnteil = naechste(Date.now()).anteil;
     return { stufe: max >= 48 && temp != null && temp < 0 ? "rot" : max >= 24 ? "gelb" : "gruen", max: max, maxEnde: maxEnde, temp: temp, anteil: jetztAnteil, start: stunden[0].t };
+  }
+
+  /* Kennzahlen aus strom_prognose.json für die nächsten 72 h (ab 1 h zurück); null, wenn Datei fehlt oder abgelaufen */
+  function prognoseWerte(sp) {
+    if (!sp || !sp.verlauf || !sp.verlauf.length) return null;
+    var jetzt = Date.now(), von = jetzt - STD, bis = jetzt + 72 * STD, anteil = null, anteilT = null, res = null, resT = null, n = 0, t0 = null;
+    sp.verlauf.forEach(function (x) {
+      var t = x.ts * 1000; if (t < von || t > bis) return;
+      var r = x.residual_prognose_mw != null ? x.residual_prognose_mw : x.residual_ist_mw;
+      if (x.verbrauch_mw && x.wind_pv_mw != null) { var a = x.wind_pv_mw / x.verbrauch_mw * 100; if (anteil == null || a < anteil) { anteil = a; anteilT = t; } }
+      if (r != null && (res == null || r > res)) { res = r; resT = t; }
+      n++; if (t0 == null) t0 = t;
+    });
+    if (!n || anteil == null || res == null) return null;
+    if (sp.bis * 1000 < jetzt - 6 * STD) return null;            // Prognose abgelaufen
+    return { anteil: anteil, anteilT: anteilT, res: res, resT: resT, t0: t0 };
   }
 
   /* ---------- Externe Quellen (direkt aus dem Browser) ---------- */
@@ -131,7 +147,7 @@
     var D = A().daten, L = [], N = window.Netz;
     function ind(key, name, stufe, text, t, quelle, regel, extra) { var o = { key: key, name: name, stufe: stufe, text: text, t: t, quelle: quelle, regel: regel }; for (var k in extra || {}) o[k] = extra[k]; L.push(o); }
     // Frequenz
-    var rF = "Gelb ab 100 mHz, Rot über 200 mHz Abweichung, jeweils erst nach 2 Minuten in Folge. Älter als 90 min zählt nicht.";
+    var rF = "Gelb ab " + window.Schwellen.freq.gelb + " mHz, Rot ab " + window.Schwellen.freq.rot + " mHz Abweichung (gleiche Tabelle wie überall in der App), jeweils erst nach 2 Minuten in Folge. Älter als 90 min zählt nicht; ein einzelner Abrufwert zählt nur bis 15 min.";
     var g = N.grenzen(), r = null, qF = "Energy-Charts (Fraunhofer ISE), CC BY 4.0";
     if (g) r = freqAuswertung(N.minuten(g.bis - 16 * MIN, g.bis).map(function (p) { return [p.t / 1000, p.m, p.lo, p.hi]; }), { unix: g.bis / 1000, hz: g.hz });
     var H = window.HAVerbindung, zr = H.ref.mittel && H.zustand[H.ref.mittel];
@@ -141,20 +157,28 @@
     else ind("freq", "Netzfrequenz", r.stufe, r.maxMittel != null ? "Größte Abweichung im 1-min-Mittel der letzten 15 min: " + zahl(r.maxMittel, 0) + " mHz. Größte 1-s-Spitze: " + zahl(r.spitze, 0) + " mHz." : "Einzelwert " + zahl(r.hz, 3) + " Hz.", r.t, qF, rF, { wert: zahl(r.hz, 3) + " Hz" });
     // Preis
     var s = D.strom, rP = "Gelb ab 300, Rot über 600 €/MWh (eigene Schwelle). Hoher Preis zeigt Knappheit, nicht Ausfall.";
-    var pj = s && (s.preis_verlauf || []).filter(function (p) { return p[0] * 1000 <= Date.now(); }).pop();
+    var pj = s && s.preis_aktuell && s.preis_aktuell.zeit_ms && s.preis_aktuell.eur_mwh != null ? [s.preis_aktuell.zeit_ms / 1000, s.preis_aktuell.eur_mwh] : s && (s.preis_verlauf || []).filter(function (p) { return p[0] * 1000 <= Date.now(); }).pop();
     if (!pj || istAlt(pj[0] * 1000, MAX_ALTER.preis)) ind("preis", "Börsenstrompreis", "grau", pj ? "Letzter Preispunkt ist zu alt, zählt nicht." : "Keine Preisdaten.", pj ? pj[0] * 1000 : null, "SMARD (CC BY 4.0)", rP);
     else ind("preis", "Börsenstrompreis", pj[1] > 600 ? "rot" : pj[1] >= 300 ? "gelb" : "gruen", zahl(pj[1], 0) + " €/MWh in der Stunde ab " + F.uhr(pj[0] * 1000) + ".", pj[0] * 1000, "SMARD (CC BY 4.0)", rP, { wert: zahl(pj[1], 0) + " €/MWh" });
-    // Dunkelflaute
-    var rD = "Gelb: Wind + Sonne mindestens 24 h am Stück unter 20 % der Last. Rot: 48 h und Frost. Grobe eigene Schätzung.", qD = "Open-Meteo, SMARD, Energy-Charts";
-    var U = D.netz_umfeld, inst = U && U.installiert && U.installiert.gw;
-    if (!ext.orte || !ext.orte.ok || !ext.last || !ext.last.ok) ind("dunkel", "Dunkelflaute", "grau", "Wettervorhersage oder Lastprofil fehlt: " + (grundVon("orte") || grundVon("last")) + ".", null, qD, rD);
-    else if (!inst) ind("dunkel", "Dunkelflaute", "grau", "Installierte Leistung fehlt.", null, qD, rD);
-    else {
-      var ist = null;
-      if (s && s.erzeugung_mw && !istAlt(s.daten_stand_ms, 6 * STD)) ist = { t: s.daten_stand_ms, wind: (s.erzeugung_mw["Wind onshore"] || 0) + (s.erzeugung_mw["Wind offshore"] || 0), last: s.verbrauch_mw };
-      var df = dunkelflaute(ext.orte.d, { won: inst["Wind onshore"], woff: inst["Wind offshore"], pv: inst["Solar AC"] || inst["Solar DC"] }, wochenMatrix(ext.last.d), ist);
-      if (istAlt(df.start, MAX_ALTER.dunkel)) ind("dunkel", "Dunkelflaute", "grau", "Wettervorhersage ist veraltet.", df.start, qD, rD);
-      else ind("dunkel", "Dunkelflaute", df.stufe, "Nächste 3 Tage: längste Strecke mit Wind + Sonne unter 20 % der Last etwa " + df.max + " h (Mitteltemperatur " + zahl(df.temp, 0) + " °C). Jetzt etwa " + zahl(df.anteil, 0) + " %.", extZeit, qD, rD, { wert: df.stufe === "gruen" ? "keine lange" : df.max + " h" });
+    // Dunkelflaute: bevorzugt amtliche SMARD-Prognose (Verbrauch, Wind + PV, Residuallast), Rückfall: grobe eigene Schätzung
+    var SWR = window.Schwellen.residual, sp = D.strom_prognose, pv = prognoseWerte(sp);
+    var rD = "Gelb: Residuallast-Spitze (Last minus Wind und Sonne) in den nächsten 3 Tagen über " + zahl(SWR.gelbMw / 1000, 0) + " GW oder Wind + Sonne unter " + SWR.gelbAnteil + " % der Last. Rot: beides zugleich. Begründung: Eine Winterspitzenlast von rund 75 GW mit sehr wenig Wind und Sonne ergibt gut 60 GW Residuallast; das ist nur bei kalten Flautenabenden zu erwarten und der Bereich, in dem steuerbare Kraftwerke, Speicher und Importe nahe an ihre übliche Auslastung kommen. Eigene Schwelle, nicht amtlich. Ohne Prognosedatei: grobe Schätzung aus Wettervorhersage (gelb ab 24 h unter 20 % der Last).";
+    var qD = "SMARD Prognosen (CC BY 4.0)";
+    if (pv) {
+      var stu = pv.res > SWR.gelbMw && pv.anteil < SWR.gelbAnteil ? "rot" : pv.res > SWR.gelbMw || pv.anteil < SWR.gelbAnteil ? "gelb" : "gruen";
+      ind("dunkel", "Dunkelflaute", stu, "Nächste 3 Tage (amtliche Prognose): Wind + Sonne mindestens " + zahl(pv.anteil, 0) + " % der Last (" + F.uhr(pv.anteilT) + "), Residuallast-Spitze " + zahl(pv.res / 1000, 1) + " GW (" + F.uhr(pv.resT) + ").", sp.stand ? Date.parse(sp.stand) : pv.t0, qD, rD, { wert: zahl(pv.res / 1000, 0) + " GW Residuallast" });
+    } else {
+      qD = "Open-Meteo, SMARD, Energy-Charts (Rückfall: eigene Schätzung)";
+      var U = D.netz_umfeld, inst = U && U.installiert && U.installiert.gw;
+      if (!ext.orte || !ext.orte.ok || !ext.last || !ext.last.ok) ind("dunkel", "Dunkelflaute", "grau", "Prognose und Wettervorhersage fehlen: " + (grundVon("orte") || grundVon("last")) + ".", null, qD, rD);
+      else if (!inst) ind("dunkel", "Dunkelflaute", "grau", "Installierte Leistung fehlt.", null, qD, rD);
+      else {
+        var ist = null;
+        if (s && s.erzeugung_mw && !istAlt(s.daten_stand_ms, 6 * STD)) ist = { t: s.daten_stand_ms, wind: (s.erzeugung_mw["Wind onshore"] || 0) + (s.erzeugung_mw["Wind offshore"] || 0), last: s.verbrauch_mw };
+        var df = dunkelflaute(ext.orte.d, { won: inst["Wind onshore"], woff: inst["Wind offshore"], pv: inst["Solar AC"] || inst["Solar DC"] }, wochenMatrix(ext.last.d), ist);
+        if (istAlt(df.start, MAX_ALTER.dunkel)) ind("dunkel", "Dunkelflaute", "grau", "Wettervorhersage ist veraltet.", df.start, qD, rD);
+        else ind("dunkel", "Dunkelflaute", df.stufe, "Rückfall, grobe Schätzung: nächste 3 Tage längste Strecke mit Wind + Sonne unter 20 % der Last etwa " + df.max + " h (Mitteltemperatur " + zahl(df.temp, 0) + " °C). Jetzt etwa " + zahl(df.anteil, 0) + " %.", extZeit, qD, rD, { wert: df.stufe === "gruen" ? "keine lange" : df.max + " h" });
+      }
     }
     // Gas
     var rG = "Gelb: bei gleichbleibender Ausspeicherung vor dem 1.2. unter 30 %. Rot: Reichweite unter 30 Tage. Zählt für die Gesamtstufe höchstens als Gelb (Gasmangel führt nicht automatisch zum Stromausfall).";
@@ -171,11 +195,12 @@
     var rA = "Nur Information, zählt nicht: für Stromflüsse gibt es keinen belegten Warnwert.";
     if (!sum) ind("ausland", "Ausland (Stromflüsse)", "grau", "Keine Flussdaten.", null, "Energy-Charts (CC BY 4.0)", rA, { nurInfo: true });
     else ind("ausland", "Ausland (Stromflüsse)", istAlt(fl.zeit * 1000, MAX_ALTER.fluesse) ? "grau" : "info", "Summe aller Grenzen " + zahl(sum.gw, 1) + " GW (Vorzeichen laut Energy-Charts; ob Import oder Export, ist nicht geprüft)." + (istAlt(fl.zeit * 1000, MAX_ALTER.fluesse) ? " Veraltet." : ""), fl.zeit * 1000, "Energy-Charts (CC BY 4.0)", rA, { nurInfo: true, wert: zahl(sum.gw, 1) + " GW" });
-    // Sonnensturm
-    var rK = "Gelb ab Kp 7 (G3), Rot ab Kp 8 (G4) nach NOAA-Skala. Älter als 6 h zählt nicht.", k = ext.kp && ext.kp.ok && ext.kp.d;
-    if (!k) ind("kp", "Sonnensturm", "grau", "Keine Daten: " + grundVon("kp") + ".", null, "NOAA SWPC", rK);
-    else if (istAlt(k.t, MAX_ALTER.kp)) ind("kp", "Sonnensturm", "grau", "Veraltet, zählt nicht.", k.t, "NOAA SWPC", rK);
-    else ind("kp", "Sonnensturm", k.kp >= 8 ? "rot" : k.kp >= 7 ? "gelb" : "gruen", "Planetarer Kp-Index " + zahl(k.kp, 1) + " (3-h-Wert).", k.t, "NOAA SWPC", rK, { wert: "Kp " + zahl(k.kp, 1) });
+    // Sonnensturm: gemessener Kp-Wert (NOAA, Browser) und NOAA-Vorhersage (weltraumwetter.json, 3 Tage)
+    var rK = "Gelb: gemessener Kp ab 7 oder NOAA-Vorhersage G3 in den nächsten 3 Tagen. Rot: Kp ab 8 oder Vorhersage G4 oder G5. Messwert älter als 6 h zählt nicht, Vorhersage älter als 12 h ebenfalls.", k = ext.kp && ext.kp.ok && ext.kp.d;
+    var ww = D.weltraumwetter, wwOk = ww && ww.g_max_3_tage != null && !istAlt(Date.parse(ww.stand), 12 * STD);
+    var kOk = k && !istAlt(k.t, MAX_ALTER.kp), sK = kOk ? (k.kp >= 8 ? "rot" : k.kp >= 7 ? "gelb" : "gruen") : null, sG = wwOk ? (ww.g_max_3_tage >= 4 ? "rot" : ww.g_max_3_tage >= 3 ? "gelb" : "gruen") : null;
+    if (!kOk && !wwOk) ind("kp", "Sonnensturm", "grau", k ? "Messwert und Vorhersage veraltet, zählen nicht." : "Keine Daten: " + grundVon("kp") + ".", k ? k.t : null, "NOAA SWPC", rK);
+    else ind("kp", "Sonnensturm", [sK, sG].filter(Boolean).reduce(hoeher, "gruen"), (kOk ? "Gemessen: Kp " + zahl(k.kp, 1) + " (3-h-Wert). " : "") + (wwOk ? "Vorhersage bis " + F.tagKurz(Date.parse(ww.g_vorhersage_3_tage[ww.g_vorhersage_3_tage.length - 1].datum + "T12:00:00Z")) + ": höchste Stufe G" + ww.g_max_3_tage + (ww.kp_max_3_tage != null ? " (Kp bis etwa " + zahl(ww.kp_max_3_tage, 1) + ")" : "") + "." : "Keine aktuelle Vorhersage."), kOk ? k.t : Date.parse(ww.stand), "NOAA SWPC", rK, { wert: wwOk ? "G" + ww.g_max_3_tage + " erwartet" : "Kp " + zahl(k.kp, 1) });
     // Unwetter
     var rW = "Gelb: gültige DWD-Warnung Stufe 3 (Unwetter), Rot: Stufe 4. Angekündigte zählen erst, wenn sie gelten.", w = ext.dwd && ext.dwd.ok && ext.dwd.d, name = EB()[ebene].name;
     if (!w) ind("dwd", "Unwetter", "grau", "Keine Daten: " + grundVon("dwd") + ".", null, "Deutscher Wetterdienst", rW);
@@ -187,10 +212,28 @@
       var arten = gilt.filter(function (x) { return x.stufe === mx; }).map(function (x) { return x.ereignis; }).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 3);
       ind("dwd", "Unwetter", mx >= 4 ? "rot" : mx >= 3 ? "gelb" : "gruen", (gilt.length ? gilt.length + " gültige Warnung(en) für " + name + ", höchste Stufe " + mx + " (" + arten.join(", ").toLowerCase() + ")." : "Keine gültige Warnung für " + name + ".") + (bald.length ? " " + bald.length + " angekündigt." : ""), w.zeit, "Deutscher Wetterdienst", rW, { wert: gilt.length + " Warn." });
     }
+    // Aktuelle Ausfälle (Lagebild aus dem Reiter Ausfälle): Deutschland und Nachbarländer
+    var rL = "Höchste Stufe des Lagebilds (Reiter Ausfälle). Deutschland: Stufe 2 (auffällig) gelb, Stufe 3 (großflächig) rot. Nachbarländer zählen höchstens gelb (Stufe 3). Lagebild älter als " + Math.round(window.Schwellen.ausfallVeraltet / MIN) + " min zählt nicht.";
+    var sa = D.stromausfall, NB = ["DK", "PL", "CZ", "AT", "CH", "FR", "LU", "BE", "NL"];
+    if (!sa || !sa.laender || !sa.stand) ind("ausfaelle", "Aktuelle Ausfälle (DE + Nachbarn)", "grau", "Kein Lagebild vorhanden.", null, "Lagebild (Reiter Ausfälle)", rL);
+    else if (istAlt(Date.parse(sa.stand), window.Schwellen.ausfallVeraltet)) ind("ausfaelle", "Aktuelle Ausfälle (DE + Nachbarn)", "grau", "Lagebild veraltet (Stand " + F.uhr(Date.parse(sa.stand)) + "), zählt nicht.", Date.parse(sa.stand), "Lagebild (Reiter Ausfälle)", rL);
+    else {
+      var Ls = sa.laender, de0 = Ls.DE ? Ls.DE.stufe : 0, nb = NB.filter(function (c) { return Ls[c] && Ls[c].stufe >= 2; }), nbMax = nb.reduce(function (m, c) { return Math.max(m, Ls[c].stufe); }, 0);
+      var sd = de0 >= 3 ? "rot" : de0 >= 2 ? "gelb" : "gruen", sn = nbMax >= 3 ? "gelb" : "gruen", stA = hoeher(sd, sn);
+      var nbT = nb.map(function (c) { return Ls[c].name + " (Stufe " + Ls[c].stufe + ")"; }).join(", ");
+      ind("ausfaelle", "Aktuelle Ausfälle (DE + Nachbarn)", stA, "Deutschland: Stufe " + de0 + " von 3" + (Ls.DE && Ls.DE.gruende && Ls.DE.gruende.length ? " (" + Ls.DE.gruende.join(", ") + ")" : "") + ". " + (nb.length ? "Nachbarn auffällig: " + nbT + "." : "Nachbarländer ruhig."), Date.parse(sa.stand), "Lagebild (Reiter Ausfälle)", rL, { wert: "DE Stufe " + de0 });
+    }
+    // Frankreich: Kernkraft und Austausch (nur Information)
+    var rFr = "Nur Information, zählt nicht: Frankreich liefert bei hoher Kernkraftleistung Strom ins Netz der Nachbarn; ein belegter Warnwert fehlt.", fr = D.frankreich;
+    if (!fr || fr.kernkraft_mw == null) ind("frankreich", "Frankreich (Kernkraft)", "grau", "Keine Daten.", null, "RTE éCO2mix über ODRE", rFr, { nurInfo: true });
+    else {
+      var frT = Date.parse(fr.zeit), frAlt = istAlt(frT, 3 * STD), ex = fr.export_mw != null ? fr.export_mw : (fr.austausch_mw != null ? -fr.austausch_mw : null);
+      ind("frankreich", "Frankreich (Kernkraft)", frAlt ? "grau" : "info", "Kernkraft " + zahl(fr.kernkraft_mw / 1000, 1) + " GW (rund 61 GW installiert)" + (ex != null ? ex >= 0 ? ", Export " + zahl(ex / 1000, 1) + " GW" : ", Import " + zahl(-ex / 1000, 1) + " GW" : "") + (fr.co2_g_kwh != null ? ", " + fr.co2_g_kwh + " g CO₂/kWh" : "") + "." + (frAlt ? " Veraltet." : ""), frT, "RTE éCO2mix über ODRE (Licence Ouverte 2.0)", rFr, { nurInfo: true, wert: zahl(fr.kernkraft_mw / 1000, 0) + " GW" });
+    }
     return L;
   }
   var STUFE = { gruen: ["✓", "unauffällig", "Ruhig"], gelb: ["!", "auffällig", "Erhöht"], rot: ["▲", "kritisch", "Hoch"], grau: ["?", "keine Daten", "Unklar"], info: ["i", "Info", "Info"] };
-  var KURZ = { freq: "Frequenz", preis: "Preis", dunkel: "Flaute", gas: "Gas", ausland: "Ausland", kp: "Sonne", dwd: "Wetter" };
+  var KURZ = { freq: "Frequenz", preis: "Preis", dunkel: "Flaute", gas: "Gas", ausland: "Ausland", kp: "Sonne", dwd: "Wetter", ausfaelle: "Ausfälle", frankreich: "FR-Atom" };
   function lageText(ind, G) {
     var auff = ind.filter(function (x) { return !x.nurInfo && (x.stufe === "gelb" || x.stufe === "rot"); }).sort(function (a, b) { return RANG[b.stufe] - RANG[a.stufe]; });
     if (G.stufe === "grau") return "Zu wenige aktuelle Daten für eine Stufe.";
@@ -203,7 +246,7 @@
     var el = $("#risiko-kachel"); if (!el) return;
     var ind = indikatoren(), G = gesamtAmpel(ind), neu = el.getAttribute("data-ampel") !== G.stufe;
     el.setAttribute("data-ampel", G.stufe);
-    el.innerHTML = '<span class="r-ring' + (neu ? " neu" : "") + '" aria-hidden="true">' + STUFE[G.stufe][0] + '</span><span class="r-text"><span class="m-t">Blackout-Risiko</span><b>' + STUFE[G.stufe][2] + (G.unvollstaendig ? ' <em>unvollständig ' + G.k + "/" + G.n + "</em>" : "") + "</b><small>" + esc(lageText(ind, G)) + "</small></span>" + punkte(ind);
+    el.innerHTML = '<span class="r-ring' + (neu ? " neu" : "") + '" aria-hidden="true">' + STUFE[G.stufe][0] + '</span><span class="r-text"><span class="m-t">Stromnetz heute · Blackout-Risiko</span><b>' + STUFE[G.stufe][2] + (G.unvollstaendig ? ' <em>unvollständig ' + G.k + "/" + G.n + "</em>" : "") + "</b><small>" + esc(lageText(ind, G)) + "</small></span>" + punkte(ind);
   }
 
   /* ---------- Seite ---------- */
@@ -231,7 +274,7 @@
   var timer;
   function neuZeichnen() { clearTimeout(timer); timer = setTimeout(function () { try { kachel(); var d = seite && $("details[open]", seite); if (!d) zeichne(); } catch (e) { A().log("fehler", "Risiko-Anzeige: " + e.message); } }, 80); }
   function laden(erzwingen) {
-    return Promise.all([window.Netz.laden(2).then(neuZeichnen), A().sicher(["strom", "reichweite", "gas_speicher", "netz_umfeld"]).then(neuZeichnen), ladeExtern(erzwingen)]);
+    return Promise.all([window.Netz.laden(2).then(neuZeichnen), A().sicher(["strom", "reichweite", "gas_speicher", "netz_umfeld", "strom_prognose", "weltraumwetter", "frankreich", "stromausfall"]).then(neuZeichnen), ladeExtern(erzwingen)]);
   }
   window.Risiko = { kachel: neuZeichnen, laden: laden, gesamtAmpel: gesamtAmpel, freqAuswertung: freqAuswertung };
   window.Sichten.risiko = {
@@ -241,7 +284,7 @@
       seite.addEventListener("click", function (e) { var b = e.target.closest("[data-re]"); if (!b) return; ebene = b.getAttribute("data-re"); try { localStorage.setItem("energie.risiko.ebene", ebene); } catch (x) { } A().log("bedienung", "Risiko-Gebiet " + EB()[ebene].name); zeichne(); kachel(); });
       zeichne(); laden();
     },
-    tick: function () { laden(); neuZeichnen(); },
+    tick: function () { if (A().neuerLauf) laden(); neuZeichnen(); },
     zu: function () { seite = null; }
   };
 

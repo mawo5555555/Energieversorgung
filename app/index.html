@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Energie Brandenburg v1.3.0</title>
+<title>Energie Brandenburg v1.4.0</title>
 <!-- connect-src ist offen, weil die eigene Home-Assistant-Adresse erst im Browser eingegeben wird; Skripte bleiben auf diese Seite beschränkt -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://gibs.earthdata.nasa.gov; connect-src 'self' https: wss: http: ws:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
 <meta name="description" content="Wie lange reicht das Gas? Gasspeicher Deutschland und Brandenburg mit Ampel, Szenarien, Strom, Preisen und Netzfrequenz und Stromausfällen in Europa.">
@@ -14,12 +14,12 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="stylesheet" href="app.css?v=1.3.0">
+<link rel="stylesheet" href="app.css?v=1.4.0">
 </head>
 <body class="scope-de">
 <header class="kopf">
   <div class="kopf-zeile">
-    <h1>Energie <span class="version" id="version">v1.3.0</span></h1>
+    <h1>Energie <span class="version" id="version">v1.4.0</span></h1>
     <button type="button" class="stand-pille warte" id="stand-pille" aria-label="Datenstand, tippen zum Neuladen"><i></i><span>lädt …</span></button>
     <div class="ebene" role="group" aria-label="Ansicht">
       <button type="button" data-ansicht="de" aria-pressed="true" aria-label="Deutschland"><span class="lang">Deutschland</span><span class="kurz">DE</span></button>
@@ -59,18 +59,18 @@
   <button type="button" data-s="gas"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 .8 1.5 1.5 2 2.5 2.2C11 8 11 5.5 12 3z"/></svg>Gas</button>
   <button type="button" data-s="strom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 13.5h6L10 22l9-12.5h-6.5z"/></svg>Strom</button>
   <button type="button" data-s="ausfall"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><path d="M12.8 6.5l-2.6 3.8h3.2l-2.2 3.4"/></svg>Ausfälle</button>
-  <button type="button" data-s="preise"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/></svg>Preise</button>
   <button type="button" data-s="mehr"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>Mehr</button>
 </nav>
 
-<script src="legacy-render.js?v=1.3.0"></script>
-<script src="netz.js?v=1.3.0"></script>
-<script src="ha.js?v=1.3.0"></script>
-<script src="region-daten.js?v=1.3.0"></script>
-<script src="risiko.js?v=1.3.0"></script>
-<script src="treffer.js?v=1.3.0"></script>
-<script src="ausfall.js?v=1.3.0"></script>
-<script src="app.js?v=1.3.0"></script>
+<script src="schwellen.js?v=1.4.0"></script>
+<script src="legacy-render.js?v=1.4.0"></script>
+<script src="netz.js?v=1.4.0"></script>
+<script src="ha.js?v=1.4.0"></script>
+<script src="region-daten.js?v=1.4.0"></script>
+<script src="risiko.js?v=1.4.0"></script>
+<script src="treffer.js?v=1.4.0"></script>
+<script src="ausfall.js?v=1.4.0"></script>
+<script src="app.js?v=1.4.0"></script>
 <!-- tv-nav.js liegt im Repo-Wurzelordner (unverändert); beim Umzug von app/ in die Wurzel Pfad auf "tv-nav.js" ändern -->
 <script src="../tv-nav.js?v=3"></script>
 </body>

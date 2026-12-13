@@ -84,6 +84,27 @@ def merke_nettoimport(quelle, werte, beschreibung):
         print("FEHL nettoimport_historie", e, file=sys.stderr)
 
 
+QUELLEN_STATUS = {}  # Dateiname -> {ok, fehler, fach_datum}; wird am Ende des Laufs in meta.json["quellen"] geschrieben
+
+
+def fach_datum(obj):
+    """Fachliches Datum einer Quelle (Gastag, Kursdatum, Messzeit), soweit die Datei eines erkennen lässt."""
+    if not isinstance(obj, dict):
+        return None
+    for k in ("daten_stand_ms",):
+        if isinstance(obj.get(k), (int, float)):
+            return datetime.fromtimestamp(obj[k] / 1000, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for k in ("tag", "datum", "gastag", "zeit", "hz_zeit", "kp_aktuell_zeit", "daten_stand", "stand_daten"):
+        if isinstance(obj.get(k), str) and obj[k]:
+            return obj[k]
+    ts = obj.get("tage")
+    if isinstance(ts, dict) and ts:
+        return max(ts)
+    if isinstance(ts, list) and ts and isinstance(ts[-1], str):
+        return ts[-1]
+    return None
+
+
 def keep_on_error(name, fn):
     """Führt eine Quelle aus; bei Fehler bleibt der alte Stand, nur "fehler" wird gesetzt."""
     try:
@@ -91,12 +112,15 @@ def keep_on_error(name, fn):
         if out is not None:
             write(name, out)
         print("ok  ", name)
+        cur = out if out is not None else read(name, {})
+        QUELLEN_STATUS[name] = {"ok": not (isinstance(cur, dict) and cur.get("fehler")), "fehler": (cur.get("fehler") if isinstance(cur, dict) else None), "fach_datum": fach_datum(cur)}
     except Exception as e:  # noqa: BLE001
         old = read(name, {})
         old["fehler"] = f"{type(e).__name__}: {e}"[:700]
         old["fehler_stand"] = stamp()
         write(name, old)
         print("FEHL", name, old["fehler"], file=sys.stderr)
+        QUELLEN_STATUS[name] = {"ok": False, "fehler": old["fehler"][:200], "fach_datum": fach_datum(old)}
 
 
 # ---------- Netzfrequenz ----------
@@ -108,7 +132,8 @@ def frequenz():
     old = read("frequenz.json", {})
     verlauf = [p for p in old.get("verlauf", []) if p[0] > (NOW - timedelta(hours=24)).timestamp()]
     verlauf.append([int(NOW.timestamp()), hz])
-    return {"stand": stamp(), "hz": hz, "quelle": "netzfrequenz.info (inoffiziell)", "verlauf": verlauf[-300:]}
+    return {"stand": stamp(), "hz": hz, "hz_zeit": stamp(), "hz_zeit_ts": int(NOW.timestamp()), "hinweis_alter": "Einzelwert zum Abrufzeitpunkt (hz_zeit); nach 15 min nicht mehr als aktuell bewerten.",
+            "quelle": "netzfrequenz.info (inoffiziell)", "verlauf": verlauf[-300:]}
 
 
 # ---------- Netzfrequenz-Historie (Energy-Charts, Fraunhofer ISE, CC BY 4.0) ----------
@@ -306,32 +331,174 @@ ERZEUGUNG = {
 }
 
 
-def smard_series(filter_id, region, res):
+def smard_series(filter_id, region, res, wochen=2):
+    """Fügt die letzten `wochen` Wochendateien zusammen (am Wochenwechsel ist die neueste Datei kurz leer oder halb)."""
     idx = get_json(f"{SMARD}/{filter_id}/{region}/index_{res}.json")["timestamps"]
-    ts = idx[-1]
-    rows = get_json(f"{SMARD}/{filter_id}/{region}/{filter_id}_{region}_{res}_{ts}.json")["series"]
-    return [(t, v) for t, v in rows if v is not None]
+    rows = {}
+    for ts in idx[-wochen:]:
+        try:
+            for t, v in get_json(f"{SMARD}/{filter_id}/{region}/{filter_id}_{region}_{res}_{ts}.json")["series"]:
+                rows[t] = v
+        except Exception:  # noqa: BLE001
+            if ts == idx[-1] and wochen == 1:
+                raise
+    return [(t, rows[t]) for t in sorted(rows) if rows[t] is not None]
+
+
+def berlin_mitternacht(tage_versatz=0):
+    """Beginn des Berliner Kalendertags (heute + Versatz) als UTC-Epochensekunden."""
+    from zoneinfo import ZoneInfo
+    z = ZoneInfo("Europe/Berlin")
+    d = datetime.now(z).replace(hour=0, minute=0, second=0, microsecond=0) + timedelta(days=tage_versatz)
+    return int(d.astimezone(timezone.utc).timestamp())
 
 
 def strom():
-    mix, stand = {}, None
+    reihen = {}
     for fid, name in ERZEUGUNG.items():
         s = smard_series(fid, "DE", "quarterhour")
         if s:
-            mix[name] = round(s[-1][1] * 4)  # SMARD liefert MWh je Viertelstunde, mal 4 ergibt MW
-            stand = max(stand or 0, s[-1][0])
-    last = smard_series(410, "DE", "quarterhour")
+            reihen[name] = dict(s)
+    lastreihe = dict(smard_series(410, "DE", "quarterhour"))
+    # Letzter Zeitpunkt, an dem alle Reihen (Erzeugungsträger mit Daten und Last) einen Wert haben
+    neuester = max([max(r) for r in reihen.values()] + [max(lastreihe)])
+    reihen = {n: r for n, r in reihen.items() if max(r) >= neuester - 3 * 3600 * 1000}  # eingestellte Reihen (Kernenergie seit 2024) entfallen
+    gemeinsam = set(lastreihe)
+    for r in reihen.values():
+        gemeinsam &= set(r)
+    if not gemeinsam:
+        raise ValueError("kein gemeinsamer Zeitpunkt der SMARD-Reihen")
+    stand = max(gemeinsam)
+    mix = {}
+    for name, r in reihen.items():
+        w = round(r[stand] * 4)  # SMARD liefert MWh je Viertelstunde, mal 4 ergibt MW
+        if name == "Kernenergie" and w == 0:
+            continue
+        mix[name] = w
     preis = smard_series(4169, "DE-LU", "hour")
-    return {
+    jetzt_ms = NOW.timestamp() * 1000
+    bis_jetzt = [(t, v) for t, v in preis if t <= jetzt_ms]
+    zukunft = [(t, v) for t, v in preis if t > jetzt_ms]
+    aktuell = bis_jetzt[-1] if bis_jetzt else None
+    morgen_von, morgen_bis = berlin_mitternacht(1) * 1000, berlin_mitternacht(2) * 1000
+    morgen = [(t, v) for t, v in preis if morgen_von <= t < morgen_bis]
+    out = {
         "stand": stamp(),
         "daten_stand_ms": stand,
         "erzeugung_mw": mix,
-        "verbrauch_mw": round(last[-1][1] * 4) if last else None,
-        "preis_eur_mwh": preis[-1][1] if preis else None,
-        "preis_verlauf": [[t // 1000, v] for t, v in preis[-48:]],
+        "verbrauch_mw": round(lastreihe[stand] * 4),
+        "preis_eur_mwh": aktuell[1] if aktuell else None,  # = preis_aktuell.eur_mwh (letzte Stunde bis jetzt)
+        "preis_aktuell": {"eur_mwh": aktuell[1], "zeit_ms": aktuell[0], "zeit": datetime.fromtimestamp(aktuell[0] / 1000, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "aufloesung": "Stundenmittel (Day-Ahead)"} if aktuell else None,
+        "preis_verlauf": [[t // 1000, v] for t, v in bis_jetzt[-48:]],
+        "preis_zukunft": [[t // 1000, v] for t, v in zukunft],
+        "preis_morgen": ({"mittel": round(sum(v for _, v in morgen) / len(morgen), 2), "min": min(v for _, v in morgen), "max": max(v for _, v in morgen),
+                          "verlauf": [[t // 1000, v] for t, v in morgen]} if morgen else None),
         "quelle": "Bundesnetzagentur | SMARD.de",
         "lizenz": "CC BY 4.0",
     }
+    return out
+
+
+def smard_stunden(filter_id, region, von_s, bis_s):
+    """Viertelstundenwerte (MWh je 15 min) zu Stundenmittelwerten in MW; Schlüssel = UTC-Stunde in Sekunden."""
+    eimer = {}
+    for t, v in smard_series(filter_id, region, "quarterhour"):
+        ts = t // 1000
+        if von_s <= ts < bis_s:
+            eimer.setdefault(ts - ts % 3600, []).append(v * 4)
+    return {h: round(sum(w) / len(w)) for h, w in eimer.items() if w}
+
+
+# ---------- Strom-Prognosen Deutschland (SMARD: 411 Verbrauch, 122 Erzeugung, 5097 Wind+PV, 4359 Residuallast) ----------
+def strom_prognose():
+    von, bis = berlin_mitternacht(0), berlin_mitternacht(2)
+    ids = {"verbrauch": 411, "erzeugung": 122, "wind_pv": 5097, "residual": 4359}
+    reihen = {k: smard_stunden(i, "DE", von, bis) for k, i in ids.items()}
+    if not reihen["verbrauch"] or not reihen["wind_pv"]:
+        raise ValueError("SMARD-Prognosen leer")
+    stunden = sorted(set().union(*[set(r) for r in reihen.values()]))
+    verlauf = []
+    for h in stunden:
+        z = {"ts": h}
+        for k, r in reihen.items():
+            z[("residual_ist" if k == "residual" else k) + "_mw"] = r.get(h)  # 4359 ist die gemessene (nachlaufende) Residuallast
+        z["residual_prognose_mw"] = (z["verbrauch_mw"] - z["wind_pv_mw"]) if z.get("verbrauch_mw") is not None and z.get("wind_pv_mw") is not None else None
+        verlauf.append(z)
+    jetzt = int(NOW.timestamp()) - 3600  # laufende Stunde mitnehmen
+    zukunft = [z for z in verlauf if z["ts"] >= jetzt]
+    anteile = [(round(z["wind_pv_mw"] / z["verbrauch_mw"] * 100, 1), z["ts"]) for z in zukunft if z.get("wind_pv_mw") is not None and z.get("verbrauch_mw")]
+    res = [(z["residual_prognose_mw"], z["ts"]) for z in zukunft if z.get("residual_prognose_mw") is not None]
+    out = {"stand": stamp(), "einheit": "MW (Stundenmittel)", "von": von, "bis": bis, "verlauf": verlauf,
+           "kennzahlen": {
+               "min_anteil_wind_pv_prozent": min(anteile)[0] if anteile else None, "min_anteil_wind_pv_zeit": min(anteile)[1] if anteile else None,
+               "max_residuallast_mw": max(res)[0] if res else None, "max_residuallast_zeit": max(res)[1] if res else None,
+               "min_wind_pv_mw": min((z["wind_pv_mw"], z["ts"]) for z in zukunft if z.get("wind_pv_mw") is not None)[0] if anteile else None},
+           "hinweis": "Prognose ab jetzt (laufende Stunde) bis Ende des letzten veröffentlichten Tags (morgen erst nach der Day-Ahead-Meldung, meist ab Mittag). Anteil = Wind+PV-Prognose / Verbrauchsprognose; residual_prognose_mw = Verbrauchsprognose minus Wind+PV-Prognose; residual_ist_mw = gemessene Residuallast (SMARD 4359, nachlaufend).",
+           "quelle": "Bundesnetzagentur | SMARD.de", "lizenz": "CC BY 4.0"}
+    return out
+
+
+# ---------- Strom Regelzone 50Hertz (enthält Brandenburg): Last, Wind, PV, Braunkohle, Erdgas ----------
+def strom_50hertz():
+    ids = {"last": 410, "wind_onshore": 4067, "pv": 4068, "braunkohle": 1223, "erdgas": 4071}
+    reihen = {k: dict(smard_series(i, "50Hertz", "quarterhour")) for k, i in ids.items()}
+    reihen = {k: r for k, r in reihen.items() if r}
+    if "last" not in reihen:
+        raise ValueError("50Hertz-Last fehlt")
+    stand = max(set.intersection(*[set(r) for r in reihen.values()]))
+    werte = {k: round(r[stand] * 4) for k, r in reihen.items()}
+    erz = sum(werte.get(k, 0) for k in ("wind_onshore", "pv", "braunkohle", "erdgas"))
+    ab = stand - 24 * 3600 * 1000
+    verlauf = [[t // 1000] + [round(reihen[k][t] * 4) if t in reihen[k] else None for k in reihen] for t in sorted(reihen["last"]) if t >= ab and t % 3600000 == 0]
+    return {"stand": stamp(), "daten_stand_ms": stand, "einheit": "MW", "aktuell_mw": werte,
+            "anteil_wind_pv_an_last_prozent": round((werte.get("wind_onshore", 0) + werte.get("pv", 0)) / werte["last"] * 100, 1) if werte.get("last") else None,
+            "verlauf_spalten": ["ts"] + list(reihen), "verlauf_24h": verlauf,
+            "hinweis": "Regelzone 50Hertz (Berlin, Brandenburg, Mecklenburg-Vorpommern, Sachsen-Anhalt, Thüringen, Sachsen, Hamburg); Viertelstundenwerte, rund 45 min Verzug.",
+            "quelle": "Bundesnetzagentur | SMARD.de", "lizenz": "CC BY 4.0"}
+
+
+# ---------- Weltraumwetter (NOAA SWPC) ----------
+def weltraumwetter():
+    sk = get_json("https://services.swpc.noaa.gov/products/noaa-scales.json", timeout=30)
+    kp = get_json("https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json", timeout=30)
+    tage = []
+    for k in ("1", "2", "3"):
+        z = sk.get(k) or {}
+        g = (z.get("G") or {}).get("Scale")
+        tage.append({"datum": z.get("DateStamp"), "g_stufe": int(g) if g not in (None, "") else None,
+                     "r_minor_prozent": zahl((z.get("R") or {}).get("MinorProb")), "s_prozent": zahl((z.get("S") or {}).get("Prob"))})
+    heute = (sk.get("0") or {}).get("G", {}).get("Scale")
+    stufen = [t["g_stufe"] for t in tage if t["g_stufe"] is not None]
+    prog = [[r["time_tag"], r["kp"]] for r in kp if r.get("observed") == "predicted" and r.get("kp") is not None]
+    beob = [[r["time_tag"], r["kp"]] for r in kp if r.get("observed") == "observed" and r.get("kp") is not None]
+    if not prog and not stufen:
+        raise ValueError("NOAA-Daten leer")
+    grenze = (NOW + timedelta(days=3)).strftime("%Y-%m-%dT%H:%M:%S")
+    p3 = [x for x in prog if x[0] <= grenze]
+    return {"stand": stamp(), "g_stufe_heute": int(heute) if heute not in (None, "") else None, "g_vorhersage_3_tage": tage,
+            "g_max_3_tage": max(stufen) if stufen else None,
+            "kp_aktuell": beob[-1][1] if beob else None, "kp_aktuell_zeit": beob[-1][0] if beob else None,
+            "kp_prognose": prog, "kp_max_3_tage": max(x[1] for x in p3) if p3 else None,
+            "hinweis": "G-Stufe 0 bis 5 (NOAA-Skala geomagnetischer Stürme); Kp 5 entspricht G1. Zeiten UTC.",
+            "quelle": "NOAA Space Weather Prediction Center (US-Behörde, gemeinfrei)"}
+
+
+# ---------- Frankreich (RTE éCO2mix über ODRE) ----------
+def frankreich():
+    q = urllib.parse.urlencode({"where": "consommation is not null and nucleaire is not null", "order_by": "date_heure desc", "limit": 1,
+                                "select": "date_heure,consommation,nucleaire,ech_physiques,eolien,solaire,taux_co2"})
+    d = get_json("https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-national-tr/records?" + q, timeout=40)
+    r = (d.get("results") or [None])[0]
+    if not r:
+        raise ValueError("keine ODRE-Daten")
+    if not 20000 < r["consommation"] < 120000:
+        raise ValueError(f"unplausibler Verbrauch {r['consommation']}")
+    ech = r.get("ech_physiques")
+    return {"stand": stamp(), "zeit": r["date_heure"], "verbrauch_mw": r["consommation"], "kernkraft_mw": r["nucleaire"],
+            "wind_mw": r.get("eolien"), "solar_mw": r.get("solaire"), "co2_g_kwh": r.get("taux_co2"),
+            "austausch_mw": ech, "export_mw": (-ech if ech is not None and ech < 0 else 0) if ech is not None else None,
+            "hinweis": "austausch_mw: physikalischer Saldo wie von RTE gemeldet, negativ = Frankreich exportiert, positiv = importiert. Kernkraft rund 61 GW installiert (Auslastung hier nur grob).",
+            "quelle": "RTE éCO2mix über ODRE (opendata.reseaux-energies.fr), Licence Ouverte 2.0 (unbestätigt)"}
 
 
 # ---------- Gas: Pipelines und LNG (ENTSOG Transparency Platform) ----------
@@ -654,9 +821,17 @@ def gas_stoerungen():
             uniq.append(x)
     out = uniq
     out.sort(key=lambda x: (x["nicht_verfuegbar_gwh"] or 0), reverse=True)
+    for x in out:
+        v_ = datetime.fromisoformat(x["von"]).date()
+        b_ = datetime.fromisoformat(x["bis"]).date() if x["bis"] else None
+        # Dauerregel (z. B. Standardtext zu Auktionen über Jahre): Laufzeit über 90 Tage oder Beginn mehr als 30 Tage zurück
+        x["dauer"] = bool((b_ and (b_ - v_).days > 90) or (heute - v_).days > 30)
     geplant = [x for x in out if str(x["art"]).lower().startswith("planned")]
-    ungeplant = [x for x in out if str(x["art"]).lower().startswith("unplanned")]
+    ungeplant = [x for x in out if str(x["art"]).lower().startswith("unplanned") and not x["dauer"]]
+    dauerregeln = [x for x in out if str(x["art"]).lower().startswith("unplanned") and x["dauer"]]
     return {"stand": stamp(), "quelle": "ENTSOG Transparency Platform, Urgent Market Messages (Deutschland)", "anzahl": len(out), "geplant": len(geplant), "ungeplant": len(ungeplant),
+            "dauerregeln": len(dauerregeln), "dauerregeln_summe_gwh": round(sum(x["nicht_verfuegbar_gwh"] or 0 for x in dauerregeln), 1),
+            "ungeplant_summe_gwh": round(sum(x["nicht_verfuegbar_gwh"] or 0 for x in ungeplant), 1),
             "summe_nicht_verfuegbar_gwh": round(sum(x["nicht_verfuegbar_gwh"] or 0 for x in out), 1), "meldungen": out[:30]}
 
 
@@ -682,9 +857,21 @@ def kraftstoff():
     old = read("kraftstoff.json", {})
     verlauf = [p for p in old.get("verlauf", []) if p[0] > (NOW - timedelta(days=14)).timestamp()]
     tag = int(NOW.replace(hour=0, minute=0, second=0, microsecond=0).timestamp())
-    if preise and (not verlauf or verlauf[-1][0] != tag):
-        verlauf.append([tag, {k: v["median"] for k, v in preise.items()}])
-    return {"stand": stamp(), "preise": preise, "stationen": len(stationen), "verlauf": verlauf,
+    # Tagesmedian aller Läufe des UTC-Tags: Einzelmedians eines Laufs sammeln (verlauf_laeufe), Tagesmedian daraus bilden
+    laeufe = {int(k): v for k, v in (old.get("laeufe_heute") or {}).items()} if old.get("laeufe_tag") == tag else {}
+    if preise:
+        laeufe[int(NOW.timestamp())] = {k: v["median"] for k, v in preise.items()}
+        tagmed = {}
+        for sorte in preise:
+            w = sorted(l[sorte] for l in laeufe.values() if sorte in l)
+            n = len(w)
+            tagmed[sorte] = round((w[n // 2] if n % 2 else (w[n // 2 - 1] + w[n // 2]) / 2), 3)
+        if verlauf and verlauf[-1][0] == tag:
+            verlauf[-1] = [tag, tagmed]
+        else:
+            verlauf.append([tag, tagmed])
+    return {"stand": stamp(), "preise": preise, "stationen": len(stationen), "verlauf": verlauf, "laeufe_tag": tag, "laeufe_heute": {str(k): v for k, v in laeufe.items()},
+            "verlauf_hinweis": "verlauf = Tagesmedian (UTC-Tag) aus allen Läufen des Tages, der laufende Tag wird bei jedem Lauf aktualisiert",
             "quelle": "Tankerkönig.de (Markttransparenzstelle für Kraftstoffe), CC BY 4.0"}
 
 
@@ -1351,6 +1538,84 @@ def preisanalyse(hist):
             "perzentil_seit_2018": perz, "aenderung_30_tage_prozent": round((aktuell - vor30) / vor30 * 100, 1), "ttf_median_seit_2018": round(alle[len(alle) // 2], 1)}
 
 
+def kaelte_ensemble(res):
+    """Wahrscheinlichkeit je Woche, dass das Wochenmittel der Temperatur (Mittel aus 6 Großstädten, wie im Gasmodell) unter der
+    Schwelle des Szenarios "kalt" liegt: Wochen-Normal (Mittel seit 2018, gleiche Kalendertage) + Abweichung des Kalt-Szenarios.
+    Quelle: Open-Meteo Ensemble, ECMWF IFS 0,25 Grad, 51 Läufe, 15 Tage."""
+    off = float(res["szenarien"]["kalt"]["abweichung_c"])
+    q = urllib.parse.urlencode({"latitude": ",".join(str(o[0]) for o in STAEDTE_DE), "longitude": ",".join(str(o[1]) for o in STAEDTE_DE),
+                                "daily": "temperature_2m_mean", "models": "ecmwf_ifs025", "forecast_days": 16, "timezone": "Europe/Berlin"})
+    d = get_json("https://ensemble-api.open-meteo.com/v1/ensemble?" + q, timeout=90)
+    if isinstance(d, dict):
+        d = [d]
+    zeit = d[0]["daily"]["time"]
+    keys = [k for k in d[0]["daily"] if k.startswith("temperature_2m_mean") and k != "temperature_2m_mean"] or ["temperature_2m_mean"]
+    laeufe = []
+    for k in keys:
+        reihe = []
+        for i in range(len(zeit)):
+            w = [x["daily"][k][i] for x in d if x["daily"].get(k) and x["daily"][k][i] is not None]
+            reihe.append(sum(w) / len(w) if len(w) == len(d) else None)
+        laeufe.append(reihe)
+    hist = read("temp_historie.json", {}).get("tage", {})
+    wochen = []
+    for a, b in ((0, 7), (7, 14)):
+        tage = zeit[a:b]
+        norm = []
+        for t in tage:
+            md = t[5:]
+            w = [v for t2, v in hist.items() if t2[5:] == md and t2[:4] >= "2018" and t2[:4] < t[:4]]
+            if w:
+                norm.append(sum(w) / len(w))
+        if len(norm) < 5:
+            continue
+        normal = sum(norm) / len(norm)
+        schwelle = normal + off
+        mittel = []
+        for r in laeufe:
+            seg = r[a:b]
+            if all(v is not None for v in seg):
+                mittel.append(sum(seg) / len(seg))
+        if len(mittel) < 10:
+            continue
+        mittel.sort()
+        n = len(mittel)
+        wochen.append({"von": tage[0], "bis": tage[-1], "laeufe": n, "normal_c": round(normal, 1), "schwelle_kalt_c": round(schwelle, 1),
+                       "median_prognose_c": round(mittel[n // 2], 1), "p10_c": round(mittel[int(0.1 * (n - 1))], 1), "p90_c": round(mittel[int(0.9 * (n - 1))], 1),
+                       "p_kalt": round(sum(1 for m in mittel if m < schwelle) / n, 2), "p_unter_normal": round(sum(1 for m in mittel if m < normal) / n, 2)})
+    if not wochen:
+        raise ValueError("Ensemble ohne verwertbare Wochen")
+    return {"stand": stamp(), "wochen": wochen, "schwelle_text": f"Kalt = Wochenmittel mindestens {abs(off):.1f} °C unter dem Normal der Woche (Abweichung des Szenarios kalt)",
+            "kalt_abweichung_c": round(off, 1), "modell": "ECMWF IFS 0,25 Grad Ensemble, 51 Läufe (Open-Meteo, CC BY 4.0)",
+            "hinweis": "Wahrscheinlichkeit gilt je Woche; das Szenario kalt meint einen ganzen Winter, daher ist p_kalt ein vorsichtiges Frühsignal. Langfrist (45 Tage) nicht eingebaut."}
+
+
+def vorausschau_zusatz(res):
+    """Zusatzfelder für die Gas-Ampel: Anzahl Winter mit Leerlauf bzw. unter 30 % am Zieltag; Kälte-Wahrscheinlichkeit aus dem Ensemble."""
+    try:
+        w = (res.get("risiko") or {}).get("winter") or []
+        n = len(w)
+        if n:
+            leer = sum(1 for x in w if x.get("leer"))
+            u30 = sum(1 for x in w if x.get("ziel") is not None and x["ziel"] < 30)
+            res["leer_winter"] = f"{leer} von {n} Wintern läuft leer"
+            res["leer_winter_anzahl"] = leer
+            res["unter30_winter"] = f"{u30} von {n} Wintern liegt am 1. Februar unter 30 %"
+            res["unter30_winter_anzahl"] = u30
+            res["winter_gesamt"] = n
+            res["winter_hinweis"] = "Importe werden als gleichbleibend angenommen; der Markt reagiert in Wirklichkeit."
+    except Exception as e:  # noqa: BLE001
+        print("FEHL leer_winter", e, file=sys.stderr)
+    try:
+        res["kaelte_wahrscheinlichkeit"] = kaelte_ensemble(res)
+    except Exception as e:  # noqa: BLE001
+        alt = res.get("kaelte_wahrscheinlichkeit") or {}
+        alt["fehler"] = f"{type(e).__name__}: {e}"[:300]
+        res["kaelte_wahrscheinlichkeit"] = alt
+        print("FEHL kaelte_ensemble", e, file=sys.stderr)
+    return res
+
+
 def gas_vorausschau():
     key = os.environ.get("GIE_API_KEY", "").strip()
     if not key:
@@ -1359,7 +1624,7 @@ def gas_vorausschau():
     try:
         alt = datetime.strptime(old["stand"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
         if os.environ.get("GITHUB_EVENT_NAME") != "workflow_dispatch" and NOW - alt < timedelta(hours=5) and old.get("szenarien") and old.get("einspeicherung") and old.get("importausfall") and "abweichung_letzte_tage_gwh" in (old.get("verstromung") or {}) and old.get("modell_version") == 11 and read("gas_preisanalyse.json", {}).get("jahre") and read("gas_umfeld_vorausschau.json", {}).get("anlagen") and not old.get("fehler"):
-            return None  # aufwendig (Historie seit 2018), deshalb nur alle paar Stunden
+            return vorausschau_zusatz(old)  # aufwendig (Historie seit 2018), deshalb nur alle paar Stunden; nur die Zusatzfelder werden aufgefrischt
     except (KeyError, ValueError):
         pass
     import modell
@@ -1393,7 +1658,14 @@ def gas_vorausschau():
     except Exception:  # noqa: BLE001
         extrem_daten = None
     bn = read("bnetza_gas.json", {})
-    bn_ok = bool(bn.get("tag")) and (NOW.date() - datetime.strptime(bn["tag"], "%Y-%m-%d").date()).days <= 4 and bn.get("netto_pipeline")
+    bn_ok = bool(bn.get("tag")) and (NOW.date() - datetime.strptime(bn["tag"], "%Y-%m-%d").date()).days <= 4 and bool(bn.get("netto_pipeline"))
+    if bn_ok:  # Plausibilität: mindestens 60 % des Medians der Vortage (verlauf_netto), sonst unvollständiger Randtag
+        try:
+            vor = sorted([v for t_, v in bn.get("verlauf_netto", []) if t_ < bn["tag"] and v][-7:])
+            if vor and (bn.get("netto_gesamt") or 0) < 0.6 * vor[len(vor) // 2]:
+                bn_ok = False
+        except Exception:  # noqa: BLE001
+            pass
     vw, vmax = None, None
     try:
         mx_ = (bn.get("verbrauch", {}).get("gesamt_w", {}) or {}).get("max_1821") or []
@@ -1478,7 +1750,7 @@ def gas_vorausschau():
         write("gas_umfeld_vorausschau.json", {"stand": stamp(), "fehler": f"{type(e).__name__}: {e}"[:500]})
         print("FEHL umfeld_vorausschau", e, file=sys.stderr)
     res["quelle"] = "GIE AGSI+ (Speicherdaten seit 2018), Open-Meteo (Temperaturen), eigene Berechnung"
-    return res
+    return vorausschau_zusatz(res)
 
 
 # ---------- Reichweite der Gasspeicher (Schätzung) ----------
@@ -1613,14 +1885,27 @@ def bnetza_gas():
     def tag_von(x):
         return x[6:10] + "-" + x[3:5] + "-" + x[0:2]
     # Der letzte Tag, für den alle drei Reihen Werte haben
-    tag = tag_von(xs[-1])
+    # Randtag prüfen: unvollständiger letzter Tag (< 60 % des Medians der 7 Vortage) wird verworfen, dann gilt der Vortag
+    imp_g = imp["Deutschland Import"]
     i_i = len(xs) - 1
-    i_e = xe.index(xs[-1]) if xs[-1] in xe else None
-    i_f = xf.index(xs[-1]) if xs[-1] in xf else None
+    verworfen = []
+    while i_i > 8:
+        vor = sorted(x for x in imp_g[max(0, i_i - 7):i_i] if x is not None)
+        med = vor[len(vor) // 2] if vor else None
+        if imp_g[i_i] is None or (med and imp_g[i_i] < 0.6 * med):
+            verworfen.append(tag_von(xs[i_i]))
+            i_i -= 1
+        else:
+            break
+    tag = tag_von(xs[i_i])
+    i_e = xe.index(xs[i_i]) if xs[i_i] in xe else None
+    i_f = xf.index(xs[i_i]) if xs[i_i] in xf else None
     if i_e is None or i_f is None:
         raise ValueError("Tage der Reihen passen nicht zusammen")
     tag_werte = {k: imp[k][i_i] for k in imp}
     out["tag"] = tag
+    if verworfen:
+        out["verworfene_randtage"] = verworfen
     out["import_land"] = {k: v for k, v in tag_werte.items() if k not in ("Deutschland Import", "LNG")}
     out["import_lng"] = tag_werte.get("LNG")
     out["import_gesamt"] = tag_werte["Deutschland Import"]
@@ -1631,7 +1916,7 @@ def bnetza_gas():
     out["netto_pipeline"] = round(out["import_gesamt"] - (out["import_lng"] or 0) - out["export_gesamt"], 1)
     out["netto_gesamt"] = round(out["import_gesamt"] - out["export_gesamt"] + out["foerderung"], 1)
     verlauf = []
-    for k in range(max(0, len(xs) - 14), len(xs)):
+    for k in range(max(0, i_i - 13), i_i + 1):
         d = xs[k]
         if d in xe and d in xf and imp["Deutschland Import"][k] is not None and exp["Deutschland Exporte"][xe.index(d)] is not None:
             verlauf.append([tag_von(d), round(imp["Deutschland Import"][k] - exp["Deutschland Exporte"][xe.index(d)] + (foe["Produktion"][xf.index(d)] or 0))])
@@ -1674,6 +1959,7 @@ def main():
         ("wetter.json", wetter), ("gas_historie.json", gas_historie), ("reichweite.json", reichweite),
         ("gas_europa.json", gas_europa), ("gas_anlagen.json", gas_anlagen),
         ("gaspreis.json", gaspreis), ("lng_tanks.json", lng_tanks), ("gas_umfeld.json", gas_umfeld), ("gas_stoerungen.json", gas_stoerungen), ("faktoren_extra.json", faktoren_extra), ("auslandseinfluss.json", auslandseinfluss), ("verbraucherpreise.json", verbraucherpreise), ("bnetza_gas.json", bnetza_gas), ("gas_vorausschau.json", gas_vorausschau),
+        ("strom_prognose.json", strom_prognose), ("strom_50hertz.json", strom_50hertz), ("weltraumwetter.json", weltraumwetter), ("frankreich.json", frankreich),
         # stromausfall.json: eigener Lauf alle 15 min (.github/workflows/ausfall.yml)
     ]
     for name, fn in jobs:
@@ -1688,6 +1974,15 @@ def main():
             print("FEHL pruefschleife", e, file=sys.stderr)
     meta = read("meta.json", {})
     meta["letzter_lauf"] = stamp()
+    # B1: Status je Datei: ok, seit wann Fehler, fachliches Datum der Daten (nur Quellen dieses Laufs werden aufgefrischt)
+    q = meta.get("quellen", {}) if isinstance(meta.get("quellen"), dict) else {}
+    for n_, st in QUELLEN_STATUS.items():
+        alt = q.get(n_, {})
+        q[n_] = {"ok": st["ok"], "letzter_versuch": stamp(), "fehler": None if st["ok"] else st["fehler"],
+                 "fehler_seit": None if st["ok"] else (alt.get("fehler_seit") or stamp()),
+                 "letzter_erfolg": stamp() if st["ok"] else alt.get("letzter_erfolg"), "fach_datum": st["fach_datum"]}
+    meta["quellen"] = q
+    meta["quellen_fehler"] = sorted(n_ for n_, v in q.items() if not v.get("ok"))
     write("meta.json", meta)
 
 

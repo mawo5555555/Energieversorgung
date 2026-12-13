@@ -2,14 +2,21 @@
 projekt: Energie Brandenburg (Web-App)
 status: läuft
 prioritaet: 2
-version: app v1.3.0 live, Modell v11
-naechster_schritt: 15-min-Ausfall-Lauf beobachten; ENTSO-E-Token als Secret ENTSOE_TOKEN eintragen, dann Grenzflüsse (A11)
+version: app v1.4.0 live, Modell v11
+naechster_schritt: v1.4.0 nach erstem GitHub-Lauf prüfen (neue Felder gas_vorausschau, meta.quellen); iPhone-Test; ENTSO-E-Token → Grenzflüsse; später Netztransparenz (Redispatch/NRV)
 wartet_auf: ENTSO-E-Antwort (Ticket #9483840), HA-Token auf iPhone
 chat: –
 zuletzt: 2026-12-13
 ---
 
 # Energie Brandenburg (Web-App) – Stand
+
+## 13.12.2026 (mittags) v1.4.0: Fable-Gesamtprüfung umgesetzt
+- Bericht `_analyse/FABLE-PRUEFUNG-GESAMT.md`, alle 10 Punkte: BNetzA-Randtag-Prüfung (09.12. verworfen, Historie korrigiert), Strompreis laufende Stunde + 2 SMARD-Wochendateien, `meta.quellen` je Datei, einheitliche Schwellen `app/schwellen.js` (100/200 mHz, 15 min Alter, Lagebild 40 min), Gas-Dauerregeln getrennt, Gas-Einordnung „X von 17 Wintern“ + Kälte-Wahrscheinlichkeit (Open-Meteo Ensemble), Kraftstoff Tagesmedian, neue Quellen strom_prognose/strom_50hertz/weltraumwetter/frankreich, Risiko-Kachel mit Ausfällen/NOAA/FR-Atom, iPhone: Minutenabruf nur meta+stromausfall, Schrift ≥ 11 px, 5 Reiter (Preise unter Mehr).
+- HA: `energie_abruf.yaml` stößt `ausfall.yml` alle 15 min an (GitHub-Cron nur noch :41 Reserve), Lagebild-veraltet-Push ab 40 min. Bahn eigene concurrency-Gruppe, daten.yml Push-Wiederholung.
+- Gegenprobe Verbrauch vs. Erzeugung+Import live (bd73677): IT jetzt „unsicher“, kein Land ≥ Stufe 2.
+- Fable prüft ganze App + neue Datenquellen → `_analyse/FABLE-PRUEFUNG-GESAMT.md`.
+- Geklärt: Maggie hängt direkt am Netz (ist selbst der Notstrom) → EASun 1 sieht Netzausfall direkt, „Netz vor Ort weg“ greift.
 
 ## 13.12.2026 (morgens) v1.2.2–1.3.0 + HA-Blackout-Alarme
 - Neue Quellen live: DB OpenBoards (20 Bahnhöfe), Cloudflare Radar (Ausfälle + Internetverkehr), Kraftwerke/Import (Energy-Charts). ENTSO-E A80 vorbereitet (wartet auf Token).

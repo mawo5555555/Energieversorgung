@@ -36,20 +36,32 @@
         (i[1] == null ? "–" : nf.format(i[1]) + (unit ? " " + unit : "")) + "</span></div>";
     }).join("");
   }
-  function gauge(pct, small, label) {
+  /* Tacho-Farbe: gegen das Band der Vorjahre am selben Kalendertag (gas_historie.json); ohne Band: feste Schwellen */
+  function farbeBand(pct, band) {
+    if (band && band.lo != null && band.hi != null) return pct < band.lo - 5 ? "var(--red)" : pct < band.lo ? "var(--orange)" : "var(--green)";
+    return pct < 30 ? "var(--red)" : pct < 60 ? "var(--orange)" : "var(--green)";
+  }
+  function gauge(pct, small, label, band) {
     var r = 44, c = 2 * Math.PI * r, f = Math.max(0, Math.min(100, pct)) / 100 * c;
-    var col = pct < 30 ? "var(--red)" : pct < 60 ? "var(--orange)" : "var(--green)";
+    var col = farbeBand(pct, band);
     return '<svg viewBox="0 0 100 100" role="img" aria-label="' + esc(label || "Füllstand") + '"><circle class="track" cx="50" cy="50" r="' + r + '" fill="none" stroke-width="10"/>' +
       '<circle class="arc" cx="50" cy="50" r="' + r + '" fill="none" stroke-width="10" stroke-linecap="round" style="stroke:' + col + '" stroke-dasharray="' + f.toFixed(1) + " " + c.toFixed(1) + '"/></svg>';
   }
   function lastVal(series) { for (var i = series.length - 1; i >= 0; i--) if (series[i][1] != null) return series[i]; return null; }
 
-  function renderSpeicherDE(d) {
+  function bandHeute(hist, tag) {
+    if (!hist || !hist.band || !tag) return null;
+    var t = new Date(tag + "T12:00:00Z"), doy = Math.round((t - Date.UTC(t.getUTCFullYear(), 0, 0, 12)) / 864e5), best = null;
+    hist.band.forEach(function (b) { if (b[1] != null && (!best || Math.abs(b[0] - doy) < Math.abs(best[0] - doy))) best = b; });
+    return best && Math.abs(best[0] - doy) <= 3 ? { lo: best[1], hi: best[2] } : null;
+  }
+  function renderSpeicherDE(d, hist) {
     var nd = noData(d, "Gasspeicher"); if (nd) return set("cSpeicherDE", nd);
     var h = errNote(d), de = d.deutschland;
     if (!de) h += hint(d.hinweis || "Keine Speicherdaten.");
-    else h += '<div class="gauge"><div>' + gauge(de.fuellstand_prozent, false, "Füllstand Deutschland") + '</div><div><div class="big">' + nf.format(de.fuellstand_prozent) + ' <span class="unit">%</span></div>' +
+    else h += '<div class="gauge"><div>' + gauge(de.fuellstand_prozent, false, "Füllstand Deutschland", bandHeute(hist, de.gastag)) + '</div><div><div class="big">' + nf.format(de.fuellstand_prozent) + ' <span class="unit">%</span></div>' +
       '<div class="num">Deutschland gesamt</div><p class="meta" style="margin-top:4px">' + nf.format(de.gas_twh) + " von " + nf.format(de.kapazitaet_twh) + " TWh</p></div></div>" +
+      (bandHeute(hist, de.gastag) ? '<p class="meta">Farbe: Vergleich mit dem Band der Vorjahre am selben Kalendertag (' + nf0.format(bandHeute(hist, de.gastag).lo) + " bis " + nf0.format(bandHeute(hist, de.gastag).hi) + " %).</p>" : "") +
       '<p class="meta">Einspeicherung ' + nf0.format(de.einspeicherung_gwh) + " GWh/Tag · Ausspeicherung " + nf0.format(de.ausspeicherung_gwh) + " GWh/Tag · Gastag " + esc(de.gastag) + "</p>" +
       spark(de.verlauf.map(function (p) { return [0, p[1]]; }), { label: "Füllstand Deutschland, 30 Tage", minSpan: 5 }) + '<p class="meta">Füllstand der letzten 30 Tage</p>';
     set("cSpeicherDE", h + meta(d, esc(d.quelle || "")));
@@ -157,6 +169,20 @@
       '<p class="meta">Tankinhalt und Ausspeisung der LNG-Terminals, letzter gemeldeter Gastag' + (de && de.gastag ? " " + esc(de.gastag) : "") + ". Einen Prozent-Füllstand melden die Terminals nicht.</p>" + meta(d, esc(d.quelle || "")));
   }
 
+  /* Kälte-Wahrscheinlichkeit der nächsten 2 Wochen (Open-Meteo-Ensemble, gas_vorausschau.json). Felder fehlen evtl. bis zum nächsten Online-Lauf. */
+  function kurzDat(s) { var d = new Date(String(s).slice(0, 10) + "T12:00:00"); return isNaN(d) ? "–" : d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }); }
+  function kaelteHtml(k) {
+    if (!k || !k.wochen || !k.wochen.length) return "";
+    var proz = function (x) { return x == null ? "–" : nf0.format(x <= 1 ? x * 100 : x) + " %"; };
+    var z = k.wochen.slice(0, 2).map(function (w) {
+      return "<li><strong>" + kurzDat(w.von) + "–" + kurzDat(w.bis) + ":</strong> kalt " + proz(w.p_kalt) + ", kälter als normal " + proz(w.p_unter_normal) + (w.median_prognose_c != null ? " (erwartet Ø " + nf.format(w.median_prognose_c) + " °C, normal " + nf.format(w.normal_c) + " °C)" : "") + "</li>";
+    }).join("");
+    return '<div class="kaelte"><h3>Kälte-Wahrscheinlichkeit, nächste 2 Wochen</h3><ul class="plain">' + z + '</ul><p class="meta">' + esc(k.schwelle_text || "") + ". " + esc(k.hinweis || "") + "</p></div>";
+  }
+  function winterSatz(v) {
+    if (!v || !v.leer_winter) return "";
+    return '<p class="hint">Im Vergleich der Wetterjahre: <strong>' + esc(v.leer_winter) + "</strong>" + (v.unter30_winter ? "; " + esc(v.unter30_winter) : "") + ". " + esc(v.winter_hinweis || "Importe werden als gleichbleibend angenommen; der Markt reagiert in Wirklichkeit.") + "</p>";
+  }
   function renderVorausschau(d, pv) {
     var nd = noData(d, "Vorausschau"); if (nd) return set("cVorausschau", nd);
     var pvx = "";
@@ -193,7 +219,7 @@
         }).join("") + '</table><p class="meta">Zum Vergleich: Die Initiative Energien Speichern (INES) rechnet für den Winter 2026/27 beim Kältejahr 2010 mit Fehlmengen von bis zu 6,6 TWh im Monat (Quelle: topagrar, 11.11.2026). Unsere Fehlmengen sind <strong>deutlich größer</strong>. Mögliche Gründe: Die Modellkurve wird hier über den Bereich hinaus verlängert, den die Daten seit 2018 belegen (kältester Winter dort im Mittel 1,6 °C, hier etwa −1 °C), und wir rechnen keine zusätzlichen Importe aus Nachbarspeichern ein, INES schon. Lies die Werte als <strong>Obergrenze eines extremen Falls</strong>, nicht als Erwartung.</p>';
     }
     var oi = d.ohne_importe;
-    set("cVorausschau", errNote(d) +
+    set("cVorausschau", errNote(d) + kaelteHtml(d.kaelte_wahrscheinlichkeit) + winterSatz(d) +
       "<p style=\"margin:0 0 6px\">Ausgangslage " + esc(al.gastag) + ": <strong>" + nf.format(al.fuellstand_prozent) + " %</strong> (" + nf.format(al.gas_twh) + " TWh). Die Berechnung nutzt die Temperaturvorhersage bis " + esc(al.wetter_bis || "–") + ", danach das mittlere Klima seit 2018.</p>" +
       '<svg viewBox="0 0 ' + W + " " + H + '" style="width:100%;height:auto" role="img" aria-label="Voraussichtlicher Füllstand Deutschland bis 31. März">' + g + "</svg>" +
       '<p class="meta">Durchgezogen: Ausspeicherleistung bleibt auf dem höchsten beobachteten Niveau. Gestrichelt: Leistung sinkt bei niedrigem Füllstand (Annahme). Grau: tatsächlicher Verlauf im Vorjahr.</p>' +
@@ -526,10 +552,11 @@
     if (!d.meldungen) return set("cStoerungen", errNote(d) + hint("Keine Daten."));
     function dat(s) { return s ? new Date(s + "T12:00:00").toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit" }) : "offen"; }
     var rows = d.meldungen.slice(0, 12).map(function (m) {
-      return "<tr><td>" + esc(m.anlage || m.ereignis || "–") + '<div class="meta" style="margin:0">' + esc(m.betreiber || "") + (m.richtung ? " · " + esc(m.richtung) : "") + (m.ereignis ? " · " + esc(m.ereignis) : "") + '</div>' + (m.hinweis ? '<div class="meta" style="margin:0">' + esc(m.hinweis.slice(0, 110)) + (m.hinweis.length > 110 ? " …" : "") + "</div>" : "") + '</td><td>' + esc(m.art || "–") + '</td><td class="n">' + dat(m.von) + " – " + dat(m.bis) + '</td><td class="n">' + (m.nicht_verfuegbar_gwh == null ? "–" : nf0.format(m.nicht_verfuegbar_gwh)) + (m.technisch_gwh ? " von " + nf0.format(m.technisch_gwh) : "") + "</td></tr>";
+      return "<tr><td>" + esc(m.anlage || m.ereignis || "–") + '<div class="meta" style="margin:0">' + esc(m.betreiber || "") + (m.richtung ? " · " + esc(m.richtung) : "") + (m.ereignis ? " · " + esc(m.ereignis) : "") + '</div>' + (m.hinweis ? '<div class="meta" style="margin:0">' + esc(m.hinweis.slice(0, 110)) + (m.hinweis.length > 110 ? " …" : "") + "</div>" : "") + '</td><td class="mob-aus">' + esc(m.dauer ? "Dauerregel" : m.art || "–") + '</td><td class="n">' + dat(m.von) + " – " + dat(m.bis) + '</td><td class="n">' + (m.nicht_verfuegbar_gwh == null ? "–" : nf0.format(m.nicht_verfuegbar_gwh)) + (m.technisch_gwh ? " von " + nf0.format(m.technisch_gwh) : "") + "</td></tr>";
     }).join("");
-    set("cStoerungen", errNote(d) + '<div class="big">' + d.anzahl + ' <span class="unit">Meldungen (' + d.geplant + " geplant, " + d.ungeplant + ' ungeplant)</span></div><p class="meta" style="margin-top:4px">Einschränkungen der Transportkapazität im deutschen Gasnetz in den nächsten 180 Tagen, zusammen ' + nf0.format(d.summe_nicht_verfuegbar_gwh) + " GWh/Tag.</p>" +
-      '<table><tr><th>Anlage</th><th>Art</th><th class="n">Zeitraum</th><th class="n">nicht verfügbar GWh/Tag</th></tr>' + rows + "</table>" +
+    set("cStoerungen", errNote(d) + '<div class="big">' + d.anzahl + ' <span class="unit">Meldungen (' + d.geplant + " geplant, " + d.ungeplant + " ungeplant" + (d.dauerregeln ? ", " + d.dauerregeln + " Dauerregeln" : "") + ')</span></div><p class="meta" style="margin-top:4px">Einschränkungen der Transportkapazität im deutschen Gasnetz in den nächsten 180 Tagen, zusammen ' + nf0.format(d.summe_nicht_verfuegbar_gwh) + " GWh/Tag." +
+      (d.dauerregeln ? " Davon sind " + nf0.format(d.dauerregeln_summe_gwh || 0) + " GWh/Tag Dauerregeln (mehrjährige Standardtexte zu Auktionen, kein aktueller Vorfall)." : "") + "</p>" +
+      '<table><tr><th>Anlage</th><th class="mob-aus">Art</th><th class="n">Zeitraum</th><th class="n">nicht verfügbar GWh/Tag</th></tr>' + rows + "</table>" +
       '<p class="hint">Das sind eingeschränkte Transportkapazitäten, keine ausgefallenen Gasmengen. Viele Meldungen sind langfristige Kapazitätsbeschränkungen oder laufen bis weit in die Zukunft. Ob sich eine Einschränkung auf die Gasflüsse auswirkt, zeigen die Meldungen nicht. Probleme im Schiffsverkehr zu LNG-Terminals und Wartungen im Ausland (z. B. Norwegen) sind hier nicht erfasst, dazu habe ich keine offene Datenquelle gefunden.</p>' + meta(d, esc(d.quelle || "")));
   }
   function renderVersorgung(v, u) {
@@ -747,10 +774,19 @@
       '<p class="meta">Einspeisung der deutschen LNG-Terminals ins Gasnetz am ' + esc(d.tag) + "</p>" + meta(d, esc(d.quelle || "")));
   }
 
+  function uhrzeit(ms) { return new Date(ms).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }); }
   function renderPreis(d) {
     var nd = noData(d, "Strompreis"); if (nd) return set("cPreis", nd);
-    var p = d.preis_eur_mwh;
-    set("cPreis", errNote(d) + (p == null ? hint("Kein Preis verfügbar.") : '<div class="big">' + nf2.format(p) + ' <span class="unit">€/MWh</span></div>' + spark(d.preis_verlauf || [], { label: "Strompreis, 48 Stunden" }) + '<p class="meta">Day-Ahead-Preis Deutschland/Luxemburg, letzte 48 Stunden</p>') + meta(d, "SMARD.de, CC BY 4.0"));
+    var pa = d.preis_aktuell, p = pa && pa.eur_mwh != null ? pa.eur_mwh : d.preis_eur_mwh;
+    var auf = pa && pa.aufloesung ? pa.aufloesung : "Stundenmittel, Day-Ahead";
+    var zeit = pa && pa.zeit_ms ? "ab " + uhrzeit(pa.zeit_ms) + " Uhr" : "";
+    var m = d.preis_morgen, morgen = "";
+    if (m && (m.mittel != null || m.verlauf)) {
+      morgen = '<h3>Morgen (Day-Ahead)</h3><p class="meta" style="margin-top:0">Ø ' + nf0.format(m.mittel) + " €/MWh, niedrigster " + nf0.format(m.min) + ", höchster " + nf0.format(m.max) + " €/MWh.</p>" +
+        spark((m.verlauf || []).map(function (x) { return Array.isArray(x) ? x : [0, x]; }), { label: "Strompreis morgen" });
+    }
+    set("cPreis", errNote(d) + (p == null ? hint("Kein Preis verfügbar.") : '<div class="big">' + nf2.format(p) + ' <span class="unit">€/MWh</span></div><p class="meta" style="margin-top:4px">Aktuell ' + esc(zeit) + " · " + esc(auf) + "</p>" +
+      spark(d.preis_verlauf || [], { label: "Strompreis, letzte 48 Stunden" }) + '<p class="meta">Verlauf der letzten 48 Stunden bis jetzt. Day-Ahead-Preis Deutschland/Luxemburg.</p>' + morgen) + meta(d, "SMARD.de, CC BY 4.0"));
   }
   function renderMix(d) {
     var nd = noData(d, "Stromerzeugung"); if (nd) return set("cMix", nd);
@@ -765,21 +801,33 @@
   function renderFreq(d) {
     var nd = noData(d, "Netzfrequenz"); if (nd) return set("cFreq", nd);
     if (d.hz == null) return set("cFreq", errNote(d) || hint("Keine Frequenz verfügbar."));
-    var dev = Math.abs(d.hz - 50), cls = dev < 0.05 ? "" : dev < 0.2 ? "warn" : "bad", txt = dev < 0.05 ? "im Normalbereich" : dev < 0.2 ? "leicht abweichend" : "deutliche Abweichung";
+    var S = window.Schwellen, t = S.freqZeit(d), frisch = S.freqFrisch(d), st = frisch ? S.freqStufe(S.freqAbw(d.hz)) : "grau";
+    var cls = { gruen: "", gelb: "warn", rot: "bad", grau: "grau" }[st], txt = { gruen: "im Normalbereich", gelb: "leicht abweichend", rot: "deutliche Abweichung", grau: "älter als 15 min, nicht bewertet" }[st];
     set("cFreq", errNote(d) + '<div class="big">' + nf3.format(d.hz) + ' <span class="unit">Hz</span> <span class="pill ' + cls + '">' + txt + "</span></div>" +
+      '<p class="meta" style="margin-top:4px">Einzelwert von ' + esc(S.uhrzeit(t)) + " Uhr</p>" +
       spark(d.verlauf || [], { label: "Netzfrequenz, 24 Stunden", mid: 50, min: 49.9, max: 50.1 }) +
-      '<p class="meta">Sollwert 50,000 Hz, Normalbereich ±0,05 Hz. Gestrichelt: 50 Hz. Verlauf der letzten 24 Stunden.</p>' +
-      meta(d, "Quelle: " + esc(d.quelle || "") + ". Der Wert ist eine Momentaufnahme beim letzten Abruf, nicht live."));
+      '<p class="meta">Sollwert 50,000 Hz. Gelb ab ' + S.freq.gelb + " mHz, rot ab " + S.freq.rot + " mHz Abweichung. Gestrichelt: 50 Hz. Verlauf der letzten 24 Stunden, ein Wert je Abruf.</p>" +
+      meta(d, "Quelle: " + esc(d.quelle || "") + ". Momentaufnahme beim letzten Abruf, nicht live."));
+  }
+
+  function renderStrom50(d) {
+    var nd = noData(d, "Strom 50Hertz"); if (nd) return set("cStrom50", nd);
+    var a = d.aktuell_mw;
+    if (!a) return set("cStrom50", errNote(d) || hint("Keine Daten für die Regelzone."));
+    var items = [["Verbrauch (Last)", a.last], ["Wind an Land", a.wind_onshore], ["Photovoltaik", a.pv], ["Braunkohle", a.braunkohle], ["Erdgas", a.erdgas]];
+    set("cStrom50", errNote(d) + '<div class="big">' + (d.anteil_wind_pv_an_last_prozent != null ? nf0.format(d.anteil_wind_pv_an_last_prozent) : "–") + ' <span class="unit">% Wind + Sonne an der Last</span></div>' +
+      bars(items, "MW", Math.max.apply(null, items.map(function (i) { return i[1] || 0; })) || 1) +
+      '<p class="meta">Regelzone 50Hertz (Berlin, Brandenburg und der Norden und Osten Deutschlands), nicht nur Brandenburg. Viertelstundenwerte' + (d.daten_stand_ms ? " von " + when(d.daten_stand_ms) : "") + ", rund 45 Minuten Verzug.</p>" + meta(d, "SMARD.de, CC BY 4.0"));
   }
 
   function renderKraft(d) {
     var nd = noData(d, "Kraftstoff"); if (nd) return set("cKraft", nd);
     if (!d.preise) return set("cKraft", errNote(d) + hint(d.hinweis || "Keine Preise."));
     var n = { diesel: "Diesel", e5: "Super E5", e10: "Super E10" }, rows = Object.keys(d.preise).map(function (k) {
-      var p = d.preise[k]; return "<tr><td>" + n[k] + '</td><td class="n">' + nf2.format(p.min) + '</td><td class="n"><strong>' + nf2.format(p.median) + '</strong></td><td class="n">' + nf2.format(p.max) + '</td><td class="n">' + p.anzahl + "</td></tr>";
+      var p = d.preise[k]; return "<tr><td>" + n[k] + '</td><td class="n">' + nf2.format(p.min) + '</td><td class="n"><strong>' + nf2.format(p.median) + '</strong></td><td class="n mob-aus">' + nf2.format(p.max) + '</td><td class="n mob-aus">' + p.anzahl + "</td></tr>";
     }).join("");
-    set("cKraft", errNote(d) + '<table><tr><th>Sorte</th><th class="n">günstigste €/l</th><th class="n">mittlere €/l</th><th class="n">teuerste €/l</th><th class="n">Tankstellen</th></tr>' + rows + "</table>" +
-      '<p class="meta">Nur geöffnete Tankstellen in Brandenburg (' + d.stationen + " erfasst).</p>" + meta(d, esc(d.quelle || "")));
+    set("cKraft", errNote(d) + '<table><tr><th>Sorte</th><th class="n">günstigste €/l</th><th class="n">mittlere €/l</th><th class="n mob-aus">teuerste €/l</th><th class="n mob-aus">Tankstellen</th></tr>' + rows + "</table>" +
+      '<p class="meta">Nur geöffnete Tankstellen in Brandenburg (' + d.stationen + " erfasst). Auf dem Telefon sind die Spalten „teuerste“ und „Tankstellen“ ausgeblendet; breiter Bildschirm zeigt alle.</p>" + meta(d, esc(d.quelle || "")));
   }
 
   function renderOel(d) {
@@ -799,9 +847,9 @@
   }
   // Abbildung Kachel -> (Funktion, Dateien). Reihenfolge der Dateien = Argumente.
   var R = {
-    cSpeicherDE: [renderSpeicherDE, ["gas_speicher"]], cSpeicherBB: [renderSpeicherBB, ["gas_speicher"]],
+    cSpeicherDE: [renderSpeicherDE, ["gas_speicher", "gas_historie"]], cSpeicherBB: [renderSpeicherBB, ["gas_speicher"]],
     cLng: [renderLngEin, ["gas_lng"]], cPipe: [renderPipe, ["gas_pipeline", "bnetza_gas"]],
-    cPreis: [renderPreis, ["strom"]], cMix: [renderMix, ["strom"]], cFreq: [renderFreq, ["frequenz"]], cKraft: [renderKraft, ["kraftstoff"]],
+    cPreis: [renderPreis, ["strom"]], cMix: [renderMix, ["strom"]], cFreq: [renderFreq, ["frequenz"]], cStrom50: [renderStrom50, ["strom_50hertz"]], cKraft: [renderKraft, ["kraftstoff"]],
     cOel: [renderOel, ["rohoel"]], cReichDE: [renderReich, ["reichweite", "gas_vorausschau"]], cHist: [renderHist, ["gas_historie"]],
     cWetter: [renderWetter, ["wetter"]], cEuropa: [renderEuropa, ["gas_europa"]], cAnlagen: [renderAnlagen, ["gas_anlagen"]],
     cTtf: [renderTtf, ["gaspreis", "gas_preisanalyse"]], cLngTanks: [renderLngTanks, ["lng_tanks"]], cUmfeld: [renderUmfeld, ["gas_umfeld"]],
@@ -815,7 +863,7 @@
     cVersorgung: [renderVersorgung, ["gas_vorausschau", "gas_umfeld_vorausschau"]]
   };
   window.LegacyRender = {
-    R: R, state: state, setScope: rerenderScope, esc: esc, when: when, nf: nf, nf0: nf0, nf2: nf2, nf3: nf3, spark: spark,
+    kaelteHtml: kaelteHtml, R: R, state: state, setScope: rerenderScope, esc: esc, when: when, nf: nf, nf0: nf0, nf2: nf2, nf3: nf3, spark: spark,
     faktoren: function (alle) { state.alle = alle; renderFaktoren(alle); },
     ids: Object.keys(R).concat(["cReichBB", "cFaktoren"]),
     waehleSzenario: function (k) { state.sel = k; }

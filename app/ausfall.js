@@ -89,7 +89,7 @@
     var d = werte.map(function (v, i) { return (i ? "L" : "M") + (i / (werte.length - 1) * 200).toFixed(1) + " " + (28 - (v - mn) / (mx - mn) * 26).toFixed(1); }).join(" ");
     return '<svg class="af-spark" viewBox="0 0 200 30" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '" fill="none" stroke="' + farbe + '" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>';
   }
-  function fStufe(abwMhz) { return abwMhz < 100 ? "gut" : abwMhz < 200 ? "warn" : "schlecht"; }
+  function fStufe(abwMhz) { return { gruen: "gut", gelb: "warn", rot: "schlecht", grau: "" }[window.Schwellen.freqStufe(abwMhz)]; }
   function kachelLive(k, titel, wert, unter, extra) { return '<div class="af-live-k ' + k + '"><span class="af-live-t">' + esc(titel) + '</span><b>' + wert + '</b><small>' + unter + '</small>' + (extra || "") + "</div>"; }
   function liveZeigen() {
     var el = root && root.querySelector("#af-live"); if (!el) return;
@@ -101,13 +101,14 @@
       var zn = HA.ref && HA.ref.nord && HA.zustand[HA.ref.nord]; if (zn && isFinite(parseFloat(zn.state))) liveDaten.nordHA = parseFloat(zn.state);
       (HA.quellen || []).forEach(function (q) { var s = HA.zustand[q.id]; var v = s && parseFloat(s.state); if (q.an && isFinite(v) && v > 40) eigene.push(v); });
     }
-    var fq = A().daten.frequenz, dHz = haF || (eigene.length ? eigene.reduce(function (a, b) { return a + b; }, 0) / eigene.length : null) || (fq && fq.hz);
+    var fq = A().daten.frequenz, SW = window.Schwellen, dateiFrisch = SW.freqFrisch(fq), dHz = haF || (eigene.length ? eigene.reduce(function (a, b) { return a + b; }, 0) / eigene.length : null) || (fq && fq.hz);
     if (dHz) {
-      var ab = Math.round(Math.abs(dHz - 50) * 1000), quelle = haF ? (HA.ref.live ? "live über Home Assistant (alle 10 s)" : "über Home Assistant (Energy-Charts, 1 min)") : eigene.length ? "live, " + eigene.length + " eigene Messpunkte" : "Datenabruf " + alter(fq.stand);
-      h.push(kachelLive(fStufe(ab), "Netzfrequenz Deutschland/Kontinent", dHz.toLocaleString("de-DE", { minimumFractionDigits: 3 }) + " Hz", esc(quelle) + " · " + (dHz >= 50 ? "+" : "−") + ab + " mHz"));
-      if (ab >= 200) alarm.push("Kontinent " + ab + " mHz");
+      var ab = Math.round(Math.abs(dHz - 50) * 1000), istDatei = !haF && !eigene.length, bewertet = !istDatei || dateiFrisch;
+      var quelle = haF ? (HA.ref.live ? "live über Home Assistant (alle 10 s)" : "über Home Assistant (Energy-Charts, 1 min)") : eigene.length ? "live, " + eigene.length + " eigene Messpunkte" : "Einzelwert von " + SW.uhrzeit(SW.freqZeit(fq)) + " Uhr" + (dateiFrisch ? "" : " (älter als 15 min, nicht bewertet)");
+      h.push(kachelLive(bewertet ? fStufe(ab) : "", "Netzfrequenz Deutschland/Kontinent", dHz.toLocaleString("de-DE", { minimumFractionDigits: 3 }) + " Hz", esc(quelle) + " · " + (dHz >= 50 ? "+" : "−") + ab + " mHz"));
+      if (bewertet && ab >= SW.freq.rot) alarm.push("Kontinent " + ab + " mHz");
     }
-    if (liveDaten.nordHA) { var an = Math.round(Math.abs(liveDaten.nordHA - 50) * 1000); h.push(kachelLive(an < 100 ? "gut" : an < 200 ? "warn" : "schlecht", "Netzfrequenz Nordeuropa", liveDaten.nordHA.toLocaleString("de-DE", { minimumFractionDigits: 3 }) + " Hz", "Statnett über Home Assistant · " + (liveDaten.nordHA >= 50 ? "+" : "−") + an + " mHz")); if (an >= 200) alarm.push("Nordeuropa " + an + " mHz"); }
+    if (liveDaten.nordHA) { var an = Math.round(Math.abs(liveDaten.nordHA - 50) * 1000); h.push(kachelLive(fStufe(an), "Netzfrequenz Nordeuropa", liveDaten.nordHA.toLocaleString("de-DE", { minimumFractionDigits: 3 }) + " Hz", "Statnett über Home Assistant · " + (liveDaten.nordHA >= 50 ? "+" : "−") + an + " mHz")); if (an >= window.Schwellen.freq.rot) alarm.push("Nordeuropa " + an + " mHz"); }
     var gb = liveDaten.gb;
     if (gb && gb.length) {
       var w = gb.map(function (x) { return x[1]; }), last = w[w.length - 1], mx = Math.max.apply(null, w.map(function (v) { return Math.abs(v - 50); }));
@@ -164,7 +165,7 @@
     var gelb = codes.filter(function (c) { return L[c].stufe >= 2; });
     var kunden = (d.punkte || []).filter(function (p) { return !p.g; }).reduce(function (a, p) { return a + (p.k || 0); }, 0);
     var stoer = (d.punkte || []).filter(function (p) { return !p.g; }).length;
-    var fq = A().daten.frequenz, hz = fq && fq.hz, dv = hz ? Math.abs(hz - 50) : null;
+    var fq = A().daten.frequenz, hz = fq && fq.hz != null && window.Schwellen.freqFrisch(fq) ? fq.hz : null, dv = hz ? Math.abs(hz - 50) : null;
     var h = [];
     if ((d.quellen_alarm || []).length) h.push(chip("schlecht", d.quellen_alarm.length + " europäische Quellen antworten nicht", "Gleichzeitig ausgefallen: " + d.quellen_alarm.join(", ") + ". Das kann auf einen Großausfall hindeuten."));
     h.push(chip(gelb.length ? "warn" : "gut", gelb.length ? gelb.length + " Länder auffällig" : "Europa ruhig", gelb.map(function (c) { return L[c].name; }).join(", ") || "keine Häufung"));
@@ -174,13 +175,13 @@
     var fr = d.frequenz || {};
     ["GB", "NORD"].forEach(function (k) { if (fr[k]) fz.push({ name: k === "GB" ? "Großbritannien" : "Nordeuropa", hz: fr[k].hz, abw: fr[k].abw_mhz }); });
     if (fz.length) {
-      // Normalband: Kontinent ±100 mHz, GB ±200 mHz, Nordeuropa ±100 mHz (kleinere Netze schwanken mehr)
-      var grenze = { Kontinent: 100, "Großbritannien": 200, Nordeuropa: 100 };
+      // Normalband: Kontinent und Nordeuropa laut gemeinsamer Tabelle (gelb ab 100 mHz), GB ±200 mHz (kleineres Netz schwankt mehr)
+      var grenze = { Kontinent: window.Schwellen.freq.gelb, "Großbritannien": 200, Nordeuropa: window.Schwellen.freq.gelb };
       var rel = Math.max.apply(null, fz.map(function (f) { return f.abw / grenze[f.name]; })), mx = Math.max.apply(null, fz.map(function (f) { return f.abw; }));
       h.push(chip(rel < 1 ? "gut" : rel < 2 ? "warn" : "schlecht", rel < 1 ? "Netzfrequenz stabil" : "Frequenzabweichung " + mx + " mHz", fz.map(function (f) { return f.name + " " + f.hz.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 3 }); }).join(" · ")));
     }
-    var altMin = (Date.now() - Date.parse(d.stand)) / 60000;
-    h.push(chip(altMin > 90 ? "schlecht" : "", "Stand " + zeit(d.stand), altMin > 90 ? alter(d.stand) + " – Lagebild veraltet (Abruf hängt oder Server weg)" : alter(d.stand)));
+    var altMin = (Date.now() - Date.parse(d.stand)) / 60000, veraltet = altMin * 60000 > window.Schwellen.ausfallVeraltet;
+    h.push(chip(veraltet ? "schlecht" : "", "Stand " + zeit(d.stand), veraltet ? alter(d.stand) + " – Lagebild veraltet (Abruf hängt oder Server weg)" : alter(d.stand)));
     if ((d.veraltet || []).length) h.push(chip("warn", d.veraltet.length + " Länder ohne frische Verbrauchswerte", "Älter als 6 h, nicht bewertet: " + d.veraltet.join(", ")));
     root.querySelector("#af-chips").innerHTML = h.join("");
   }

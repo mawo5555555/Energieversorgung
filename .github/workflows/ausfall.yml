@@ -4,7 +4,7 @@ name: Ausfälle abrufen
 # Zeitbudget im Skript (AUSFALL_BUDGET_S), schnelle Quellen zuerst; Energy-Charts höchstens alle 2 h.
 on:
   schedule:
-    - cron: "4,19,34,49 * * * *"
+    - cron: "41 * * * *"   # Reserve; Takt alle 15 min kommt aus Home Assistant (energie_ausfall_15min)
   workflow_dispatch:
 
 permissions:

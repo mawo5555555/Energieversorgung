@@ -157,16 +157,21 @@
     aus.forEach(function (a) { a.m = a.s / a.n; });
     return { reihe: aus, breite: breite };
   }
+  /* Schwellenlinien aus der gemeinsamen Tabelle (window.Schwellen): gelb ab 100 mHz, rot ab 200 mHz */
+  function schwellenLinien() {
+    var S = window.Schwellen, g = S.freq.gelb / 1000, r = S.freq.rot / 1000;
+    return [{ y: 50, klasse: "l-soll" }, { y: 50 - g, klasse: "l-gelb", text: zahl(50 - g, 2) }, { y: 50 + g, klasse: "l-gelb", text: zahl(50 + g, 2) }, { y: 50 - r, klasse: "l-rot", text: zahl(50 - r, 2) }, { y: 50 + r, klasse: "l-rot", text: zahl(50 + r, 2) }];
+  }
   function zeichneVerlauf() {
     var box = $("#f-chart", el), w = fenster(); if (!box || !w) return;
     var min = N.minuten(w.x0, w.x1);
     var b = buendeln(min, w.x0, w.x1, Math.max(200, box.clientWidth - 46));
     var lo = 50, hi = 50; min.forEach(function (p) { lo = Math.min(lo, p.lo); hi = Math.max(hi, p.hi); });
-    var halb = Math.max(F.ymodus === "schwellen" ? 0.165 : 0.025, Math.max(50 - lo, hi - 50) * 1.12);
+    var halb = Math.max(F.ymodus === "schwellen" ? 0.23 : 0.025, Math.max(50 - lo, hi - 50) * 1.12);
     diagramm(box, {
       x0: w.x0, x1: w.x1, y0: 50 - halb, y1: 50 + halb, hoehe: 250, titel: "Netzfrequenz " + zeit(w.x0) + " bis " + zeit(w.x1), marke: F.marke,
       zonen: [{ y0: 49.95, y1: 50.05, klasse: "z-normal" }],
-      linien: [{ y: 50, klasse: "l-soll" }, { y: 49.9, klasse: "l-gelb", text: "49,90" }, { y: 50.1, klasse: "l-gelb", text: "50,10" }, { y: 49.85, klasse: "l-rot", text: "49,85" }, { y: 50.15, klasse: "l-rot", text: "50,15" }],
+      linien: schwellenLinien(),
       serien: [{ farbe: BLAU, luecke: b.breite * 3, band: b.reihe.map(function (p) { return [p.t, p.lo, p.hi]; }), pts: b.reihe.map(function (p) { return [p.t, p.m]; }), breite: 1.3 }],
       hilfe: "Antippen zeigt den Wert, seitlich ziehen verschiebt den Zeitraum.",
       info: function (t) {
@@ -191,8 +196,8 @@
     var pz = function (a) { return zahl(a / n * 100, a / n < 0.01 && a ? 2 : 1) + " % der Zeit"; };
     var soll = Math.round((Math.min(w.x1, w.g.bis) - Math.max(w.x0, w.g.von)) / 1000);
     box.innerHTML = '<div class="kz-gitter">' +
-      kz("Tiefster Wert", zahl(lo.lo, 3) + " Hz", mhz(lo.lo) + " · " + zeit(lo.t), lo.lo < 49.9 ? "gelb" : "") +
-      kz("Höchster Wert", zahl(hi.hi, 3) + " Hz", mhz(hi.hi) + " · " + zeit(hi.t), hi.hi > 50.1 ? "gelb" : "") +
+      kz("Tiefster Wert", zahl(lo.lo, 3) + " Hz", mhz(lo.lo) + " · " + zeit(lo.t), lo.lo <= 50 - window.Schwellen.freq.gelb / 1000 ? "gelb" : "") +
+      kz("Höchster Wert", zahl(hi.hi, 3) + " Hz", mhz(hi.hi) + " · " + zeit(hi.t), hi.hi >= 50 + window.Schwellen.freq.gelb / 1000 ? "gelb" : "") +
       kz("Streuung", zahl(Math.sqrt(q / n) * 1000, 1) + " mHz", "Standardabweichung, Mittel " + zahl(M, 4) + " Hz") +
       kz("Außerhalb ±0,05", dauer(a05), pz(a05)) +
       kz("Außerhalb ±0,10", dauer(a10), pz(a10), a10 ? "gelb" : "gut") +
@@ -231,7 +236,7 @@
     var mn = Math.min.apply(null, werte), mx = Math.max.apply(null, werte), rand = Math.max(0.006, (mx - mn) * 0.15);
     diagramm($("#f-lupe-chart", el), {
       x0: s[0][0], x1: s[s.length - 1][0], y0: mn - rand, y1: mx + rand, hoehe: 190, titel: "Sekundenwerte",
-      linien: [{ y: 50, klasse: "l-soll" }, { y: 49.9, klasse: "l-gelb", text: "49,90" }, { y: 50.1, klasse: "l-gelb", text: "50,10" }, { y: 49.85, klasse: "l-rot", text: "49,85" }, { y: 50.15, klasse: "l-rot", text: "50,15" }],
+      linien: schwellenLinien(),
       serien: [{ farbe: "#ffffff", pts: s, luecke: 3000, breite: 1.8 }],
       info: function (t) { var p = s[Math.max(0, Math.min(s.length - 1, Math.round((t - s[0][0]) / 1000)))]; return "<b>" + uhr(p[0], true) + "</b> · " + (p[1] == null ? "kein Wert" : zahl(p[1], 3) + " Hz (" + mhz(p[1]) + ")"); }
     });
@@ -239,7 +244,7 @@
   function kopfKarte() {
     var k = $("#f-jetzt", el), g = N.grenzen(); if (!k) return;
     if (!g) { k.innerHTML = '<p class="leer">' + (N.fehler ? "Frequenzdaten konnten nicht geladen werden (" + esc(N.fehler) + ")." : "Noch keine Frequenzdaten vorhanden.") + "</p>"; return; }
-    var d = Math.abs(g.hz - 50), st = d < 0.05 ? ["gruen", "✓", "Normalbereich"] : d < 0.1 ? ["gelb", "!", "leichte Abweichung"] : ["rot", "▲", "deutliche Abweichung"];
+    var SW = window.Schwellen, frisch = Date.now() - g.bis <= SW.freq.maxAlter, sf = frisch ? SW.freqStufe(SW.freqAbw(g.hz)) : "grau", st = { gruen: ["gruen", "✓", "Normalbereich"], gelb: ["gelb", "!", "leichte Abweichung"], rot: ["rot", "▲", "deutliche Abweichung"], grau: ["grau", "?", "älter als 15 min, nicht bewertet"] }[sf];
     k.innerHTML = '<div class="hero-kopf"><span class="hero-ueber">Letzter Wert</span><span class="ampel ' + st[0] + '"><b aria-hidden="true">' + st[1] + "</b>" + st[2] + "</span></div>" +
       '<div class="gross">' + zahl(g.hz, 3) + "<small>Hz</small></div>" +
       '<p class="meta">' + mhz(g.hz) + " · Stand " + zeit(g.bis, true) + " (" + alter(g.bis) + "). Kein Live-Wert: die Reihe wird etwa stündlich nachgeladen.</p>";
@@ -292,7 +297,7 @@
       var mein = el;
       N.laden().then(function () { if (el !== mein) return; standAlt = N.index && N.index.stand; alles(); });
     },
-    tick: function () { var mein = el; N.laden().then(function () { if (el === mein && el && N.index && N.index.stand !== standAlt) { standAlt = N.index.stand; alles(); } }); },
+    tick: function () { if (!A().neuerLauf) return; var mein = el; N.laden().then(function () { if (el === mein && el && N.index && N.index.stand !== standAlt) { standAlt = N.index.stand; alles(); } }); },
     breite: function () { if (el) { zeichneVerlauf(); zeichneLupe(); } },
     zu: function () { el = null; }
   };
