@@ -99,5 +99,7 @@
    "aktiv_jetzt": true,
    "dauer": true
   }
- ]
+ ],
+ "fehler": "HTTPError: HTTP Error 502: Bad Gateway",
+ "fehler_stand": "2026-12-13T08:05:07Z"
 }
