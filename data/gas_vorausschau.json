@@ -3940,15 +3940,15 @@
   },
   {
    "fall": "Kältewelle in den Nachbarländern, 14 Tage im Januar (weniger Importe)",
-   "gwh_tag": 148,
-   "schwach": false,
+   "gwh_tag": 79,
+   "schwach": true,
    "normal": {
-    "fuellstand_ziel_tag": 20.1,
-    "fuellstand_ende": 5.7,
+    "fuellstand_ziel_tag": 20.5,
+    "fuellstand_ende": 6.1,
     "erreicht": {
      "30": "2027-01-17",
      "20": "2027-02-02",
-     "10": "2027-02-28"
+     "10": "2027-03-01"
     },
     "fehl_twh": 0.0,
     "fehl_tage": 0,
@@ -3956,17 +3956,17 @@
     "fehl_spitze_gwh": 0
    },
    "kalt": {
-    "fuellstand_ziel_tag": 13.7,
+    "fuellstand_ziel_tag": 13.9,
     "fuellstand_ende": 0.4,
     "erreicht": {
      "30": "2027-01-12",
-     "20": "2027-01-23",
+     "20": "2027-01-24",
      "10": "2027-02-07"
     },
-    "fehl_twh": 29.24,
-    "fehl_tage": 52,
-    "fehl_erster": "2027-01-18",
-    "fehl_spitze_gwh": 1114
+    "fehl_twh": 28.29,
+    "fehl_tage": 49,
+    "fehl_erster": "2027-01-20",
+    "fehl_spitze_gwh": 1101
    }
   },
   {
@@ -4303,7 +4303,7 @@
   "verbrauch_tag_twh": 2.48,
   "tage": 45
  },
- "stand": "2026-12-13T17:05:07Z",
+ "stand": "2026-12-13T18:05:09Z",
  "modell_version": 11,
  "rueckrechnung_lowo": {
   "netto": {
@@ -4504,7 +4504,7 @@
  "winter_gesamt": 17,
  "winter_hinweis": "Importe werden als gleichbleibend angenommen; der Markt reagiert in Wirklichkeit.",
  "kaelte_wahrscheinlichkeit": {
-  "stand": "2026-12-13T17:05:07Z",
+  "stand": "2026-12-13T18:05:09Z",
   "wochen": [
    {
     "von": "2026-12-13",
