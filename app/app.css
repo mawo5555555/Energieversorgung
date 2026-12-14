@@ -537,3 +537,14 @@ details > summary { cursor: pointer; font-size: 14px; padding: 4px 0; color: #c7
 .ka-rt tr.sum td { font-weight: 700; border-bottom: 0; border-top: 1px solid var(--glasrand); }
 .ka-svg.detail .ka-dwd { opacity: .22; }
 .ka-dwd { opacity: .5; } .ka-svg.detail .ka-dwd { opacity: .22; }
+
+/* Lesbarkeit Karte */
+.ka-land { fill: #ffffff14; stroke: #ffffff4d; }
+.ka-land.bb { fill: #ff7a2f14; stroke: #ff7a2f80; stroke-width: 1.2; }
+.ka-lbl { fill: #fff; stroke-width: 4px; }
+.ka-fl-t { stroke-width: 4px; }
+.ka-p { opacity: .72; }
+.ka-box { max-height: 86vh; }
+.ka-lbl { font-weight: 750; stroke-width: 5px; }
+.ka-svg:not(.detail) .ka-dwd { opacity: .3; }
+.ka-svg:not(.detail) .ka-p { opacity: .6; }

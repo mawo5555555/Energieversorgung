@@ -144,7 +144,7 @@
     }
     dwdG = el("g", { "data-grp": "dwd", class: "ka-dwd" }, welt);
     var gb = el("g", { class: "ka-lbl-g" }, welt);
-    geo.laender.forEach(function (l) { var c = laender[l.name].c; var t = el("text", { x: c[0].toFixed(1), y: c[1].toFixed(1), class: "ka-lbl", "text-anchor": "middle", "data-b": "13" }, gb); t.textContent = KUERZEL[l.name] || l.name; labelEls.push(t); });
+    geo.laender.forEach(function (l) { var c = laender[l.name].c; var t = el("text", { x: c[0].toFixed(1), y: c[1].toFixed(1), class: "ka-lbl", "text-anchor": "middle", "data-b": "27" }, gb); t.textContent = KUERZEL[l.name] || l.name; labelEls.push(t); });
     var gh = el("g", { "data-grp": "hgue", class: "ka-hgue" }, welt);
     HGUE.forEach(function (h) {
       var d = h.pkt.map(function (p, i) { return (i ? "L" : "M") + px(p[0]).toFixed(1) + " " + py(p[1]).toFixed(1); }).join("");
@@ -166,7 +166,7 @@
     return best || [0, 0];
   }
   function punkte() {
-    var KL = [[0, 30, 4.2], [30, 100, 6.2], [100, 300, 9], [300, 1e9, 12.5]], pfade = {};
+    var KL = [[0, 30, 3.4], [30, 100, 5.4], [100, 300, 8.4], [300, 1e9, 13]], pfade = {};
     EBENEN.forEach(function (e) { if (e.k === "flows" || e.k === "hgue" || e.k === "dwd") return; punkteGrp[e.k] = el("g", { "data-grp": e.k, class: "ka-pkt" }, welt); });
     anl.anlagen.forEach(function (a) {
       var k = 0; for (var i = 0; i < KL.length; i++) if (a.mw >= KL[i][0] && a.mw < KL[i][1]) k = i;
@@ -210,7 +210,7 @@
       var pd = "M" + von[0].toFixed(1) + " " + von[1].toFixed(1) + "L" + nach[0].toFixed(1) + " " + nach[1].toFixed(1);
       el("path", { d: pd, class: "ka-fl-hit", "data-b": "20" }, g);
       el("path", { d: pd, class: "ka-fl-l", "stroke-width": w, "data-b": w.toFixed(1), "marker-end": "url(#ka-pf-" + (imp ? "i" : "e") + ")" }, g);
-      var t = el("text", { x: (ax + (ax < 300 ? -4 : 4)).toFixed(1), y: (ay + (ay < by ? -9 : 16)).toFixed(1), class: "ka-fl-t", "text-anchor": n[5] || (ax < 300 ? "start" : "end"), "data-b": "11" }, g);
+      var t = el("text", { x: (ax + (ax < 300 ? -4 : 4)).toFixed(1), y: (ay + (ay < by ? -9 : 16)).toFixed(1), class: "ka-fl-t", "text-anchor": n[5] || (ax < 300 ? "start" : "end"), "data-b": "23" }, g);
       t.textContent = n[0] + " " + zahl(Math.abs(d.gw), 1) + " GW";
     });
     while (dwdG.firstChild) dwdG.removeChild(dwdG.firstChild);
