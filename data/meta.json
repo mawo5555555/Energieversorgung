@@ -1,224 +1,222 @@
 {
- "letzter_lauf": "2026-12-14T03:05:07Z",
+ "letzter_lauf": "2026-12-14T04:05:09Z",
  "quellen": {
   "frequenz.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
-   "fach_datum": "2026-12-14T03:05:07Z"
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
+   "fach_datum": "2026-12-14T04:05:09Z"
   },
   "netzfrequenz.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": "2026-12-14"
   },
   "netz_umfeld.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "strom.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
-   "fach_datum": "2026-12-14T02:15:00Z"
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
+   "fach_datum": "2026-12-14T03:15:00Z"
   },
   "gas_pipeline.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": "2026-12-12"
   },
   "gas_lng.json": {
-   "ok": false,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
-   "fehler": "HTTPError: HTTP Error 503: Service Unavailable",
-   "fehler_seit": "2026-12-14T03:05:07Z",
-   "letzter_erfolg": "2026-12-14T02:05:07Z",
+   "ok": true,
+   "letzter_versuch": "2026-12-14T04:05:09Z",
+   "fehler": null,
+   "fehler_seit": null,
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": "2026-12-12"
   },
   "gas_speicher.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "kraftstoff.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "rohoel.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": "2026-12-14"
   },
   "wetter.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": "2026-12-27"
   },
   "gas_historie.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "reichweite.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "gas_europa.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "gas_anlagen.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "gaspreis.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": "2026-12-11"
   },
   "lng_tanks.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "gas_umfeld.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "gas_stoerungen.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "faktoren_extra.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "auslandseinfluss.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "verbraucherpreise.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "bnetza_gas.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": "2026-12-08"
   },
   "gas_vorausschau.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "strom_prognose.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": null
   },
   "strom_50hertz.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
-   "fach_datum": "2026-12-14T02:30:00Z"
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
+   "fach_datum": "2026-12-14T03:30:00Z"
   },
   "weltraumwetter.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
    "fach_datum": "2026-12-14T00:00:00"
   },
   "frankreich.json": {
    "ok": true,
-   "letzter_versuch": "2026-12-14T03:05:07Z",
+   "letzter_versuch": "2026-12-14T04:05:09Z",
    "fehler": null,
    "fehler_seit": null,
-   "letzter_erfolg": "2026-12-14T03:05:07Z",
-   "fach_datum": "2026-12-14T02:45:00+00:00"
+   "letzter_erfolg": "2026-12-14T04:05:09Z",
+   "fach_datum": "2026-12-14T03:45:00+00:00"
   }
  },
- "quellen_fehler": [
-  "gas_lng.json"
- ]
+ "quellen_fehler": []
 }
