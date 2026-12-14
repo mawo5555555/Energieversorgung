@@ -39,6 +39,7 @@
       '<section class="kachel af-karte-k st"><div class="af-karte" id="af-karte" role="region" aria-label="Karte der Stromausfälle in Europa"><div class="af-lade">Karte lädt …</div></div>' +
       '<div class="af-filter" id="af-filter" role="group" aria-label="Ebenen"></div><div class="af-legende" id="af-legende"></div></section>' +
       '<div class="abschnitt st">Stromverbrauch je Land</div><section class="kachel st" id="af-last"></section>' +
+      '<div class="abschnitt st">Ungeplante Kraftwerksausfälle</div><section class="kachel st" id="af-kwa"></section>' +
       '<div class="abschnitt st">Kraftwerke und Import</div><section class="kachel st" id="af-kw"></section>' +
       '<div class="abschnitt st">Bahn: Zugausfälle an Großbahnhöfen</div><section class="kachel st" id="af-bahn"></section>' +
       '<div class="abschnitt st">Länder</div><div class="zeilen st af-laender" id="af-laender"></div>' +
@@ -156,7 +157,7 @@
     liveStart();
     var d = daten();
     if (!d) { root.querySelector("#af-karte").innerHTML = '<div class="af-lade">Noch keine Ausfalldaten. Der stündliche Abruf legt sie an.</div>'; return; }
-    chips(d); lastListe(d); kwListe(d); bahnListe(d); laenderListe(d); gross(d); quellen(d);
+    chips(d); lastListe(d); kwAusfall(d); kwListe(d); bahnListe(d); laenderListe(d); gross(d); quellen(d);
     leaflet().then(function () { karteBauen(d); }).catch(function (e) { A().log("fehler", e.message); root.querySelector("#af-karte").innerHTML = '<div class="af-lade">Karte nicht ladbar (offline?). Liste unten gilt trotzdem.</div>'; });
   }
 
@@ -222,6 +223,30 @@
       var kl = x.unsicher || rs > 20 ? "ok" : sp <= -Math.max(30, 4 * rs) ? "rot" : sp <= -Math.max(15, 3 * rs) ? "orange" : sp <= -Math.max(8, 2 * rs) ? "gelb" : "ok";
       return '<div class="af-lz" style="--i:' + i + '" title="' + esc((LQ[x.q] || x.q) + " · " + zeit(x.zeit) + (x.basis ? " · Vergleich: " + x.basis : " · Vergleich: gleiche Uhrzeit vor 7 Tagen") + (x.trend != null ? " · Tagestrend " + x.trend + " %, Einbruch " + x.sprung + " %" : "") + (x.unsicher || rs > 20 ? " · Daten unsicher" : "")) + '"><span class="af-ln">' + esc((Ld[k] && Ld[k].name) || k) + '</span><span class="af-lb"><i class="null"></i><i class="balken ' + kl + '" style="left:' + links.toFixed(1) + "%;width:" + breite.toFixed(1) + '%"></i></span><span class="af-lw ' + kl + '">' + (x.abw > 0 ? "+" : "") + x.abw.toLocaleString("de-DE") + " %" + (x.unsicher || rs > 20 ? "?" : "") + "</span></div>";
     }).join("") + '</div><p class="meta">Aktueller Verbrauch gegenüber derselben Uhrzeit vor einer Woche (Spanien: gegen die Vorhersage von Red Eléctrica). Gefärbt wird nur ein plötzlicher Einbruch gegenüber dem eigenen Tagestrend, denn Wetter und Feiertage verschieben das Niveau über den ganzen Tag. Länder mit stark schwankenden Daten sind mit ? markiert und zählen nicht. Messwerte kommen je nach Land 5 Minuten bis einige Stunden verzögert.</p>';
+  }
+
+  /* Ungeplant ausgefallene Kraftwerksleistung je Land (ENTSO-E, Dokument A80, Geschäftsart A54): Summe, Balken, größte Blöcke */
+  function kwAusfall(d) {
+    var el = root.querySelector("#af-kwa"); if (!el) return;
+    var kw = d.kraftwerksausfall || {}, Ld = d.laender || {};
+    var gw = function (v) { return (v / 1000).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " GW"; };
+    var mw = function (v) { return Math.round(v).toLocaleString("de-DE") + " MW"; };
+    var liste = Object.keys(kw).filter(function (c) { return kw[c] && kw[c].mw >= 0; }).sort(function (a, b) { return kw[b].mw - kw[a].mw; });
+    var qs = (d.quellen || []).filter(function (q) { return q.id === "entsoe"; })[0];
+    if (!liste.length) { el.innerHTML = '<p class="leer">' + (qs && !qs.ok ? "ENTSO-E gerade nicht erreichbar: " + esc(qs.fehler || "") : "Noch keine Kraftwerksdaten von ENTSO-E.") + "</p>"; return; }
+    var name = function (c) { return esc((Ld[c] && Ld[c].name) || c); };
+    var max = Math.max.apply(null, liste.map(function (c) { return kw[c].mw; })) || 1;
+    var de = kw.DE;
+    var h = de ? '<div class="af-kwa-kopf"><div class="af-kwa-gross">' + gw(de.mw) + '</div><div class="af-kwa-text"><b>Deutschland</b>: ' + de.bloecke + (de.bloecke === 1 ? " Block" : " Blöcke") + ' gerade ungeplant nicht verfügbar</div></div>' : "";
+    h += '<div class="af-last">' + liste.map(function (c, i) {
+      return '<div class="af-lz" style="--i:' + i + '"><span class="af-ln">' + name(c) + '</span><span class="af-lb"><i class="balken" style="left:0;width:' + Math.max(2, kw[c].mw / max * 100).toFixed(1) + '%"></i></span><span class="af-lw">' + gw(kw[c].mw) + "</span></div>";
+    }).join("") + "</div>";
+    h += liste.filter(function (c) { return (kw[c].top || []).length; }).map(function (c, i) {
+      var t = kw[c].top, rows = t.map(function (b) { return "<tr><td>" + esc(b.name || "unbekannt") + '</td><td class="zahl">' + mw(b.mw) + "</td></tr>"; }).join("");
+      return "<details class=\"af-kwa-det\"" + (c === "DE" ? " open" : "") + "><summary>Größte Blöcke " + name(c) + " (" + kw[c].bloecke + ")</summary><table class=\"af-kwa-tab\"><tbody>" + rows + "</tbody></table></details>";
+    }).join("");
+    h += '<p class="meta">Quelle: ENTSO-E Transparency Platform (ungeplante Nichtverfügbarkeit von Erzeugungseinheiten, vom Betreiber gemeldet, Stand ' + (d.stand ? zeit(d.stand) : "?") + '). Gezeigt wird die ausgefallene Leistung je Land, bei Teilausfällen nur der fehlende Anteil. Lageinfo ohne eigene Ampel: Fallen große Blöcke aus, wird es bei Dunkelflaute und Spitzenlast enger (eigene Einordnung).</p>';
+    el.innerHTML = h;
   }
 
   function kwListe(d) {

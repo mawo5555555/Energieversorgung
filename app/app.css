@@ -548,3 +548,12 @@ details > summary { cursor: pointer; font-size: 14px; padding: 4px 0; color: #c7
 .ka-lbl { font-weight: 750; stroke-width: 5px; }
 .ka-svg:not(.detail) .ka-dwd { opacity: .3; }
 .ka-svg:not(.detail) .ka-p { opacity: .6; }
+
+/* v1.5.1 Ungeplante Kraftwerksausfälle */
+.af-kwa-kopf { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+.af-kwa-gross { font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+.af-kwa-text { color: var(--dim); font-size: 13px; }
+.af-kwa-det { margin-top: 10px; border-top: 1px solid #ffffff14; padding-top: 8px; }
+.af-kwa-det summary { cursor: pointer; font-size: 13px; color: #ffffffcc; padding: 4px 0; }
+.af-kwa-tab { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 4px; }
+.af-kwa-tab td { padding: 4px 0; border-bottom: 1px solid #ffffff0d; } .af-kwa-tab td.zahl { text-align: right; font-variant-numeric: tabular-nums; color: var(--dim); }
