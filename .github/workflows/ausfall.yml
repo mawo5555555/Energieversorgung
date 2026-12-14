@@ -20,6 +20,8 @@ jobs:
     timeout-minutes: 14
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # neuester Stand statt Stand beim Einreihen (sonst Konflikt nach Wartezeit)
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -47,5 +49,6 @@ jobs:
           git add data/stromausfall.json
           if git diff --cached --quiet; then echo "keine Änderung"; exit 0; fi
           git commit -m "Ausfälle aktualisiert"
-          for i in 1 2 3; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 5; done
+          # Bei Überschneidung gewinnt der gerade geholte Datenstand (theirs = eigener Commit beim Rebase)
+          for i in 1 2 3; do git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0; sleep 5; done
           exit 1
