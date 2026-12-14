@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-14T08:05:07Z",
+ "stand": "2026-12-14T09:05:12Z",
  "quelle": "Bundesnetzagentur, Aktuelle Lage Gasversorgung (Tageswerte aus den Grafiken)",
  "einheit": "GWh/Tag",
  "tag": "2026-12-08",
@@ -1118,7 +1118,7 @@
     5.9,
     -1.1,
     0.9,
-    2.2
+    2.3
    ],
    "2024": [
     6.2,
