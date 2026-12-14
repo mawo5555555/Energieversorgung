@@ -2,14 +2,17 @@
 projekt: Energie Brandenburg (Web-App)
 status: läuft
 prioritaet: 2
-version: app v1.5.0 lokal fertig (nicht gepusht), live v1.4.0, Modell v11
+version: app v1.5.0 live (gepusht 14.12.), Modell v11
 naechster_schritt: Nutzer sieht lokale Testadresse http://127.0.0.1:8771/app/index.html (Mac: python3 -m http.server 8771 im Repo-Ordner) → OK → Push (Ordner data/anlagen.json, anlagen_region.json, karte_laender.json, karte_kreise.json, strom_plus.json, scripts, anlagen.yml mit) → ersten GitHub-Lauf prüfen (strom_plus, DWD-Abruf) + Workflow „Anlagenliste“ einmal starten; iPhone-Test Karte; ENTSO-E-Token; später Netztransparenz
-wartet_auf: ENTSO-E-Antwort (Ticket #9483840), HA-Token auf iPhone
+wartet_auf: HA-Token auf iPhone (ENTSO-E erledigt 14.12.)
 chat: 🆕 ⚡ Energie-App: Stromnetz-Karte
 zuletzt: 2026-12-14
 ---
 
 # Energie Brandenburg (Web-App) – Stand
+
+## 14.12.2026 ENTSO-E-Token live
+Ticket #9483840 gelöst, Token als GitHub-Secret ENTSOE_TOKEN im Repo Energieversorgung gesetzt. Lauf grün: Quelle `entsoe` ok (11 Länder, ca. 150 s Laufzeit), DE aktuell 989 MW ungeplant ausgefallen (8 Blöcke). Vorsicht: handgestartete Läufe von ausfall.yml kollidieren mit dem 15-min-Takt aus Home Assistant (Merge-Konflikt, Lauf #114 verworfen); lieber den Takt abwarten.
 
 ## 14.12.2026 Feinschliff
 - DWD-Warn-Schraffur auf der Karte auf halbe Stärke (app.css). iPhone-Test über WLAN-Server http://192.168.1.176:8772/app/index.html#karte; wartet auf Push-OK.
