@@ -1946,6 +1946,12 @@ def bnetza_gas():
     return out
 
 
+def strom_plus():
+    import lage_plus
+    f = read("frequenz.json", {})
+    return lage_plus.lauf(get_json, ec_hole, f)
+
+
 def stromausfall():
     import stromausfall as sa
     return sa.lauf(read("stromausfall.json", {}))
@@ -1959,7 +1965,7 @@ def main():
         ("wetter.json", wetter), ("gas_historie.json", gas_historie), ("reichweite.json", reichweite),
         ("gas_europa.json", gas_europa), ("gas_anlagen.json", gas_anlagen),
         ("gaspreis.json", gaspreis), ("lng_tanks.json", lng_tanks), ("gas_umfeld.json", gas_umfeld), ("gas_stoerungen.json", gas_stoerungen), ("faktoren_extra.json", faktoren_extra), ("auslandseinfluss.json", auslandseinfluss), ("verbraucherpreise.json", verbraucherpreise), ("bnetza_gas.json", bnetza_gas), ("gas_vorausschau.json", gas_vorausschau),
-        ("strom_prognose.json", strom_prognose), ("strom_50hertz.json", strom_50hertz), ("weltraumwetter.json", weltraumwetter), ("frankreich.json", frankreich),
+        ("strom_prognose.json", strom_prognose), ("strom_50hertz.json", strom_50hertz), ("weltraumwetter.json", weltraumwetter), ("frankreich.json", frankreich), ("strom_plus.json", strom_plus),
         # stromausfall.json: eigener Lauf alle 15 min (.github/workflows/ausfall.yml)
     ]
     for name, fn in jobs:

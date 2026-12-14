@@ -7,6 +7,7 @@ Web-App mit Gasspeichern, LNG- und Pipeline-Importen, Strom, Netzfrequenz, Kraft
 - `index.html`, `app.js`, `style.css`: die Seite (reines HTML/JS, keine Abhängigkeiten). Sie liest nur `data/*.json`.
 - `scripts/fetch_data.py`: holt die Daten aus den Quellen und schreibt `data/*.json`. Fällt eine Quelle aus, bleibt der letzte gute Stand und es wird ein Fehler vermerkt.
 - `.github/workflows/daten.yml`: startet das Skript alle 15 Minuten (GitHub kann das verzögern) und speichert Änderungen im Repository.
+- `scripts/lage_plus.py` (Teil von `fetch_data.py`, stündlich) schreibt `data/strom_plus.json`; `scripts/anlagen_mastr.py` und `.github/workflows/anlagen.yml` holen monatlich `data/anlagen.json`; `scripts/geo_laender.py` erzeugt einmalig `data/karte_laender.json`.
 - `config/`: Messpunkte (ENTSOG), Brandenburger Speicher (EIC-Codes), Suchzentren für Tankstellen.
 
 ## Einrichtung
@@ -27,5 +28,6 @@ Ohne die Schlüssel laufen Strom, Netzfrequenz, Pipelines und LNG trotzdem; die 
 - Netzfrequenz: netzfrequenz.info (inoffiziell, nur Momentwert)
 - Kraftstoff: Tankerkönig.de, CC BY 4.0
 - Rohöl: stooq.com (verzögert)
+- Stromkarte (v1.5.0): Energy-Charts/Fraunhofer ISE (CC BY 4.0), Marktstammdatenregister der Bundesnetzagentur (dl-de/by-2-0), Umrisse © GeoBasis-DE / BKG VG250 (dl-de/by-2-0), GeoNames-Postleitzahlen (CC BY 4.0), Deutscher Wetterdienst über Bright Sky, StromGedacht (TransnetBW)
 
 Alle Angaben ohne Gewähr.

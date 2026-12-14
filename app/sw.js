@@ -1,10 +1,10 @@
-/* Energie Brandenburg · Service Worker v1.4.0
+/* Energie Brandenburg · Service Worker v1.5.0
  * App-Hülle cache-first (im Hintergrund aufgefrischt), data/*.json network-first mit Frist 8 s, danach Cache (Antwort mit Kennzeichen x-energie-cache).
  * Versions-Bump = neuer Cache-Name: alle alten Caches (Hülle und Daten) werden beim Aktivieren gelöscht. */
-const VERSION = '1.4.0';
+const VERSION = '1.5.0';
 const HUELLE_CACHE = 'energie-huelle-v' + VERSION;
 const DATEN_CACHE = 'energie-daten-v' + VERSION;
-const HUELLE = ['./', 'index.html', 'app.css', 'app.js', 'schwellen.js', 'legacy-render.js', 'netz.js', 'ha.js', 'region-daten.js', 'risiko.js', 'treffer.js', 'ausfall.js', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'manifest.webmanifest', '../tv-nav.js',
+const HUELLE = ['./', 'index.html', 'app.css', 'app.js', 'schwellen.js', 'legacy-render.js', 'netz.js', 'ha.js', 'region-daten.js', 'risiko.js', 'treffer.js', 'ausfall.js', 'karte.js', 'stromplus.js', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'manifest.webmanifest', '../tv-nav.js',
   'icons/icon.svg', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png'];
 const FRIST_MS = 8000;
 

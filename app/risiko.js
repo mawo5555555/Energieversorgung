@@ -160,6 +160,11 @@
     var pj = s && s.preis_aktuell && s.preis_aktuell.zeit_ms && s.preis_aktuell.eur_mwh != null ? [s.preis_aktuell.zeit_ms / 1000, s.preis_aktuell.eur_mwh] : s && (s.preis_verlauf || []).filter(function (p) { return p[0] * 1000 <= Date.now(); }).pop();
     if (!pj || istAlt(pj[0] * 1000, MAX_ALTER.preis)) ind("preis", "Börsenstrompreis", "grau", pj ? "Letzter Preispunkt ist zu alt, zählt nicht." : "Keine Preisdaten.", pj ? pj[0] * 1000 : null, "SMARD (CC BY 4.0)", rP);
     else ind("preis", "Börsenstrompreis", pj[1] > 600 ? "rot" : pj[1] >= 300 ? "gelb" : "gruen", zahl(pj[1], 0) + " €/MWh in der Stunde ab " + F.uhr(pj[0] * 1000) + ".", pj[0] * 1000, "SMARD (CC BY 4.0)", rP, { wert: zahl(pj[1], 0) + " €/MWh" });
+    // Netzbelastungs-Index (eigene Näherung aus Last, Wind, Frequenz, Grenzfluss; data/strom_plus.json)
+    var rB = "Eigene Näherung 0–100 aus Last (30 %), Windeinspeisung als Nord-Süd-Transport (30 %), Frequenzabweichung (20 %) und Grenzfluss (20 %). Gelb ab 80, Rot ab 92; zählt für die Gesamtstufe höchstens als Gelb, weil es kein amtlicher Wert ist.", sb = D.strom_plus, bl = sb && sb.belastung;
+    if (!bl || bl.index == null) ind("netzlast", "Netzbelastung", "grau", "Kein Index vorhanden.", null, "Energy-Charts (CC BY 4.0), eigene Rechnung", rB, { deckel: "gelb" });
+    else if (istAlt(Date.parse(sb.stand), 4 * STD)) ind("netzlast", "Netzbelastung", "grau", "Index veraltet, zählt nicht.", Date.parse(sb.stand), "Energy-Charts (CC BY 4.0), eigene Rechnung", rB, { deckel: "gelb" });
+    else ind("netzlast", "Netzbelastung", bl.index >= 92 ? "rot" : bl.index >= 80 ? "gelb" : "gruen", "Index " + bl.index + " von 100 (" + bl.stufe + "): Last " + bl.teile.last + ", Wind " + bl.teile.wind + ", Frequenz " + bl.teile.frequenz + ", Grenzfluss " + bl.teile.grenzfluss + " (je 0–100).", Date.parse(sb.stand), "Energy-Charts (CC BY 4.0), eigene Rechnung", rB, { wert: bl.index + " / 100", deckel: "gelb" });
     // Dunkelflaute: bevorzugt amtliche SMARD-Prognose (Verbrauch, Wind + PV, Residuallast), Rückfall: grobe eigene Schätzung
     var SWR = window.Schwellen.residual, sp = D.strom_prognose, pv = prognoseWerte(sp);
     var rD = "Gelb: Residuallast-Spitze (Last minus Wind und Sonne) in den nächsten 3 Tagen über " + zahl(SWR.gelbMw / 1000, 0) + " GW oder Wind + Sonne unter " + SWR.gelbAnteil + " % der Last. Rot: beides zugleich. Begründung: Eine Winterspitzenlast von rund 75 GW mit sehr wenig Wind und Sonne ergibt gut 60 GW Residuallast; das ist nur bei kalten Flautenabenden zu erwarten und der Bereich, in dem steuerbare Kraftwerke, Speicher und Importe nahe an ihre übliche Auslastung kommen. Eigene Schwelle, nicht amtlich. Ohne Prognosedatei: grobe Schätzung aus Wettervorhersage (gelb ab 24 h unter 20 % der Last).";
@@ -233,7 +238,7 @@
     return L;
   }
   var STUFE = { gruen: ["✓", "unauffällig", "Ruhig"], gelb: ["!", "auffällig", "Erhöht"], rot: ["▲", "kritisch", "Hoch"], grau: ["?", "keine Daten", "Unklar"], info: ["i", "Info", "Info"] };
-  var KURZ = { freq: "Frequenz", preis: "Preis", dunkel: "Flaute", gas: "Gas", ausland: "Ausland", kp: "Sonne", dwd: "Wetter", ausfaelle: "Ausfälle", frankreich: "FR-Atom" };
+  var KURZ = { freq: "Frequenz", preis: "Preis", netzlast: "Netzlast", dunkel: "Flaute", gas: "Gas", ausland: "Ausland", kp: "Sonne", dwd: "Wetter", ausfaelle: "Ausfälle", frankreich: "FR-Atom" };
   function lageText(ind, G) {
     var auff = ind.filter(function (x) { return !x.nurInfo && (x.stufe === "gelb" || x.stufe === "rot"); }).sort(function (a, b) { return RANG[b.stufe] - RANG[a.stufe]; });
     if (G.stufe === "grau") return "Zu wenige aktuelle Daten für eine Stufe.";

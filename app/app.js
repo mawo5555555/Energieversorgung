@@ -1,10 +1,10 @@
-/* Energie Brandenburg · App v1.4.0
+/* Energie Brandenburg · App v1.5.0
  * Rahmen, Navigation, Lage-Seite (Hero, Ampel, Mini-Kacheln, Hinweise), Sheets, Logbuch.
  * Die Detail-Kacheln (render*-Funktionen der alten Seite) kommen aus legacy-render.js (window.LegacyRender).
  * Daten: ../data/*.json (DATA_PFAD ist die einzige Stelle, die beim Umzug von app/ in die Wurzel angepasst wird). */
 (function () {
   "use strict";
-  var VERSION = "1.4.0";
+  var VERSION = "1.5.0";
   var DATA_PFAD = "../data/";
   var L = window.LegacyRender;
   var esc = L.esc, nf = L.nf, nf0 = L.nf0, nf2 = L.nf2, nf3 = L.nf3;
@@ -111,7 +111,7 @@
   function heuteTag() { var d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 12) / 864e5; }
   function tageBis(s) { return Math.round(dn(s) - heuteTag()); }
   function hhmm(ms) { return new Date(ms).toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }); }
-  var QNAMEN = { "frequenz.json": "Netzfrequenz", "strom.json": "Strom (SMARD)", "gas_stoerungen.json": "Gas-Störungen (ENTSOG)", "bnetza_gas.json": "Gasimporte (BNetzA)", "strom_prognose.json": "Strom-Prognose (SMARD)", "strom_50hertz.json": "Strom 50Hertz", "weltraumwetter.json": "Weltraumwetter (NOAA)", "frankreich.json": "Frankreich (RTE)", "gas_speicher.json": "Gasspeicher (AGSI)", "gas_vorausschau.json": "Gas-Prognose", "wetter.json": "Wetter", "kraftstoff.json": "Kraftstoff", "gaspreis.json": "Gaspreis (TTF)", "rohoel.json": "Rohöl" };
+  var QNAMEN = { "strom_plus.json": "Stromkarte/Strom (Energy-Charts, DWD)", "frequenz.json": "Netzfrequenz", "strom.json": "Strom (SMARD)", "gas_stoerungen.json": "Gas-Störungen (ENTSOG)", "bnetza_gas.json": "Gasimporte (BNetzA)", "strom_prognose.json": "Strom-Prognose (SMARD)", "strom_50hertz.json": "Strom 50Hertz", "weltraumwetter.json": "Weltraumwetter (NOAA)", "frankreich.json": "Frankreich (RTE)", "gas_speicher.json": "Gasspeicher (AGSI)", "gas_vorausschau.json": "Gas-Prognose", "wetter.json": "Wetter", "kraftstoff.json": "Kraftstoff", "gaspreis.json": "Gaspreis (TTF)", "rohoel.json": "Rohöl" };
   function quelleName(k) { return QNAMEN[k] || String(k).replace(/\.json$/, "").replace(/_/g, " "); }
   function uhr(iso) { var d = new Date(iso); if (isNaN(d)) return "–"; var h = d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }); return d.toDateString() === new Date().toDateString() ? h + " Uhr" : d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) + " " + h; }
 
@@ -332,12 +332,12 @@
       return '<button type="button" class="hw ' + x.k + '"' + att + (x.leer ? ' tabindex="0"' : "") + ">" + (x.k ? IC_WARN : IC_INFO) + '<span class="hw-t">' + esc(x.t) + "</span></button>";
     }).join("");
   }
-  function renderLage() { renderHero(); renderMini(); renderHinweise(); window.Risiko.kachel(); }
+  function renderLage() { renderHero(); renderMini(); renderHinweise(); window.Risiko.kachel(); window.StromPlus.kopf(); }
 
   /* ============================== Seiten ============================== */
-  var SEITEN = ["lage", "gas", "strom", "ausfall", "preise", "mehr"], TABS = ["lage", "gas", "strom", "ausfall", "mehr"], aktuell = null, seitenGebaut = {};
-  function tabVon(s) { return s === "preise" ? "mehr" : s; }   // Preise hat keinen eigenen Reiter mehr (unter „Mehr“); #preise und data-s="preise" funktionieren weiter
-  var TITEL = { lage: "Lage", gas: "Gas", strom: "Strom", ausfall: "Ausfälle", preise: "Preise", mehr: "Mehr" };
+  var SEITEN = ["lage", "gas", "strom", "ausfall", "karte", "preise", "mehr"], TABS = ["lage", "gas", "strom", "ausfall", "mehr"], aktuell = null, seitenGebaut = {};
+  function tabVon(s) { return s === "preise" ? "mehr" : s === "karte" ? "strom" : s; }   // Preise hat keinen eigenen Reiter mehr (unter „Mehr“); #preise und data-s="preise" funktionieren weiter
+  var TITEL = { lage: "Lage", gas: "Gas", strom: "Strom", ausfall: "Ausfälle", karte: "Stromkarte", preise: "Preise", mehr: "Mehr" };
   var ZEILEN = {   // Sheets: [ids], Titel, Untertitel, Scope
     europa: [["cEuropa"], "Europa im Vergleich", "Füllstand der Länder", "de"],
     anlagen: [["cAnlagen"], "Größte Speicher", "Anlagen in Deutschland", "de"],
@@ -363,8 +363,9 @@
   };
   var SEITENBAU = {
     ausfall: function (s) { window.Ausfall.bauen(s); },
+    karte: function (s) { window.Karte.bauen(s); },
     lage: function (s) {
-      s.innerHTML = '<div class="lage"><section class="kachel hero st" id="hero" data-ampel="grau" style="--i:0"></section><div class="seitlich"><button type="button" class="risiko-kachel st" id="risiko-kachel" data-sicht="risiko" data-ampel="grau" style="--i:1"></button><div class="mini" id="mini"></div><div class="hinweise st" id="hinweise" style="--i:6"></div></div></div>';
+      s.innerHTML = '<div class="lagekopf st" id="lagekopf" style="--i:0"></div><div class="lage"><section class="kachel hero st" id="hero" data-ampel="grau" style="--i:0"></section><div class="seitlich"><button type="button" class="risiko-kachel st" id="risiko-kachel" data-sicht="risiko" data-ampel="grau" style="--i:1"></button><div class="mini" id="mini"></div><div class="hinweise st" id="hinweise" style="--i:6"></div></div></div>';
     },
     gas: function (s) {
       s.innerHTML = "<h2 class=\"st\">Gas</h2><p class=\"unter st\">Speicher, Angebot und Hintergründe.</p>";
@@ -375,11 +376,12 @@
     },
     strom: function (s) {
       s.innerHTML = "<h2 class=\"st\">Strom</h2><p class=\"unter st\">Börse, Erzeugung und Netzfrequenz.</p>";
+      navZeilen(s, [["karte", "Stromkarte", "Großanlagen, Grenzflüsse, Wetterwarnungen"]]);
       sichtZeilen(s, [["frequenz", "Netzfrequenz", "Verlauf über 7 Tage, Sprünge und Ereignisse"], ["messpunkte", "Meine Messpunkte", "Eigene Wechselrichter aus Home Assistant"], ["risiko", "Blackout-Risiko", "Stufe mit Gründen je Anzeige"]]);
       slot(s, "cStrom50");
       var r = div("raster zwei"); s.appendChild(r); slot(r, "cPreis"); slot(r, "cFreq");
       var n = div("kachel st nur-de"); n.setAttribute("data-scope", "bb"); n.innerHTML = "<span>Strompreis und Erzeugungsmix gibt es nur für Deutschland insgesamt. Für Brandenburg zeigt die Kachel „Regelzone 50Hertz“ den Strom vor Ort.</span>"; n.appendChild(knopf("Zu Deutschland wechseln", function () { setzeScope("de"); })); r.insertBefore(n, r.firstChild);
-      slot(s, "cMix"); s.appendChild(abschn("Details", "de")); zeilen(s, ["verstromung"]);
+      window.StromPlus.bauenStrom(s); s.appendChild(abschn("Details", "de")); zeilen(s, ["verstromung"]);
       navZeilen(s, [["preise", "Preise", "Erdgas (TTF), Rohöl, Kraftstoff, Verbraucherpreise"]]);
     },
     preise: function (s) {
@@ -443,6 +445,7 @@
       '<li><strong>Kälte-Wahrscheinlichkeit:</strong> <a href="https://open-meteo.com" rel="noopener">Open-Meteo Ensemble</a> (51 Läufe, 15 Tage), CC BY 4.0</li>' +
       '<li><strong>Reiter Ausfälle:</strong> Elexon (GB-Netzfrequenz), Red Eléctrica (Spanien), Statnett (Norwegen), Cloudflare Radar (Internetverkehr), Deutsche Bahn OpenBoards (Zugausfälle), NASA GIBS (Nachtlicht-Satellitenbilder), Kartenkacheln © <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap-Mitwirkende</a> (ODbL); Lizenzdetails der einzelnen Quellen sind unbestätigt, genaue Liste im Reiter Ausfälle</li>' +
       '<li><strong>Blackout-Anzeigen:</strong> NOAA SWPC (Sonnensturm), Deutscher Wetterdienst (Warnungen), Open-Meteo und SMARD (Dunkelflaute); diese fragt dein Browser direkt ab</li>' +
+      '<li><strong>Stromkarte, Lage-Kopf, Strom-Kacheln:</strong> Energy-Charts (Fraunhofer ISE, CC BY 4.0): Grenzflüsse, Stromampel, Erneuerbaren-Prognose, Erzeugung seit 00:00, installierte Leistung; <a href="https://www.marktstammdatenregister.de" rel="noopener">Marktstammdatenregister</a> der Bundesnetzagentur (Großanlagen ab 10 MW, dl-de/by-2-0); Umrisse © GeoBasis-DE / BKG, VG250 (dl-de/by-2-0); Postleitzahl-Mitten GeoNames (CC BY 4.0); Wetterwarnungen Deutscher Wetterdienst über <a href="https://brightsky.dev" rel="noopener">Bright Sky</a> (DWD Open Data); Netzampel <a href="https://stromgedacht.de" rel="noopener">StromGedacht</a> (TransnetBW); Pumpspeicher-Schätzung und Regelzonen-Last: SMARD (CC BY 4.0)</li>' +
       '<li><strong>Rohöl und Erdgaspreis:</strong> Yahoo Finance (verzögert)</li>' +
       '<li><strong>Offizielle Lage und Vorgaben:</strong> <a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/Versorgungssicherheit/aktuelle_gasversorgung/" rel="noopener">Bundesnetzagentur: Aktuelle Lage der Gasversorgung</a></li>' +
       '</ul><p class="meta">Diese App zeigt Rechenbeispiele und Schätzungen auf Basis offener Daten. Verbindlich sind die Bewertungen der Behörden. Alle Angaben ohne Gewähr, keine Handels- oder Versorgungsempfehlung. Die Ampel folgt einer eigenen Annahme (Grün: Prognose am 1. Februar über 30 %, Gelb: 15 bis 30 %, Rot: unter 15 % oder kalter Winter mit leerem Speicher vor dem 1. April), keine amtliche Schwelle.</p>');
@@ -467,6 +470,7 @@
   }
   function versionKachel() {
     var k = kachelHtml('<dl class="kv" id="version-kv"></dl><details><summary>Was ist neu?</summary><ul class="plain">' +
+      '<li><strong>1.5.0</strong> (13.12.2026): Übernahme der besten Ideen von stromnetz-live.de mit eigenen Daten und eigenem Aussehen: neue Seite „Stromkarte“ (Deutschland mit Bundesländern, Brandenburg hervorgehoben, über 4.300 Großanlagen ab 10 MW aus dem Marktstammdatenregister, animierte Grenzflüsse je Nachbarland, Gleichstrom-Trassen, DWD-Warnstufen, Ebenen-Schalter, Zoom, Steckbrief mit geschätzter Auslastung); Lage-Kopf mit Stromampel, Wetterwarnungen, StromGedacht und günstigstem 3-Stunden-Fenster; Strom-Reiter mit „Heute seit 00:00“ (Verbrauch, Börsenwert, CO₂, Ø Preis), Strommix gruppiert, Erneuerbaren-Prognose, Netzbelastungs-Index (zählt im Blackout-Risiko höchstens gelb), Pumpspeicher-Schätzung, Last je Regelzone; Stundenwechsel-Tracker in der Frequenzseite.</li>' +
       '<li><strong>1.4.0</strong> (13.12.2026): Nach Fable-Prüfung: Strompreis zeigt den aktuellen Preis (nicht den letzten Day-Ahead-Wert) mit Uhrzeit, morgen getrennt; eine gemeinsame Frequenz-Schwellentabelle (gelb 100, rot 200 mHz), Stundenwert mit Uhrzeit und nach 15 min nicht mehr bewertet; Dauerregeln bei Gasmeldungen getrennt; Gas-Einordnung „X von 17 Wintern“ und Kälte-Wahrscheinlichkeit; Datenstand je Quelle (Pille gelb bei Lücken); Blackout-Risiko mit amtlicher Residuallast-Prognose, Sonnensturm-Vorhersage, aktuellen Ausfällen und Frankreich-Kernkraft; Strom für die Regelzone 50Hertz in der Brandenburg-Ansicht; iPhone: nur meta + Lagebild je Minute, Schrift mindestens 11 px, 5 Reiter (Preise unter Mehr), schmale Tabellen; vollständige Quellenliste.</li>' +
       '<li><strong>1.3.0</strong> (13.12.2026): Ausfälle nach Fable-Prüfung: echte Einbrüche werden nicht mehr als Messfehler verworfen, Einstufung braucht Messung + Bestätigung (weniger Fehlalarme), Gründe je Land, eigener Abruf alle 15 min mit Zeitlimit, veralteter Stand rot, Alarm meldet sich bei Änderung erneut, Spanien-Zeit korrigiert, Portugal beim Internetverkehr.</li>' +
       '<li><strong>1.2.4</strong> (13.12.2026): Ausfälle: Warnung, wenn mehrere europäische Datenquellen gleichzeitig nicht antworten (möglicher Großausfall).</li>' +
@@ -504,9 +508,11 @@
   }
   function ladeSeite(s) {
     if (s !== "lage" && s !== "ausfall") sicher(["meta"]).then(renderStandPille);   // Stand-Pille auch beim Direkteinstieg auf anderen Reitern
+    if (s === "karte") return sicher(["meta"]).then(function () { renderStandPille(); return window.Karte.laden(); });
     if (s === "ausfall") return sicher(["meta"]).then(function () { renderStandPille(); return window.Ausfall.laden(); });
     if (s === "lage") window.Risiko.laden();
-    if (s === "lage") return sicher(["meta", "gas_speicher", "gas_vorausschau", "gas_umfeld_vorausschau", "reichweite", "strom", "frequenz", "kraftstoff", "wetter", "gas_stoerungen"]).then(function () { renderLage(); renderStandPille(); });
+    if (s === "lage") return sicher(["meta", "gas_speicher", "gas_vorausschau", "gas_umfeld_vorausschau", "reichweite", "strom", "strom_plus", "frequenz", "kraftstoff", "wetter", "gas_stoerungen"]).then(function () { renderLage(); renderStandPille(); });
+    if (s === "strom") sicher(["strom_plus"]).then(function () { window.StromPlus.render(); });
     var ids = pageIds(s).filter(function (i) { return KAT[i]; });
     return (s === "mehr" ? sicher(["meta", "bnetza_gas"]) : Promise.resolve()).then(function () { return sorge(ids); }).then(function () { if (s === "mehr") { renderVersion(); renderQuellenstand(); zeigeLog(); } });
   }
@@ -638,6 +644,8 @@
         if (!neuerLauf && res.some(Boolean)) window.Risiko.kachel();
         renderStandPille(); renderHinweise();
         if (aktuell === "ausfall") window.Ausfall.render();
+        if (aktuell === "karte") window.Karte.render();
+        if (window.StromPlus) window.StromPlus.render();
         if (sicht && sicht.tick) sicht.tick(); else if (aktuell === "lage" && neuerLauf) window.Risiko.laden(manuell);
         if (manuell) toast(geaendert ? "Daten aktualisiert" : "Daten sind aktuell");
       });

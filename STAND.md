@@ -2,14 +2,34 @@
 projekt: Energie Brandenburg (Web-App)
 status: läuft
 prioritaet: 2
-version: app v1.4.0 live, Modell v11
-naechster_schritt: v1.4.0 nach erstem GitHub-Lauf prüfen (neue Felder gas_vorausschau, meta.quellen); iPhone-Test; ENTSO-E-Token → Grenzflüsse; später Netztransparenz (Redispatch/NRV)
+version: app v1.5.0 lokal fertig (nicht gepusht), live v1.4.0, Modell v11
+naechster_schritt: Nutzer sieht lokale Testadresse http://127.0.0.1:8771/app/index.html (Mac: python3 -m http.server 8771 im Repo-Ordner) → OK → Push (Ordner data/anlagen.json, anlagen_region.json, karte_laender.json, karte_kreise.json, strom_plus.json, scripts, anlagen.yml mit) → ersten GitHub-Lauf prüfen (strom_plus, DWD-Abruf) + Workflow „Anlagenliste“ einmal starten; iPhone-Test Karte; ENTSO-E-Token; später Netztransparenz
 wartet_auf: ENTSO-E-Antwort (Ticket #9483840), HA-Token auf iPhone
-chat: –
-zuletzt: 2026-12-13
+chat: 🆕 ⚡ Energie-App: Stromnetz-Karte
+zuletzt: 2026-12-14
 ---
 
 # Energie Brandenburg (Web-App) – Stand
+
+## 14.12.2026 Feinschliff
+- DWD-Warn-Schraffur auf der Karte auf halbe Stärke (app.css). iPhone-Test über WLAN-Server http://192.168.1.176:8772/app/index.html#karte; wartet auf Push-OK.
+
+## 13.12.2026 (nachts) Detailregion Oberhavel + Nachbarkreise (lokal, nicht gepusht)
+- Knopf „OHV“ auf der Karte zoomt auf die Region; ab Zoom 3,4 einzeln 1.705 Windanlagen + 2.903 PV ≥100 kW (data/anlagen_region.json, MaStR, Skript anlagen_region.py, im Workflow anlagen.yml monatlich). Kreisgrenzen data/karte_kreise.json (BKG VG250).
+- Steckbrief: Name, Betreiber, Leistung, Inbetriebnahme, Typ/Nabenhöhe/Rotor. „Geschätzt jetzt“ = Leistungskurve + Open-Meteo-Wind (Schätzung, gekennzeichnet); Kreis-Tabelle `#ka-region` mit Summen und Plausibilität gegen 50Hertz-Messung.
+- Getestet am iPhone-Format (375×812): Tippen auf Anlage, Steckbrief, Tabelle ok. Noch offen: Push nach OK, Workflow „Anlagenliste“ starten.
+
+## 13.12.2026 (nachts) v1.5.0 lokal fertig: StromLive-Übernahme B1–B4 (nicht gepusht)
+- **B1 Stromkarte** (eigene Seite `#karte`, Tab „Strom“ bleibt aktiv; Einstieg über Strom-Reiter und Lage-Kopf): `app/karte.js`, SVG Deutschland (BKG VG250 per `scripts/geo_laender.py` → `data/karte_laender.json`, 47 kB), Brandenburg hervorgehoben, 4.343 Anlagen ab 10 MW (`scripts/anlagen_mastr.py` + `.github/workflows/anlagen.yml` monatlich → `data/anlagen.json`, 0,7 MB: Solar/Speicher/Wasser/Bio/Offshore mit Koordinaten, Windparks aus Einzelanlagen summiert, Kohle/Gas/Müll nur ohne Koordinaten im Register → Mitte von PLZ/Landkreis via GeoNames, Kennzeichen `g=0` „ungefähr“), Grenzfluss-Pfeile je Land (Energy-Charts cbpf, animiert, Import/Export), HGÜ (Ultranet in Betrieb – Status nur laut Auftrag, unbestätigt –, SuedLink ×2, SuedOstLink; schematisch), DWD-Warnstufe je Land als Schraffur, 8 Ebenen-Schalter, Zoom/Pinch/Ziehen/Doppelklick, Knöpfe DE/BB, Steckbrief (Auslastung nur „geschätzt aus Bundes-Auslastung des Typs“). Punkte als je ein Pfad je Typ/Größe → flüssig.
+- **B2 Lage-Kopf** (`app/stromplus.js`): Stromampel, DWD-Warnzahl (in BB-Ansicht nur Brandenburg), StromGedacht (TransnetBW, API `now` + 24-h-Vorschau), günstigstes 3-h-Fenster (aus strom.json).
+- **B3 Strom-Reiter**: „Heute seit 00:00“ (Verbrauch GWh, Anteil erneuerbar, Börsenwert, Ø ct/kWh lastgewichtet, CO₂ aus groben direkten Faktoren), Mix gruppiert (Erneuerbar/Speicher/Fossil, Balken), Erneuerbaren-Prognose (ren_share_forecast, derzeit ~24 h verfügbar, Titel dynamisch), Stundenwechsel-Tracker in `netz.js` (Sprung ±3 min um volle Stunde, ≈15 MW/mHz).
+- **B4**: Pumpspeicher-Schätzung (SMARD 4070/4387, relativ zur 10-Wochen-Spanne, als Schätzung gekennzeichnet), Regelzonen-Last (4 ÜNB), Netzbelastungs-Index (30/30/20/20, eigene Näherung) auch im Risikomodell als Faktor „Netzbelastung“ (gelb ab 80, rot ab 92, Deckel gelb). **Nicht gebaut: Frequenzklang** (Frequenz ist nur stündlich/Minutenwert, kein Live-Strom → wenig Sinn; nur mit HA-Live-Wert sinnvoll).
+- Daten: neuer Job `strom_plus.json` in `fetch_data.py` (stündlich, `scripts/lage_plus.py`; jeder Teil fällt einzeln aus, `fehler_teile`; `quellen` mit Lizenzen im JSON). Quellen im Mehr-Reiter, Changelog 1.5.0, README ergänzt. Version 1.5.0 in index.html/app.js/sw.js/manifest; SW-Hülle um karte.js/stromplus.js erweitert.
+- Getestet lokal (Mac-Browser-Pane): iPhone 375×812 und Desktop 1280×800, Konsole ohne App-Fehler (nur „unknown error fetching the script“ = Service-Worker-Registrierung im Test-Pane, nicht App-Code), Tippen auf Anlage/Zoom/BB ok. Screenshots `_analyse/screens-1.5.0/`. **Offen:** echter iPhone-Test (Pinch, Flüssigkeit), Probe der Workflows auf GitHub, Auslastungsschätzung für PV nachts = 0 % (korrekt).
+- Bekannte Grenzen: DWD nur 1–3 Abfragepunkte je Land (höchste Stufe, nicht flächengenau); Karte zeigt keine Gasspeicher/Rechenzentren/H2 des Vorbilds (nicht gefordert).
+
+## 13.12.2026 (abends) Vorbild StromLive DE untersucht
+- Nutzer will Karte + ganze Seite von stromnetz-live.de in die App. Analyse + Quellen + Bauplan: `_analyse/VORBILD-STROMLIVE.md`. Quellen live getestet: Energy-Charts cbpf/signal/ren_share_forecast, Bright Sky /alerts, StromGedacht /v1/now, MaStR-JSON (≥10 MW, mit Koordinaten). Eigenes Maggie-Design, kein Nachbau ihres Aussehens/Namens.
 
 ## 13.12.2026 (mittags) v1.4.0: Fable-Gesamtprüfung umgesetzt
 - Bericht `_analyse/FABLE-PRUEFUNG-GESAMT.md`, alle 10 Punkte: BNetzA-Randtag-Prüfung (09.12. verworfen, Historie korrigiert), Strompreis laufende Stunde + 2 SMARD-Wochendateien, `meta.quellen` je Datei, einheitliche Schwellen `app/schwellen.js` (100/200 mHz, 15 min Alter, Lagebild 40 min), Gas-Dauerregeln getrennt, Gas-Einordnung „X von 17 Wintern“ + Kälte-Wahrscheinlichkeit (Open-Meteo Ensemble), Kraftstoff Tagesmedian, neue Quellen strom_prognose/strom_50hertz/weltraumwetter/frankreich, Risiko-Kachel mit Ausfällen/NOAA/FR-Atom, iPhone: Minutenabruf nur meta+stromausfall, Schrift ≥ 11 px, 5 Reiter (Preise unter Mehr).

@@ -1,4 +1,4 @@
-/* Energie Brandenburg · Gemeinsame Schwellen (v1.4.0). EINE Stelle für alle Seiten:
+/* Energie Brandenburg · Gemeinsame Schwellen (v1.5.0). EINE Stelle für alle Seiten:
  * Netzfrequenz (gelb ab 100, rot ab 200 mHz Abweichung), Alter von Momentwerten, Gültigkeit von Datenständen. */
 (function () {
   "use strict";

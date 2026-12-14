@@ -249,13 +249,35 @@
       '<div class="gross">' + zahl(g.hz, 3) + "<small>Hz</small></div>" +
       '<p class="meta">' + mhz(g.hz) + " · Stand " + zeit(g.bis, true) + " (" + alter(g.bis) + "). Kein Live-Wert: die Reihe wird etwa stündlich nachgeladen.</p>";
   }
+  /* Stundenwechsel-Tracker (v1.5.0): Frequenzsprung rund um jede volle Stunde (Mittel 3 min danach minus 3 min davor), aus den Minutenwerten */
+  function stundenwechsel() {
+    var box = $("#f-sw", el); if (!box) return;
+    var g = N.grenzen(); if (!g) { box.innerHTML = '<p class="hint">Noch keine Daten.</p>'; return; }
+    var map = {}; N.minuten(g.von, g.bis).forEach(function (p) { map[Math.round(p.t / 60000)] = p.m; });
+    function mw(h, a, b) { var s = 0, n = 0; for (var i = a; i <= b; i++) { var v = map[h + i]; if (v != null) { s += v; n++; } } return n >= 2 ? s / n : null; }
+    var liste = [], h0 = Math.ceil((g.von + 5 * 6e4) / H1) * H1;
+    for (var t = h0; t <= g.bis - 5 * 6e4; t += H1) {
+      var hm = Math.round(t / 6e4), vor = mw(hm, -3, -1), nach = mw(hm, 1, 3);
+      if (vor != null && nach != null) liste.push({ t: t, d: (nach - vor) * 1000 });
+    }
+    if (liste.length < 6) { box.innerHTML = '<p class="hint">Zu wenige Stundenwechsel in den Daten.</p>'; return; }
+    var je = []; for (var h = 0; h < 24; h++) je.push({ s: 0, n: 0 });
+    liste.forEach(function (x) { var st = new Date(x.t).getHours(); je[st].s += Math.abs(x.d); je[st].n++; });
+    var mitt = je.map(function (x) { return x.n ? x.s / x.n : 0; }), mx = Math.max.apply(null, mitt) || 1, top = mitt.indexOf(mx);
+    var gesamt = liste.reduce(function (s, x) { return s + Math.abs(x.d); }, 0) / liste.length, letzte = liste.slice(-8).reverse();
+    box.innerHTML = '<div class="big">' + zahl(gesamt, 1) + ' <span class="unit">mHz Ø Sprung</span></div><p class="meta" style="margin-top:4px">Mittel der Beträge über ' + liste.length + ' Stundenwechsel; am stärksten um ' + String(top).padStart(2, "0") + ' Uhr (Ø ' + zahl(mx, 1) + ' mHz).</p>' +
+      '<div class="sw-bal" role="img" aria-label="Durchschnittlicher Frequenzsprung je Uhrzeit">' + mitt.map(function (v, i) { return '<span class="' + (i === top ? "top" : "") + '" style="--h:' + Math.max(3, v / mx * 100).toFixed(0) + '%" title="' + String(i).padStart(2, "0") + ' Uhr: Ø ' + zahl(v, 1) + ' mHz"></span>'; }).join("") + '</div>' +
+      '<div class="sw-ax"><span>0</span><span>6</span><span>12</span><span>18</span><span>24 Uhr</span></div>' +
+      '<div class="sw-l">' + letzte.map(function (x) { var neg = x.d < 0; return '<div><span>' + zeit(x.t) + '</span><b class="' + (Math.abs(x.d) >= 30 ? "warn" : "") + '">' + (x.d > 0 ? "+" : x.d < 0 ? "−" : "±") + zahl(Math.abs(x.d), 1) + ' mHz</b><small>≈ ' + zahl(Math.abs(x.d) * 15, 0) + ' MW ' + (neg ? "Fehlmenge" : "Überschuss") + '</small></div>'; }).join("") + '</div>' +
+      '<p class="meta">Handelsfahrpläne und Kraftwerksrampen wechseln zur vollen Stunde, deshalb weicht die Frequenz dort oft kurz ab. Gerechnet: Mittel der Minuten +1 bis +3 gegen −3 bis −1. Die Leistung folgt aus der Regelleistungs-Auslegung von rund 15 MW je mHz (3 GW bei 200 mHz); grobe Schätzung.</p>';
+  }
   function alles() {
     kopfKarte();
     var g = N.grenzen(); if (!g) return;
     var tage = [], t = new Date(g.bis); t.setHours(0, 0, 0, 0);
     while (t.getTime() + 24 * H1 > g.von && tage.length < 8) { tage.unshift(t.getTime()); t.setDate(t.getDate() - 1); }
     $("#f-tage", el).innerHTML = tage.map(function (x) { return '<button type="button" data-ftag="' + x + '">' + new Date(x).toLocaleDateString("de-DE", { weekday: "short" }) + "<small>" + new Date(x).toLocaleDateString("de-DE", { day: "numeric", month: "numeric" }) + "</small></button>"; }).join("");
-    zeichneVerlauf(); zeichneLupe(); ereignisListe();
+    zeichneVerlauf(); zeichneLupe(); ereignisListe(); stundenwechsel();
     var band = $("#f-tage", el); band.scrollLeft = band.scrollWidth;
   }
   function klick(e) {
@@ -288,6 +310,7 @@
         '<p class="legende">Linie: Mittelwert · Fläche: tiefster bis höchster Sekundenwert · grün: Normalbereich ±0,05 Hz · gelb ±0,1 Hz · rot ±0,15 Hz.</p></section>' +
         '<section class="kachel st" id="f-lupe" hidden><h3>Lupe: Sekundenwerte zum Ereignis</h3><div id="f-lupe-chart"></div></section>' +
         '<section class="kachel st"><h3>Kennzahlen im Zeitraum</h3><div id="f-kz"></div></section>' +
+        '<section class="kachel st"><h3>Stundenwechsel</h3><div id="f-sw"><p class="sheet-laden">Lädt …</p></div></section>' +
         '<section class="kachel st"><h3>Ereignisse (30 Tage)</h3><div class="segment" role="group" aria-label="Art"><button type="button" data-fl="aus" aria-pressed="' + (F.liste === "aus") + '">Ausschläge</button><button type="button" data-fl="spr" aria-pressed="' + (F.liste === "spr") + '">Sprünge</button></div><div id="f-liste"></div></section>' +
         '<div class="zeilen st"><button type="button" class="zeile" data-sicht="messpunkte"><span class="z-t">Meine Messpunkte<small>Eigene Wechselrichter aus Home Assistant</small></span><span class="z-w">›</span></button></div>' +
         '<p class="meta">Quelle: <a href="https://www.energy-charts.info" rel="noopener">Energy-Charts.info</a> (Fraunhofer ISE), Messpunkt Freiburg, <a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noopener">CC BY 4.0</a>; eigene Verdichtung auf Minutenwerte und eigene Ereigniserkennung. Im europäischen Verbundnetz ist die Frequenz praktisch überall gleich. Die Schwellen ±0,1 und ±0,15 Hz sind eigene Marken, keine amtlichen Alarmgrenzen.</p>';
