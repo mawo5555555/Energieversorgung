@@ -1,78 +1,78 @@
 {
- "stand": "2026-12-13T00:03:37Z",
- "datum": "2026-12-13",
+ "stand": "2026-12-14T00:09:47Z",
+ "datum": "2026-12-14",
  "einheit": "Prozentpunkte Füllstand, Vorhersage minus Ist (plus = zu optimistisch)",
  "alle": {
   "3": {
-   "n": 31,
+   "n": 32,
    "mae": 0.35,
-   "bias": -0.07,
+   "bias": -0.05,
    "unabhaengig": 11,
-   "trefferquote": 0.333,
-   "treffer_n": 3
+   "trefferquote": 0.5,
+   "treffer_n": 4
   },
   "7": {
-   "n": 27,
-   "mae": 0.68,
-   "bias": -0.12,
+   "n": 28,
+   "mae": 0.69,
+   "bias": -0.09,
    "unabhaengig": 5,
    "trefferquote": 1.0,
-   "treffer_n": 1
+   "treffer_n": 2
   },
   "14": {
-   "n": 20,
-   "mae": 0.84,
-   "bias": -0.04,
+   "n": 21,
+   "mae": 0.88,
+   "bias": -0.12,
    "unabhaengig": 3,
    "trefferquote": 1.0,
-   "treffer_n": 1
+   "treffer_n": 2
   },
   "30": {
-   "n": 1,
-   "mae": 7.13,
-   "bias": -7.13,
+   "n": 2,
+   "mae": 7.16,
+   "bias": -7.16,
    "unabhaengig": 1,
    "trefferquote": 0.0,
-   "treffer_n": 1
+   "treffer_n": 2
   }
  },
  "seit_modell_11": {
   "3": {
-   "n": 3,
-   "mae": 0.61,
-   "bias": -0.37,
+   "n": 4,
+   "mae": 0.56,
+   "bias": -0.19,
    "unabhaengig": 2,
-   "trefferquote": 0.333,
-   "treffer_n": 3
+   "trefferquote": 0.5,
+   "treffer_n": 4
   },
   "7": {
-   "n": 1,
-   "mae": 1.16,
-   "bias": 1.16,
+   "n": 2,
+   "mae": 1.07,
+   "bias": 1.07,
    "unabhaengig": 1,
    "trefferquote": 1.0,
-   "treffer_n": 1
+   "treffer_n": 2
   },
   "14": {
-   "n": 1,
-   "mae": 1.03,
-   "bias": -1.03,
+   "n": 2,
+   "mae": 1.3,
+   "bias": -1.3,
    "unabhaengig": 1,
    "trefferquote": 1.0,
-   "treffer_n": 1
+   "treffer_n": 2
   },
   "30": {
-   "n": 1,
-   "mae": 7.13,
-   "bias": -7.13,
+   "n": 2,
+   "mae": 7.16,
+   "bias": -7.16,
    "unabhaengig": 1,
    "trefferquote": 0.0,
-   "treffer_n": 1
+   "treffer_n": 2
   }
  },
  "band": {
-  "trefferquote": 0.5,
-  "n": 6,
+  "trefferquote": 0.6,
+  "n": 10,
   "soll": 0.8
  },
  "unabhaengig": 2,
@@ -118,6 +118,14 @@
    "bias7": 1.16,
    "trefferquote": 0.5,
    "n": 6
+  },
+  {
+   "datum": "2026-12-14",
+   "mae3": 0.56,
+   "mae7": 1.07,
+   "bias7": 1.07,
+   "trefferquote": 0.6,
+   "n": 10
   }
  ]
 }
