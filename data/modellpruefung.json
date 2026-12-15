@@ -1,14 +1,24 @@
 {
- "geprueft": "2026-12-01",
- "kurz": "Die Vorhersagen seit der letzten Prüfung lagen sehr nah am tatsächlichen Füllstand, auch als die Entnahme Ende November deutlich zunahm. Das Modell wurde nicht verändert.",
+ "geprueft": "2026-12-15",
+ "kurz": "Vorhersagen lagen im Dezember weiter nah am Ist-Füllstand. Das neue Netto-Modell (seit 10.12.) hat erst 9 Vergleichswerte, die Band-Trefferquote ist dort noch zu schwach belegt. Das Modell wurde nicht verändert.",
  "gegenprobe": {
-  "bis3": 0.1,
-  "bis7": 0.2
+  "bis3": 0.2,
+  "bis7": 0.5,
+  "neu_bis3": 0.4,
+  "neu_bis7": 1.4
  },
- "richtung": "Keine erkennbare Richtung: im Mittel lagen die Vorhersagen bis 7 Tage nur 0,02 Prozentpunkte über dem tatsächlichen Füllstand (am 19.11. noch 0,5 Prozentpunkte zu schnell gerechnet, also kein gleichbleibendes Vorzeichen)",
+ "richtung": "Altes Modell (Prognosen vor 10.12.): im Mittel kein Vorzeichen (+0,05 nach 3, −0,02 nach 7 Tagen). Netto-Modell: bisher leicht zu niedrig gerechnet (−0,41 nach 3 Tagen, 8 Werte; Füllstand sank langsamer als gerechnet) – noch keine belastbare Richtung.",
  "aenderungen": [
-  "Keine. 36 Vergleichswerte (Zieltage 20. bis 28.11.2026, nur 9 Tage Daten). Der mittlere absolute Fehler nach 7 Tagen liegt mit 0,2 Prozentpunkten weit unter der Eingriffsschwelle von 1,5 Prozentpunkten und unter dem Rückrechnungsfehler von etwa 7,8 Prozentpunkten; die Richtung wechselte gegenüber der letzten Prüfung. Keine Bedingung für eine automatische Anpassung erfüllt."
+  "Keine. Altes Modell: 47 Werte nach 7 Tagen (Zieltage 20.11.–9.12.), MAE 0,52 Prozentpunkte. Netto-Modell: nur 8 Werte nach 3 Tagen (MAE 0,41) und 1 Wert nach 7 Tagen (−1,35) – weniger als 14 Vergleichswerte und weniger als 2 Wochen Daten, Bedingung (a) nicht erfüllt. Zum Vergleich Rückrechnung LOWO (Netto): MAE 0,65 nach 7 und 1,34 nach 14 Tagen; die gemessenen Fehler liegen im selben Rahmen. Pruefschleife läuft (Stand 15.12., nächste Prüfung 23.12.), Kalibrierung unverändert sigma 0,1, Faktor 1,0."
  ],
- "technik": "Verglichen wurden die Zwei-Tages-Punkte der gespeicherten Vorhersagen (prognose_verlauf.json) mit den Tageswerten der Speicherstände (GIE, gas_historie.json) für Zieltage nach dem 19.11.2026. Nach 3 Tagen: mittlerer Fehler +0,03, mittlerer absoluter Fehler 0,11 Prozentpunkte (18 Werte); nach 7 Tagen: +0,02 und 0,19 Prozentpunkte (36 Werte). Weiter voraus (9 bis 15 Tage) wächst der Fehler auf etwa 0,8 bis 1,2 Prozentpunkte, mit leichter Neigung zu zu niedrigen Werten (Füllstand sinkt langsamer als gerechnet). Der Füllstand fiel von 57,0 auf 52,5 Prozent; der eigentliche Winter mit hoher Heizlast steht noch aus, dann können Fehler größer werden. Die Prüfung wurde von Claude selbst durchgeführt, nicht unabhängig.",
- "naechste": "Mitte Dezember 2026 (um den 15.12.)"
+ "band_trefferquote": {
+  "netto_3_tage": {
+   "treffer": 0,
+   "n": 3,
+   "hinweis": "Ist-Werte lagen 0,6 bis 0,8 Prozentpunkte über p90 – das 3-Tage-Band (±0,3) ist sehr schmal; mit n=3 nicht belastbar, Soll ca. 80 %. Die Prüfschleife justiert die Bandbreite selbst und wird beobachtet."
+  },
+  "alt": "nicht auswertbar (Bänder in den gespeicherten Einträgen vor 10.12. fehlen)"
+ },
+ "technik": "Verglichen wurden die Zwei-Tages-Punkte der gespeicherten Vorhersagen (prognose_verlauf.json, pfad14) mit den GIE-Tageswerten (agsi_historie.json) für Zieltage nach dem 19.11.2026. Altes Modell: 3 Tage MAE 0,21 (40 Werte), 7 Tage 0,52 (47), 9–15 Tage 0,74 (80, Bias 0,0). Netto-Modell (Version 11, ab 10.12.): 3 Tage MAE 0,41, Bias −0,41 (8), 7 Tage −1,35 (1). Der Winter mit hoher Heizlast hat erst begonnen, Fehler können wachsen. Die Prüfung wurde von Claude selbst durchgeführt, nicht unabhängig.",
+ "naechste": "Ende Dezember 2026 (um den 29.12.), dann mit mehr Netto-Modell-Werten"
 }
