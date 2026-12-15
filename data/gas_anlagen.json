@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-15T02:05:07Z",
+ "stand": "2026-12-15T08:05:08Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "anlagen": [
   {
@@ -80,16 +80,6 @@
    "gas_twh": 4.1986,
    "kapazitaet_twh": 9.4491,
    "einspeicherung_gwh": 80.52,
-   "ausspeicherung_gwh": 0.0
-  },
-  {
-   "name": "Bierwang",
-   "firma": "Uniper Energy Storage GmbH",
-   "gastag": "2026-12-13",
-   "fuellstand_prozent": 73.94,
-   "gas_twh": 6.9421,
-   "kapazitaet_twh": 9.389,
-   "einspeicherung_gwh": 30.73,
    "ausspeicherung_gwh": 0.0
   },
   {

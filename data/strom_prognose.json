@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-15T06:05:14Z",
+ "stand": "2026-12-15T08:05:08Z",
  "einheit": "MW (Stundenmittel)",
  "von": 1797289200,
  "bis": 1797462000,
@@ -9,7 +9,7 @@
    "verbrauch_mw": 51756,
    "erzeugung_mw": 61789,
    "wind_pv_mw": 29571,
-   "residual_ist_mw": 19825,
+   "residual_ist_mw": 19811,
    "residual_prognose_mw": 22185
   },
   {
@@ -17,7 +17,7 @@
    "verbrauch_mw": 49948,
    "erzeugung_mw": 61704,
    "wind_pv_mw": 30284,
-   "residual_ist_mw": 17236,
+   "residual_ist_mw": 17224,
    "residual_prognose_mw": 19664
   },
   {
@@ -25,7 +25,7 @@
    "verbrauch_mw": 49041,
    "erzeugung_mw": 61464,
    "wind_pv_mw": 31081,
-   "residual_ist_mw": 15672,
+   "residual_ist_mw": 15663,
    "residual_prognose_mw": 17960
   },
   {
@@ -33,7 +33,7 @@
    "verbrauch_mw": 49260,
    "erzeugung_mw": 61478,
    "wind_pv_mw": 31827,
-   "residual_ist_mw": 15182,
+   "residual_ist_mw": 15173,
    "residual_prognose_mw": 17433
   },
   {
@@ -41,7 +41,7 @@
    "verbrauch_mw": 50640,
    "erzeugung_mw": 61963,
    "wind_pv_mw": 32288,
-   "residual_ist_mw": 16803,
+   "residual_ist_mw": 16794,
    "residual_prognose_mw": 18352
   },
   {
@@ -49,7 +49,7 @@
    "verbrauch_mw": 54156,
    "erzeugung_mw": 63082,
    "wind_pv_mw": 32436,
-   "residual_ist_mw": 19453,
+   "residual_ist_mw": 19443,
    "residual_prognose_mw": 21720
   },
   {
@@ -57,7 +57,7 @@
    "verbrauch_mw": 59724,
    "erzeugung_mw": 66189,
    "wind_pv_mw": 32692,
-   "residual_ist_mw": 23946,
+   "residual_ist_mw": 25696,
    "residual_prognose_mw": 27032
   },
   {
@@ -65,7 +65,7 @@
    "verbrauch_mw": 64447,
    "erzeugung_mw": 69829,
    "wind_pv_mw": 31979,
-   "residual_ist_mw": null,
+   "residual_ist_mw": 32215,
    "residual_prognose_mw": 32468
   },
   {
@@ -73,7 +73,7 @@
    "verbrauch_mw": 66755,
    "erzeugung_mw": 71967,
    "wind_pv_mw": 31961,
-   "residual_ist_mw": null,
+   "residual_ist_mw": 34849,
    "residual_prognose_mw": 34794
   },
   {
