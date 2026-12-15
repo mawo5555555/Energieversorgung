@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-15T16:45:29Z",
+ "stand": "2026-12-15T18:05:08Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "deutschland": {
   "gastag": "2026-12-13",
@@ -398,7 +398,5 @@
     ]
    ]
   }
- ],
- "fehler": "ValueError: AGSI+ lieferte keine Daten: ",
- "fehler_stand": "2026-12-15T17:05:08Z"
+ ]
 }
