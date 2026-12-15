@@ -1,11 +1,11 @@
 {
- "stand": "2026-12-15T12:05:15Z",
+ "stand": "2026-12-15T13:05:08Z",
  "rhein": {
   "pegel_cm": 208.0,
   "zustand": "normal",
-  "min_30t": 58.0,
+  "min_30t": 59.0,
   "max_30t": 242.0,
-  "zeit": "2026-12-15T13:00:00+01:00",
+  "zeit": "2026-12-15T14:00:00+01:00",
   "quelle": "Pegelonline (WSV), Pegel Kaub"
  },
  "industrie": {
@@ -72,12 +72,12 @@
   },
   {
    "land": "Polen",
-   "temp_naechste_7": 3.3,
+   "temp_naechste_7": 3.1,
    "temp_letzte_7": 0.2
   },
   {
    "land": "Niederlande",
-   "temp_naechste_7": 8.2,
+   "temp_naechste_7": 8.1,
    "temp_letzte_7": 8.4
   },
   {
