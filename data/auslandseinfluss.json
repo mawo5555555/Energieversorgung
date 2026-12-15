@@ -1,20 +1,20 @@
 {
- "stand": "2026-12-14T15:05:07Z",
+ "stand": "2026-12-15T11:05:08Z",
  "quelle": "ENTSOG (Importe), Open-Meteo (Wetter)",
- "n": 515,
+ "n": 431,
  "r2": 0.02,
- "koeff_nachbarn": -0.5,
- "t_nachbarn": -0.1,
- "koeff_de": 6.9,
- "t_de": 1.1,
- "belegt": false,
+ "koeff_nachbarn": -25.5,
+ "t_nachbarn": -2.2,
+ "koeff_de": 26.8,
+ "t_de": 2.8,
+ "belegt": true,
  "winter": [
   {
    "winter": "2022/23",
-   "netto_gwh": 574,
-   "hdd_de": 10.4,
-   "hdd_nachbarn": 8.9,
-   "tage": 151
+   "netto_gwh": 633,
+   "hdd_de": 10.3,
+   "hdd_nachbarn": 9.1,
+   "tage": 90
   },
   {
    "winter": "2023/24",
@@ -25,19 +25,19 @@
   },
   {
    "winter": "2024/25",
-   "netto_gwh": 762,
-   "hdd_de": 10.9,
-   "hdd_nachbarn": 9.2,
-   "tage": 151
+   "netto_gwh": 703,
+   "hdd_de": 10.4,
+   "hdd_nachbarn": 8.8,
+   "tage": 61
   },
   {
    "winter": "2025/26",
-   "netto_gwh": 1073,
-   "hdd_de": 10.4,
-   "hdd_nachbarn": 8.6,
-   "tage": 61
+   "netto_gwh": 1143,
+   "hdd_de": 11.7,
+   "hdd_nachbarn": 9.7,
+   "tage": 90
   }
  ],
  "kaltwelle_delta_hdd": 5.0,
- "effekt_kaltwelle_gwh": -3.0
+ "effekt_kaltwelle_gwh": -127.0
 }

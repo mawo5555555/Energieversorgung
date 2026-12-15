@@ -1,15 +1,15 @@
 {
- "stand": "2026-12-15T10:05:07Z",
- "daten_stand_ms": 1797327000000,
+ "stand": "2026-12-15T11:05:08Z",
+ "daten_stand_ms": 1797330600000,
  "einheit": "MW",
  "aktuell_mw": {
-  "last": 13018,
-  "wind_onshore": 8166,
-  "pv": 655,
-  "braunkohle": 5920,
-  "erdgas": 2905
+  "last": 13503,
+  "wind_onshore": 8620,
+  "pv": 912,
+  "braunkohle": 5968,
+  "erdgas": 2862
  },
- "anteil_wind_pv_an_last_prozent": 67.8,
+ "anteil_wind_pv_an_last_prozent": 70.6,
  "verlauf_spalten": [
   "ts",
   "last",
@@ -19,14 +19,6 @@
   "erdgas"
  ],
  "verlauf_24h": [
-  [
-   1797242400,
-   14874,
-   608,
-   958,
-   6817,
-   3576
-  ],
   [
    1797246000,
    15308,
@@ -210,6 +202,14 @@
    521,
    6057,
    2927
+  ],
+  [
+   1797328800,
+   13157,
+   8420,
+   848,
+   5919,
+   2879
   ]
  ],
  "hinweis": "Regelzone 50Hertz (Berlin, Brandenburg, Mecklenburg-Vorpommern, Sachsen-Anhalt, Thüringen, Sachsen, Hamburg); Viertelstundenwerte, rund 45 min Verzug.",

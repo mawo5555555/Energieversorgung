@@ -1,44 +1,44 @@
 {
- "stand": "2026-12-15T10:05:07Z",
+ "stand": "2026-12-15T11:05:08Z",
  "quelle": "Energy-Charts (Fraunhofer ISE), CC BY 4.0",
  "fluesse": {
-  "zeit": 1797321600,
+  "zeit": 1797324300,
   "laender": [
    {
     "name": "Austria",
-    "gw": -0.328
+    "gw": -0.668
    },
    {
     "name": "Belgium",
-    "gw": -0.346
+    "gw": -0.341
    },
    {
     "name": "Czech Republic",
-    "gw": -1.859
+    "gw": -1.944
    },
    {
     "name": "Denmark",
-    "gw": 0.0
+    "gw": -0.728
    },
    {
     "name": "France",
-    "gw": 1.121
+    "gw": 2.631
    },
    {
     "name": "Luxembourg",
-    "gw": -0.609
+    "gw": -0.569
    },
    {
     "name": "Netherlands",
-    "gw": 1.997
+    "gw": 1.439
    },
    {
     "name": "Norway",
-    "gw": -0.397
+    "gw": -0.99
    },
    {
     "name": "Poland",
-    "gw": 0.0
+    "gw": -1.709
    },
    {
     "name": "Sweden",
@@ -46,11 +46,11 @@
    },
    {
     "name": "Switzerland",
-    "gw": 0.004
+    "gw": -0.76
    },
    {
     "name": "sum",
-    "gw": -0.417
+    "gw": -3.638
    }
   ]
  },
@@ -59,11 +59,11 @@
   "gw": {
    "Biomass": 9.043,
    "Wind offshore": 11.764,
-   "Wind onshore": 72.767,
-   "Solar DC": 134.89,
-   "Solar AC": 122.7,
-   "Battery storage (power)": 23.527,
-   "Battery storage (capacity)": 37.115
+   "Wind onshore": 72.82,
+   "Solar DC": 135.019,
+   "Solar AC": 122.817,
+   "Battery storage (power)": 23.585,
+   "Battery storage (capacity)": 37.214
   }
  }
 }
