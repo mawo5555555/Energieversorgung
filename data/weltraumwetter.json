@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-15T04:05:09Z",
+ "stand": "2026-12-15T05:05:09Z",
  "g_stufe_heute": 0,
  "g_vorhersage_3_tage": [
   {
@@ -11,13 +11,13 @@
   {
    "datum": "2026-12-16",
    "g_stufe": 0,
-   "r_minor_prozent": 10.0,
+   "r_minor_prozent": 5.0,
    "s_prozent": 1.0
   },
   {
    "datum": "2026-12-17",
    "g_stufe": 0,
-   "r_minor_prozent": 10.0,
+   "r_minor_prozent": 5.0,
    "s_prozent": 1.0
   }
  ],
