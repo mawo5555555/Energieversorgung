@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-14T13:05:07Z",
+ "stand": "2026-12-15T09:05:08Z",
  "quelle": "Eurostat HICP Deutschland (Jahresrate), Yahoo Finance (TTF)",
  "letzter_monat": "2025-12",
  "aktuell": {
@@ -7,9 +7,9 @@
   "gesamt": 2.0,
   "energie": -1.7
  },
- "ttf_aktuell": 78.4,
+ "ttf_aktuell": 77.8,
  "ttf_monat": "2026-12",
- "ttf_yoy": 183,
+ "ttf_yoy": 181,
  "korrelation": {
   "nahrung": [
    [
@@ -90,7 +90,7 @@
    "2021-04",
    "2022-09"
   ],
-  "toleranz_prozentpunkte": 70
+  "toleranz_prozentpunkte": 69
  },
  "episode": {
   "ttf_spitze_monat": "2022-08",
@@ -851,7 +851,7 @@
   },
   {
    "m": "2026-12",
-   "ttf": 78.4,
+   "ttf": 77.8,
    "nahrung": null,
    "gesamt": null,
    "energie": null

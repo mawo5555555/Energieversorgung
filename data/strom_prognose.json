@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-15T08:05:08Z",
+ "stand": "2026-12-15T09:05:08Z",
  "einheit": "MW (Stundenmittel)",
  "von": 1797289200,
  "bis": 1797462000,
@@ -9,7 +9,7 @@
    "verbrauch_mw": 51756,
    "erzeugung_mw": 61789,
    "wind_pv_mw": 29571,
-   "residual_ist_mw": 19811,
+   "residual_ist_mw": 19822,
    "residual_prognose_mw": 22185
   },
   {
@@ -17,7 +17,7 @@
    "verbrauch_mw": 49948,
    "erzeugung_mw": 61704,
    "wind_pv_mw": 30284,
-   "residual_ist_mw": 17224,
+   "residual_ist_mw": 17233,
    "residual_prognose_mw": 19664
   },
   {
@@ -25,7 +25,7 @@
    "verbrauch_mw": 49041,
    "erzeugung_mw": 61464,
    "wind_pv_mw": 31081,
-   "residual_ist_mw": 15663,
+   "residual_ist_mw": 15669,
    "residual_prognose_mw": 17960
   },
   {
@@ -33,7 +33,7 @@
    "verbrauch_mw": 49260,
    "erzeugung_mw": 61478,
    "wind_pv_mw": 31827,
-   "residual_ist_mw": 15173,
+   "residual_ist_mw": 15180,
    "residual_prognose_mw": 17433
   },
   {
@@ -41,7 +41,7 @@
    "verbrauch_mw": 50640,
    "erzeugung_mw": 61963,
    "wind_pv_mw": 32288,
-   "residual_ist_mw": 16794,
+   "residual_ist_mw": 16801,
    "residual_prognose_mw": 18352
   },
   {
@@ -49,7 +49,7 @@
    "verbrauch_mw": 54156,
    "erzeugung_mw": 63082,
    "wind_pv_mw": 32436,
-   "residual_ist_mw": 19443,
+   "residual_ist_mw": 19452,
    "residual_prognose_mw": 21720
   },
   {
@@ -57,7 +57,7 @@
    "verbrauch_mw": 59724,
    "erzeugung_mw": 66189,
    "wind_pv_mw": 32692,
-   "residual_ist_mw": 25696,
+   "residual_ist_mw": 25704,
    "residual_prognose_mw": 27032
   },
   {
@@ -65,7 +65,7 @@
    "verbrauch_mw": 64447,
    "erzeugung_mw": 69829,
    "wind_pv_mw": 31979,
-   "residual_ist_mw": 32215,
+   "residual_ist_mw": 32228,
    "residual_prognose_mw": 32468
   },
   {
@@ -73,7 +73,7 @@
    "verbrauch_mw": 66755,
    "erzeugung_mw": 71967,
    "wind_pv_mw": 31961,
-   "residual_ist_mw": 34849,
+   "residual_ist_mw": 35028,
    "residual_prognose_mw": 34794
   },
   {
@@ -81,7 +81,7 @@
    "verbrauch_mw": 67577,
    "erzeugung_mw": 73073,
    "wind_pv_mw": 33135,
-   "residual_ist_mw": null,
+   "residual_ist_mw": 34940,
    "residual_prognose_mw": 34442
   },
   {
@@ -195,6 +195,198 @@
    "wind_pv_mw": 28540,
    "residual_ist_mw": null,
    "residual_prognose_mw": 25608
+  },
+  {
+   "ts": 1797375600,
+   "verbrauch_mw": 49358,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797379200,
+   "verbrauch_mw": 47692,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797382800,
+   "verbrauch_mw": 47024,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797386400,
+   "verbrauch_mw": 47202,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797390000,
+   "verbrauch_mw": 48497,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797393600,
+   "verbrauch_mw": 51960,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797397200,
+   "verbrauch_mw": 57873,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797400800,
+   "verbrauch_mw": 63028,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797404400,
+   "verbrauch_mw": 66147,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797408000,
+   "verbrauch_mw": 67765,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797411600,
+   "verbrauch_mw": 69748,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797415200,
+   "verbrauch_mw": 71085,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797418800,
+   "verbrauch_mw": 71010,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797422400,
+   "verbrauch_mw": 69780,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797426000,
+   "verbrauch_mw": 68191,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797429600,
+   "verbrauch_mw": 67464,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797433200,
+   "verbrauch_mw": 67458,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797436800,
+   "verbrauch_mw": 67978,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797440400,
+   "verbrauch_mw": 66949,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797444000,
+   "verbrauch_mw": 64960,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797447600,
+   "verbrauch_mw": 61828,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797451200,
+   "verbrauch_mw": 58470,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797454800,
+   "verbrauch_mw": 54954,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
+  },
+  {
+   "ts": 1797458400,
+   "verbrauch_mw": 51771,
+   "erzeugung_mw": null,
+   "wind_pv_mw": null,
+   "residual_ist_mw": null,
+   "residual_prognose_mw": null
   }
  ],
  "kennzahlen": {
