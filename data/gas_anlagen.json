@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-15T21:05:08Z",
+ "stand": "2026-12-16T04:05:13Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "anlagen": [
   {
@@ -313,6 +313,16 @@
    "ausspeicherung_gwh": 0.0
   },
   {
+   "name": "Enschede - Epe (Eneco)",
+   "firma": "Eneco Gasspeicher BV",
+   "gastag": "2026-12-14",
+   "fuellstand_prozent": 67.22,
+   "gas_twh": 0.9647,
+   "kapazitaet_twh": 1.4352,
+   "einspeicherung_gwh": 6.3,
+   "ausspeicherung_gwh": 12.8
+  },
+  {
    "name": "Harsefeld",
    "firma": "Storengy Deutschland GmbH",
    "gastag": "2026-12-14",
@@ -320,6 +330,16 @@
    "gas_twh": 0.7125,
    "kapazitaet_twh": 1.237,
    "einspeicherung_gwh": 0.91,
+   "ausspeicherung_gwh": 0.0
+  },
+  {
+   "name": "Frankenthal",
+   "firma": "Enovos Storage GmbH",
+   "gastag": "2026-12-14",
+   "fuellstand_prozent": 0.0,
+   "gas_twh": 0.0,
+   "kapazitaet_twh": 1.0,
+   "einspeicherung_gwh": 0.0,
    "ausspeicherung_gwh": 0.0
   },
   {
