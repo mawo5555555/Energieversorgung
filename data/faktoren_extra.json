@@ -1,15 +1,68 @@
 {
- "stand": "2026-12-16T14:05:07Z",
+ "stand": "2026-12-16T14:50:49Z",
  "rhein": {
-  "pegel_cm": 199.0,
+  "pegel_cm": 197.0,
   "zustand": "normal",
   "min_30t": 59.0,
   "max_30t": 242.0,
-  "zeit": "2026-12-16T15:00:00+01:00",
+  "zeit": "2026-12-16T15:45:00+01:00",
   "quelle": "Pegelonline (WSV), Pegel Kaub"
  },
  "industrie": {
-  "fehler": "HTTPError: HTTP Error 500: Internal Server Error"
+  "monat": "2026-10",
+  "index": 89.4,
+  "vorjahr": 91.8,
+  "verlauf": [
+   [
+    "2025-11",
+    92.7
+   ],
+   [
+    "2025-12",
+    91.8
+   ],
+   [
+    "2026-01",
+    91.4
+   ],
+   [
+    "2026-02",
+    91.5
+   ],
+   [
+    "2026-03",
+    90.7
+   ],
+   [
+    "2026-04",
+    90.7
+   ],
+   [
+    "2026-05",
+    91.5
+   ],
+   [
+    "2026-06",
+    91.7
+   ],
+   [
+    "2026-07",
+    90.1
+   ],
+   [
+    "2026-08",
+    91.0
+   ],
+   [
+    "2026-09",
+    92.4
+   ],
+   [
+    "2026-10",
+    89.4
+   ]
+  ],
+  "quelle": "Eurostat, Produktion im produzierenden Gewerbe (saisonbereinigt, 2021=100)"
  },
  "nachbarn_wetter": [
   {
