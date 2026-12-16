@@ -39,5 +39,7 @@
   }
  ],
  "kaltwelle_delta_hdd": 5.0,
- "effekt_kaltwelle_gwh": -127.0
+ "effekt_kaltwelle_gwh": -127.0,
+ "fehler": "ValueError: zu wenig Tage (129)",
+ "fehler_stand": "2026-12-16T07:05:08Z"
 }
