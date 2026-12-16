@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T14:50:49Z",
+ "stand": "2026-12-16T15:05:11Z",
  "quelle": "GIE ALSI (alsi.gie.eu)",
  "deutschland": {
   "name": "Deutschland gesamt",
@@ -49,6 +49,15 @@
   ]
  },
  "terminals": [
+  {
+   "name": "Wilhelmshaven LNG Terminal 1 (FSRU Hoegh Esperanza)",
+   "firma": "Deutsche Energy Terminal GmbH",
+   "gastag": "2026-12-14",
+   "fuellstand_prozent": null,
+   "inhalt_gwh": 581.53,
+   "ausspeisung_gwh": 136.1,
+   "anlieferung_schiffe": null
+  },
   {
    "name": "Brunsbuettel LNG Terminal 1 (FSRU Hoegh Gannet)",
    "firma": "Deutsche Energy Terminal GmbH",
