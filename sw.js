@@ -1,7 +1,7 @@
 /* Schutz-Worker (Passwortschutz, 16.12.2026): Seiten- und Code-Dateien liegen verschlüsselt (AES-256-GCM) unter enc/.
  * Der Schlüssel liegt nach der Anmeldung nur im Gerät (IndexedDB "mawo-gate", nicht auslesbar). Der Worker entschlüsselt
  * beim Abruf und liefert die Dateien unter ihren normalen Adressen; ohne Schlüssel gibt es nur die Passwortmaske. */
-var APP = "energie", BAU = "57636b375799-a9daaa";
+var APP = "energie", BAU = "57636b375799-95d7da";
 var ENC = ["STAND.md","app.js","app/app.css","app/app.js","app/ausfall.js","app/ha.js","app/index.html","app/karte.js","app/legacy-render.js","app/netz.js","app/region-daten.js","app/risiko.js","app/schwellen.js","app/stromplus.js","app/treffer.js","app/vendor/leaflet/images/layers-2x.png","app/vendor/leaflet/images/layers.png","app/vendor/leaflet/images/marker-icon-2x.png","app/vendor/leaflet/images/marker-icon.png","app/vendor/leaflet/images/marker-shadow.png","app/vendor/leaflet/leaflet.css","app/vendor/leaflet/leaflet.js","index.html","klassisch.html","style.css","tv-nav.js"], HTML = ["app/index.html","index.html","klassisch.html"], OFFEN = [".gitignore","README.md","app/manifest.webmanifest","tv-icon.png"], ALT = ["energie-"];
 var PRE = APP + "-gate-", C_APP = PRE + "app-" + BAU, C_OFFEN = PRE + "offen-" + BAU, C_DATEN = PRE + "daten";
 var BASIS = new URL("./", self.location).href;
