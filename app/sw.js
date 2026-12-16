@@ -1,7 +1,7 @@
-/* Energie Brandenburg · Service Worker v1.5.1
+/* Energie Brandenburg · Service Worker v1.5.2
  * App-Hülle cache-first (im Hintergrund aufgefrischt), data/*.json network-first mit Frist 8 s, danach Cache (Antwort mit Kennzeichen x-energie-cache).
  * Versions-Bump = neuer Cache-Name: alle alten Caches (Hülle und Daten) werden beim Aktivieren gelöscht. */
-const VERSION = '1.5.1';
+const VERSION = '1.5.2';
 const HUELLE_CACHE = 'energie-huelle-v' + VERSION;
 const DATEN_CACHE = 'energie-daten-v' + VERSION;
 const HUELLE = ['./', 'index.html', 'app.css', 'app.js', 'schwellen.js', 'legacy-render.js', 'netz.js', 'ha.js', 'region-daten.js', 'risiko.js', 'treffer.js', 'ausfall.js', 'karte.js', 'stromplus.js', 'vendor/leaflet/leaflet.js', 'vendor/leaflet/leaflet.css', 'manifest.webmanifest', '../tv-nav.js',

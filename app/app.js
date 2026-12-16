@@ -1,10 +1,10 @@
-/* Energie Brandenburg · App v1.5.1
+/* Energie Brandenburg · App v1.5.2
  * Rahmen, Navigation, Lage-Seite (Hero, Ampel, Mini-Kacheln, Hinweise), Sheets, Logbuch.
  * Die Detail-Kacheln (render*-Funktionen der alten Seite) kommen aus legacy-render.js (window.LegacyRender).
  * Daten: ../data/*.json (DATA_PFAD ist die einzige Stelle, die beim Umzug von app/ in die Wurzel angepasst wird). */
 (function () {
   "use strict";
-  var VERSION = "1.5.1";
+  var VERSION = "1.5.2";
   var DATA_PFAD = "../data/";
   var L = window.LegacyRender;
   var esc = L.esc, nf = L.nf, nf0 = L.nf0, nf2 = L.nf2, nf3 = L.nf3;
@@ -457,7 +457,7 @@
     z.appendChild(knopf("Klassische Ansicht", function () { log("bedienung", "Klassische Ansicht"); location.href = "../klassisch.html"; }));
     z.appendChild(knopf("Cache leeren und neu starten", function () {
       log("bedienung", "Cache leeren");
-      Promise.all([navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }) : 0, window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.map(function (x) { return caches.delete(x); })); }) : 0]).then(function () { location.reload(); });
+      Promise.all([navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (r) { var w = location.origin + "/" + location.pathname.split("/")[1] + "/"; return Promise.all(r.filter(function (x) { return x.scope.indexOf(w) === 0; }).map(function (x) { return x.unregister(); })); }) : 0, window.caches ? caches.keys().then(function (ks) { return Promise.all(ks.filter(function (x) { return x.indexOf("energie-") === 0; }).map(function (x) { return caches.delete(x); })); }) : 0]).then(function () { location.reload(); });
     }));
     return k;
   }
@@ -470,6 +470,7 @@
   }
   function versionKachel() {
     var k = kachelHtml('<dl class="kv" id="version-kv"></dl><details><summary>Was ist neu?</summary><ul class="plain">' +
+      '<li><strong>1.5.2</strong> (16.12.2026): Knopf „Cache leeren“ räumt nur noch den Offline-Speicher dieser App auf; andere Apps auf derselben Adresse bleiben unberührt.</li>' +
       '<li><strong>1.5.1</strong> (14.12.2026): Neue Kachel „Ungeplante Kraftwerksausfälle“ im Reiter Ausfälle (ENTSO-E): Gesamtleistung, Balken je Land, größte ausgefallene Blöcke.</li>' +
       '<li><strong>1.5.0</strong> (13.12.2026): Übernahme der besten Ideen von stromnetz-live.de mit eigenen Daten und eigenem Aussehen: neue Seite „Stromkarte“ (Deutschland mit Bundesländern, Brandenburg hervorgehoben, über 4.300 Großanlagen ab 10 MW aus dem Marktstammdatenregister, animierte Grenzflüsse je Nachbarland, Gleichstrom-Trassen, DWD-Warnstufen, Ebenen-Schalter, Zoom, Steckbrief mit geschätzter Auslastung); Lage-Kopf mit Stromampel, Wetterwarnungen, StromGedacht und günstigstem 3-Stunden-Fenster; Strom-Reiter mit „Heute seit 00:00“ (Verbrauch, Börsenwert, CO₂, Ø Preis), Strommix gruppiert, Erneuerbaren-Prognose, Netzbelastungs-Index (zählt im Blackout-Risiko höchstens gelb), Pumpspeicher-Schätzung, Last je Regelzone; Stundenwechsel-Tracker in der Frequenzseite.</li>' +
       '<li><strong>1.4.0</strong> (13.12.2026): Nach Fable-Prüfung: Strompreis zeigt den aktuellen Preis (nicht den letzten Day-Ahead-Wert) mit Uhrzeit, morgen getrennt; eine gemeinsame Frequenz-Schwellentabelle (gelb 100, rot 200 mHz), Stundenwert mit Uhrzeit und nach 15 min nicht mehr bewertet; Dauerregeln bei Gasmeldungen getrennt; Gas-Einordnung „X von 17 Wintern“ und Kälte-Wahrscheinlichkeit; Datenstand je Quelle (Pille gelb bei Lücken); Blackout-Risiko mit amtlicher Residuallast-Prognose, Sonnensturm-Vorhersage, aktuellen Ausfällen und Frankreich-Kernkraft; Strom für die Regelzone 50Hertz in der Brandenburg-Ansicht; iPhone: nur meta + Lagebild je Minute, Schrift mindestens 11 px, 5 Reiter (Preise unter Mehr), schmale Tabellen; vollständige Quellenliste.</li>' +
