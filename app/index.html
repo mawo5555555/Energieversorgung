@@ -1,80 +1,100 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<base href="/Energieversorgung/">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Energie Brandenburg v1.5.2</title>
-<!-- connect-src ist offen, weil die eigene Home-Assistant-Adresse erst im Browser eingegeben wird; Skripte bleiben auf diese Seite beschränkt -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org https://gibs.earthdata.nasa.gov; connect-src 'self' https: wss: http: ws:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self'; manifest-src 'self'">
-<meta name="description" content="Wie lange reicht das Gas? Gasspeicher Deutschland und Brandenburg mit Ampel, Szenarien, Strom, Preisen und Netzfrequenz und Stromausfällen in Europa.">
 <meta name="theme-color" content="#07090c">
+<meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Energie">
+<title>Energie Brandenburg</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="stylesheet" href="app.css?v=1.5.0">
+<style>
+:root { --bg:#07090c; --text:#f2f3f5; --muted:#8f96a1; --accent:#4fb3ff; --gold:#f0b93a; --red:#ff5a5a; --green:#3ddc84; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+body { display: grid; place-items: center; padding: env(safe-area-inset-top) 18px env(safe-area-inset-bottom); overflow: hidden; }
+.glow { position: fixed; inset: -20%; background: radial-gradient(40% 35% at 30% 30%, rgba(240,185,58,.16), transparent 70%), radial-gradient(45% 40% at 75% 70%, rgba(79,179,255,.15), transparent 70%); animation: drift 14s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes drift { to { transform: translate3d(4%, -3%, 0) scale(1.08); } }
+.card { position: relative; width: min(380px, 100%); padding: 28px 24px 22px; border-radius: 28px; background: rgba(18,22,28,.72); border: 1px solid rgba(255,255,255,.1);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 24px 60px rgba(0,0,0,.5);
+  animation: auf .7s cubic-bezier(.2,1,.3,1) both; text-align: center; }
+@keyframes auf { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+.logo { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 22px; display: grid; place-items: center; background: linear-gradient(145deg, rgba(240,185,58,.3), rgba(79,179,255,.18)); border: 1px solid rgba(255,255,255,.16); }
+.logo svg { width: 32px; height: 32px; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+h1 { margin: 0 0 4px; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: #cfd4dc; }
+p { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+input { width: 100%; padding: 14px 16px; border-radius: 16px; font-size: 17px; color: var(--text); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); outline: 0; text-align: center; letter-spacing: .04em; }
+input:focus { border-color: rgba(79,179,255,.65); box-shadow: 0 0 0 3px rgba(79,179,255,.18); }
+button { width: 100%; margin-top: 12px; padding: 14px; border: 0; border-radius: 16px; font-size: 16px; font-weight: 650; color: #07090c; background: linear-gradient(135deg, var(--gold), #ffd36b); cursor: pointer; transition: transform .15s; }
+button:active { transform: scale(.96); }
+button[disabled] { opacity: .6; }
+.msg { min-height: 20px; margin-top: 12px; font-size: 13px; color: var(--red); }
+.shake { animation: shake .45s; }
+@keyframes shake { 20%,60% { transform: translateX(-9px); } 40%,80% { transform: translateX(9px); } }
+.ok .logo { border-color: var(--green); box-shadow: 0 0 30px rgba(61,220,132,.4); transition: .4s; }
+.ok .logo svg { stroke: var(--green); }
+.ver { margin-top: 14px; font-size: 10.5px; color: #6c7380; }
+@media (prefers-reduced-motion: reduce) { .glow, .card, .shake { animation: none !important; } button { transition: none; } }
+</style>
 </head>
-<body class="scope-de">
-<header class="kopf">
-  <div class="kopf-zeile">
-    <h1>Energie <span class="version" id="version">v1.5.0</span></h1>
-    <button type="button" class="stand-pille warte" id="stand-pille" aria-label="Datenstand, tippen zum Neuladen"><i></i><span>lädt …</span></button>
-    <div class="ebene" role="group" aria-label="Ansicht">
-      <button type="button" data-ansicht="de" aria-pressed="true" aria-label="Deutschland"><span class="lang">Deutschland</span><span class="kurz">DE</span></button>
-      <button type="button" data-ansicht="bb" aria-pressed="false" aria-label="Brandenburg"><span class="lang">Brandenburg</span><span class="kurz">BB</span></button>
-    </div>
-  </div>
-</header>
-
-<div class="hw neu-version" id="neu-version" hidden role="status"><span class="hw-t">Neue Version geladen.</span><button type="button" class="knopf" id="neu-laden">Neu laden</button></div>
-
-<main id="inhalt">
-  <section class="seite" id="s-lage" data-s="lage"></section>
-  <section class="seite" id="s-gas" data-s="gas" hidden></section>
-  <section class="seite" id="s-strom" data-s="strom" hidden></section>
-  <section class="seite" id="s-ausfall" data-s="ausfall" hidden></section>
-  <section class="seite" id="s-karte" data-s="karte" hidden></section>
-  <section class="seite" id="s-preise" data-s="preise" hidden></section>
-  <section class="seite" id="s-mehr" data-s="mehr" hidden></section>
-  <noscript><p class="leer">Diese App braucht JavaScript.</p></noscript>
-</main>
-
-<!-- Vorrat: alle Detail-Kacheln der alten Seite; werden in Seiten oder Sheets gehängt -->
-<div id="vorrat" hidden></div>
-
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-titel" inert>
-  <div class="sheet-kopf">
-    <button type="button" class="sheet-zurueck" id="sheet-zu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Zurück</button>
-    <h2 id="sheet-titel"></h2>
-  </div>
-  <div class="sheet-inhalt" id="sheet-inhalt"></div>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<nav class="leiste" id="leiste" aria-label="Bereiche">
-  <span class="zeiger" id="zeiger" aria-hidden="true"></span>
-  <button type="button" data-s="lage"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.4"/><path d="M4 19h16"/></svg>Lage</button>
-  <button type="button" data-s="gas"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-3.5 2-5 .8 1.5 1.5 2 2.5 2.2C11 8 11 5.5 12 3z"/></svg>Gas</button>
-  <button type="button" data-s="strom"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L5 13.5h6L10 22l9-12.5h-6.5z"/></svg>Strom</button>
-  <button type="button" data-s="ausfall"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><path d="M12.8 6.5l-2.6 3.8h3.2l-2.2 3.4"/></svg>Ausfälle</button>
-  <button type="button" data-s="mehr"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></svg>Mehr</button>
-</nav>
-
-<script src="schwellen.js?v=1.5.0"></script>
-<script src="legacy-render.js?v=1.5.0"></script>
-<script src="netz.js?v=1.5.0"></script>
-<script src="ha.js?v=1.5.0"></script>
-<script src="region-daten.js?v=1.5.0"></script>
-<script src="risiko.js?v=1.5.0"></script>
-<script src="treffer.js?v=1.5.0"></script>
-<script src="ausfall.js?v=1.5.0"></script>
-<script src="karte.js?v=1.5.0"></script>
-<script src="stromplus.js?v=1.5.0"></script>
-<script src="app.js?v=1.5.0"></script>
-<!-- tv-nav.js liegt im Repo-Wurzelordner (unverändert); beim Umzug von app/ in die Wurzel Pfad auf "tv-nav.js" ändern -->
-<script src="../tv-nav.js?v=3"></script>
+<body>
+<div class="glow"></div>
+<form class="card" id="f" autocomplete="on">
+  <div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path id="bogen" d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div>
+  <h1>Energie Brandenburg</h1>
+  <p>Geschlossener Bereich. Bitte Passwort eingeben.<br>Einmal je Gerät, danach geht es auch offline.</p>
+  <input type="text" name="username" value="matze" autocomplete="username" hidden>
+  <input type="password" id="pw" name="password" placeholder="Passwort" autocomplete="current-password" autofocus required>
+  <button type="submit" id="go">Öffnen</button>
+  <div class="msg" id="msg" role="alert"></div>
+  <div class="ver">Passwortschutz · 2026-12-16</div>
+</form>
+<script>
+(function () {
+  var f = document.getElementById("f"), pw = document.getElementById("pw"), go = document.getElementById("go"), msg = document.getElementById("msg");
+  function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function fehler(t) { msg.textContent = t; f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); go.disabled = false; go.textContent = "Öffnen"; pw.select(); }
+  function db(modus, fn) {
+    return new Promise(function (res, rej) {
+      var q = indexedDB.open("mawo-gate", 1);
+      q.onupgradeneeded = function () { q.result.createObjectStore("k"); };
+      q.onerror = function () { rej(q.error); };
+      q.onsuccess = function () { var t = q.result.transaction("k", modus), r = fn(t.objectStore("k")); t.oncomplete = function () { q.result.close(); res(r && r.result); }; t.onerror = function () { rej(t.error); }; };
+    });
+  }
+  function logbuch(m) { try { var k = "passwortschutz.log.v1", b = JSON.parse(localStorage.getItem(k) || "[]") || []; b.push({ t: Date.now(), app: document.title, m: m }); localStorage.setItem(k, JSON.stringify(b.slice(-100))); } catch (e) {} }
+  if (!window.crypto || !crypto.subtle || !("serviceWorker" in navigator)) { msg.textContent = "Dieser Browser kann die Seite nicht öffnen (https und aktuelle Version nötig)."; go.disabled = true; return; }
+  var swFertig = navigator.serviceWorker.register("sw.js").then(function () { return navigator.serviceWorker.ready; });
+  // Schon angemeldet (z. B. in einer anderen App dieser Adresse), aber Seite noch ohne Schutz-Worker: einmal neu laden
+  db("readonly", function (s) { return s.get("master"); }).then(function (k) {
+    if (!k) return;
+    swFertig.then(function () { if (!sessionStorage.getItem("gate-neu")) { sessionStorage.setItem("gate-neu", "1"); setTimeout(function () { location.reload(); }, 300); } });
+  }).catch(function () {});
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!pw.value) return;
+    go.disabled = true; go.textContent = "Prüfe …"; msg.textContent = "";
+    fetch("key.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (k) {
+      return crypto.subtle.importKey("raw", new TextEncoder().encode(pw.value.normalize("NFKC")), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(k.salt), iterations: k.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      }).then(function (kek) {
+        return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(k.iv) }, kek, b64(k.wrapped));
+      }).then(function (raw) {
+        return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+      }, function () { throw new Error("falsch"); });
+    }).then(function (master) {
+      return db("readwrite", function (s) { s.put(master, "master"); }).then(function () { return swFertig; }).then(function (reg) {
+        try { (reg.active || navigator.serviceWorker.controller).postMessage({ t: "warm" }); } catch (e) {}
+        logbuch("Angemeldet (Passwort)");
+        sessionStorage.removeItem("gate-neu");
+        f.classList.add("ok"); document.getElementById("bogen").setAttribute("d", "M8 10.5V8a4 4 0 0 1 7.6-1.7");
+        setTimeout(function () { location.reload(); }, 450);
+      });
+    }).catch(function (e) { fehler(e && e.message === "falsch" ? "Passwort stimmt nicht." : "Fehler beim Öffnen – Internet prüfen und nochmal versuchen."); });
+  });
+})();
+</script>
 </body>
 </html>

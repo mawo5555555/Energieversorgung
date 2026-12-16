@@ -1,9 +1,100 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Energie Brandenburg</title>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<base href="/Energieversorgung/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090c">
-<script>location.replace('app/' + location.search + location.hash);</script>
-<noscript><meta http-equiv="refresh" content="0; url=app/"></noscript>
-<style>body{background:#07090c;color:#ccd;font-family:-apple-system,system-ui,sans-serif;display:grid;place-items:center;height:100vh;margin:0}a{color:#4da3ff}</style>
-</head><body><p>Weiter zur <a href="app/">Energie-App</a> · <a href="klassisch.html">klassische Ansicht</a></p></body></html>
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Energie Brandenburg</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root { --bg:#07090c; --text:#f2f3f5; --muted:#8f96a1; --accent:#4fb3ff; --gold:#f0b93a; --red:#ff5a5a; --green:#3ddc84; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; }
+body { display: grid; place-items: center; padding: env(safe-area-inset-top) 18px env(safe-area-inset-bottom); overflow: hidden; }
+.glow { position: fixed; inset: -20%; background: radial-gradient(40% 35% at 30% 30%, rgba(240,185,58,.16), transparent 70%), radial-gradient(45% 40% at 75% 70%, rgba(79,179,255,.15), transparent 70%); animation: drift 14s ease-in-out infinite alternate; pointer-events: none; }
+@keyframes drift { to { transform: translate3d(4%, -3%, 0) scale(1.08); } }
+.card { position: relative; width: min(380px, 100%); padding: 28px 24px 22px; border-radius: 28px; background: rgba(18,22,28,.72); border: 1px solid rgba(255,255,255,.1);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4); box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 24px 60px rgba(0,0,0,.5);
+  animation: auf .7s cubic-bezier(.2,1,.3,1) both; text-align: center; }
+@keyframes auf { from { opacity: 0; transform: translateY(18px) scale(.97); } }
+.logo { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 22px; display: grid; place-items: center; background: linear-gradient(145deg, rgba(240,185,58,.3), rgba(79,179,255,.18)); border: 1px solid rgba(255,255,255,.16); }
+.logo svg { width: 32px; height: 32px; fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+h1 { margin: 0 0 4px; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: #cfd4dc; }
+p { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+input { width: 100%; padding: 14px 16px; border-radius: 16px; font-size: 17px; color: var(--text); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); outline: 0; text-align: center; letter-spacing: .04em; }
+input:focus { border-color: rgba(79,179,255,.65); box-shadow: 0 0 0 3px rgba(79,179,255,.18); }
+button { width: 100%; margin-top: 12px; padding: 14px; border: 0; border-radius: 16px; font-size: 16px; font-weight: 650; color: #07090c; background: linear-gradient(135deg, var(--gold), #ffd36b); cursor: pointer; transition: transform .15s; }
+button:active { transform: scale(.96); }
+button[disabled] { opacity: .6; }
+.msg { min-height: 20px; margin-top: 12px; font-size: 13px; color: var(--red); }
+.shake { animation: shake .45s; }
+@keyframes shake { 20%,60% { transform: translateX(-9px); } 40%,80% { transform: translateX(9px); } }
+.ok .logo { border-color: var(--green); box-shadow: 0 0 30px rgba(61,220,132,.4); transition: .4s; }
+.ok .logo svg { stroke: var(--green); }
+.ver { margin-top: 14px; font-size: 10.5px; color: #6c7380; }
+@media (prefers-reduced-motion: reduce) { .glow, .card, .shake { animation: none !important; } button { transition: none; } }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<form class="card" id="f" autocomplete="on">
+  <div class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path id="bogen" d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg></div>
+  <h1>Energie Brandenburg</h1>
+  <p>Geschlossener Bereich. Bitte Passwort eingeben.<br>Einmal je Gerät, danach geht es auch offline.</p>
+  <input type="text" name="username" value="matze" autocomplete="username" hidden>
+  <input type="password" id="pw" name="password" placeholder="Passwort" autocomplete="current-password" autofocus required>
+  <button type="submit" id="go">Öffnen</button>
+  <div class="msg" id="msg" role="alert"></div>
+  <div class="ver">Passwortschutz · 2026-12-16</div>
+</form>
+<script>
+(function () {
+  var f = document.getElementById("f"), pw = document.getElementById("pw"), go = document.getElementById("go"), msg = document.getElementById("msg");
+  function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function fehler(t) { msg.textContent = t; f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); go.disabled = false; go.textContent = "Öffnen"; pw.select(); }
+  function db(modus, fn) {
+    return new Promise(function (res, rej) {
+      var q = indexedDB.open("mawo-gate", 1);
+      q.onupgradeneeded = function () { q.result.createObjectStore("k"); };
+      q.onerror = function () { rej(q.error); };
+      q.onsuccess = function () { var t = q.result.transaction("k", modus), r = fn(t.objectStore("k")); t.oncomplete = function () { q.result.close(); res(r && r.result); }; t.onerror = function () { rej(t.error); }; };
+    });
+  }
+  function logbuch(m) { try { var k = "passwortschutz.log.v1", b = JSON.parse(localStorage.getItem(k) || "[]") || []; b.push({ t: Date.now(), app: document.title, m: m }); localStorage.setItem(k, JSON.stringify(b.slice(-100))); } catch (e) {} }
+  if (!window.crypto || !crypto.subtle || !("serviceWorker" in navigator)) { msg.textContent = "Dieser Browser kann die Seite nicht öffnen (https und aktuelle Version nötig)."; go.disabled = true; return; }
+  var swFertig = navigator.serviceWorker.register("sw.js").then(function () { return navigator.serviceWorker.ready; });
+  // Schon angemeldet (z. B. in einer anderen App dieser Adresse), aber Seite noch ohne Schutz-Worker: einmal neu laden
+  db("readonly", function (s) { return s.get("master"); }).then(function (k) {
+    if (!k) return;
+    swFertig.then(function () { if (!sessionStorage.getItem("gate-neu")) { sessionStorage.setItem("gate-neu", "1"); setTimeout(function () { location.reload(); }, 300); } });
+  }).catch(function () {});
+  f.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    if (!pw.value) return;
+    go.disabled = true; go.textContent = "Prüfe …"; msg.textContent = "";
+    fetch("key.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (k) {
+      return crypto.subtle.importKey("raw", new TextEncoder().encode(pw.value.normalize("NFKC")), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+        return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(k.salt), iterations: k.iter, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      }).then(function (kek) {
+        return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(k.iv) }, kek, b64(k.wrapped));
+      }).then(function (raw) {
+        return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+      }, function () { throw new Error("falsch"); });
+    }).then(function (master) {
+      return db("readwrite", function (s) { s.put(master, "master"); }).then(function () { return swFertig; }).then(function (reg) {
+        try { (reg.active || navigator.serviceWorker.controller).postMessage({ t: "warm" }); } catch (e) {}
+        logbuch("Angemeldet (Passwort)");
+        sessionStorage.removeItem("gate-neu");
+        f.classList.add("ok"); document.getElementById("bogen").setAttribute("d", "M8 10.5V8a4 4 0 0 1 7.6-1.7");
+        setTimeout(function () { location.reload(); }, 450);
+      });
+    }).catch(function (e) { fehler(e && e.message === "falsch" ? "Passwort stimmt nicht." : "Fehler beim Öffnen – Internet prüfen und nochmal versuchen."); });
+  });
+})();
+</script>
+</body>
+</html>
