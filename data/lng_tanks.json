@@ -1,19 +1,15 @@
 {
- "stand": "2026-12-15T23:48:47Z",
+ "stand": "2026-12-16T00:05:15Z",
  "quelle": "GIE ALSI (alsi.gie.eu)",
  "deutschland": {
   "name": "Deutschland gesamt",
   "firma": "",
-  "gastag": "2026-12-15",
+  "gastag": "2026-12-14",
   "fuellstand_prozent": null,
   "inhalt_gwh": 3002.95,
   "ausspeisung_gwh": 620.9,
   "anlieferung_schiffe": null,
   "verlauf": [
-   [
-    "2026-12-05",
-    null
-   ],
    [
     "2026-12-06",
     null
@@ -49,10 +45,6 @@
    [
     "2026-12-14",
     null
-   ],
-   [
-    "2026-12-15",
-    null
    ]
   ]
  },
@@ -60,7 +52,7 @@
   {
    "name": "Wilhelmshaven LNG Terminal 1 (FSRU Hoegh Esperanza)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-12-15",
+   "gastag": "2026-12-14",
    "fuellstand_prozent": null,
    "inhalt_gwh": 581.53,
    "ausspeisung_gwh": 136.1,
@@ -69,7 +61,7 @@
   {
    "name": "Brunsbuettel LNG Terminal 1 (FSRU Hoegh Gannet)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-12-15",
+   "gastag": "2026-12-14",
    "fuellstand_prozent": null,
    "inhalt_gwh": 927.49,
    "ausspeisung_gwh": 115.5,
@@ -78,7 +70,7 @@
   {
    "name": "Stade LNG Terminal 1 (FSRU Energos Force)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-12-15",
+   "gastag": "2026-12-14",
    "fuellstand_prozent": null,
    "inhalt_gwh": 785.43,
    "ausspeisung_gwh": 120.8,
@@ -87,7 +79,7 @@
   {
    "name": "Wilhelmshaven LNG Terminal 2 (FSRU Excelerate Excelsior)",
    "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-12-15",
+   "gastag": "2026-12-14",
    "fuellstand_prozent": null,
    "inhalt_gwh": 450.59,
    "ausspeisung_gwh": 117.1,
@@ -96,7 +88,7 @@
   {
    "name": "Mukran LNG Terminal (FSRU Neptune / FSRU Energos Power)",
    "firma": "Deutsche ReGas GmbH & Co. KGaA",
-   "gastag": "2026-12-15",
+   "gastag": "2026-12-14",
    "fuellstand_prozent": null,
    "inhalt_gwh": 257.91,
    "ausspeisung_gwh": 131.4,
