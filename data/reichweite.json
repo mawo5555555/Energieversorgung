@@ -1,14 +1,14 @@
 {
- "stand": "2026-12-17T17:05:13Z",
+ "stand": "2026-12-17T18:05:08Z",
  "annahmen": "Reine Schätzung nur für die Gasspeicher, ohne Importe, LNG und Verbrauchsänderungen. Grundlage: mittlere Ein- und Ausspeicherung der letzten 7 Tage. Mit Wetter: Die Ausspeicherung folgt dem Heizbedarf (Heizgradtage, Basis 15 °C) der Temperaturvorhersage.",
  "deutschland": {
   "name": "Deutschland",
-  "inhalt_twh": 110.966,
+  "inhalt_twh": 110.969,
   "kapazitaet_twh": 247.356,
   "fuellstand_prozent": 44.9,
-  "ausspeicherung_7t_gwh": 525.4,
+  "ausspeicherung_7t_gwh": 525.0,
   "einspeicherung_7t_gwh": 132.2,
-  "netto_7t_gwh": 393.2,
+  "netto_7t_gwh": 392.8,
   "tage_aktuell": 282,
   "projektion": [
    [
@@ -73,8 +73,8 @@
    "prozent": 30,
    "datum": "2027-02-01",
    "tage_bis_stichtag": 46,
-   "tage_bis_marke": 93,
-   "marke_ca_datum": "2027-03-20"
+   "tage_bis_marke": 94,
+   "marke_ca_datum": "2027-03-21"
   }
  },
  "ziel_quelle": "Bundesnetzagentur, Seite „Aktuelle Lage der Gasversorgung“ (Füllstandsvorgabe 30 % zum 1. Februar 2027)",
