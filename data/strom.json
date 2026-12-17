@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17T14:05:08Z",
+ "stand": "2026-12-17T14:22:04Z",
  "daten_stand_ms": 1797513300000,
  "erzeugung_mw": {
   "Braunkohle": 10385,
@@ -7,7 +7,7 @@
   "Erdgas": 15255,
   "Wind offshore": 3321,
   "Wind onshore": 11470,
-  "Photovoltaik": 4876,
+  "Photovoltaik": 4853,
   "Wasserkraft": 1274,
   "Sonstige Konventionelle": 2001,
   "Sonstige Erneuerbare": 93,

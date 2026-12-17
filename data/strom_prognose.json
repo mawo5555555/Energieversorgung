@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17T14:05:08Z",
+ "stand": "2026-12-17T14:22:04Z",
  "einheit": "MW (Stundenmittel)",
  "von": 1797462000,
  "bis": 1797634800,
@@ -113,7 +113,7 @@
    "verbrauch_mw": 67055,
    "erzeugung_mw": 63532,
    "wind_pv_mw": 25913,
-   "residual_ist_mw": 41985,
+   "residual_ist_mw": 41984,
    "residual_prognose_mw": 41142
   },
   {
@@ -121,7 +121,7 @@
    "verbrauch_mw": 65765,
    "erzeugung_mw": 59897,
    "wind_pv_mw": 20882,
-   "residual_ist_mw": 44197,
+   "residual_ist_mw": 44211,
    "residual_prognose_mw": 44883
   },
   {
