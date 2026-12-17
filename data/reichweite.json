@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17T13:05:17Z",
+ "stand": "2026-12-17T14:05:08Z",
  "annahmen": "Reine Schätzung nur für die Gasspeicher, ohne Importe, LNG und Verbrauchsänderungen. Grundlage: mittlere Ein- und Ausspeicherung der letzten 7 Tage. Mit Wetter: Die Ausspeicherung folgt dem Heizbedarf (Heizgradtage, Basis 15 °C) der Temperaturvorhersage.",
  "deutschland": {
   "name": "Deutschland",
@@ -65,10 +65,10 @@
    ],
    [
     "2026-12-30",
-    42.5
+    42.6
    ]
   ],
-  "tage_wetter": 226,
+  "tage_wetter": 440,
   "ziel": {
    "prozent": 30,
    "datum": "2027-02-01",
@@ -103,7 +103,7 @@
     ],
     [
      "2026-12-20",
-     66.8
+     66.7
     ],
     [
      "2026-12-21",
@@ -111,7 +111,7 @@
     ],
     [
      "2026-12-22",
-     65.3
+     65.2
     ],
     [
      "2026-12-23",
@@ -123,11 +123,11 @@
     ],
     [
      "2026-12-25",
-     63.1
+     63.0
     ],
     [
      "2026-12-26",
-     62.3
+     62.2
     ],
     [
      "2026-12-27",
@@ -135,15 +135,15 @@
     ],
     [
      "2026-12-28",
-     60.6
+     60.5
     ],
     [
      "2026-12-29",
-     60.1
+     60.0
     ],
     [
      "2026-12-30",
-     59.5
+     59.4
     ]
    ],
    "tage_wetter": 113
