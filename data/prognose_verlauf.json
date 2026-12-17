@@ -1946,7 +1946,7 @@
    "mild_feb": 26.3,
    "normal_feb": 24.1,
    "kalt_feb": 18.2,
-   "normal_ende": 9.5,
+   "normal_ende": 9.6,
    "normal_unter30": "2027-01-21",
    "normal_unter20": "2027-02-10",
    "pfad14": [
@@ -1983,7 +1983,7 @@
      41.8
     ]
    ],
-   "stand": "2026-12-17T12:05:08Z",
+   "stand": "2026-12-17T13:05:17Z",
    "version": 11,
    "h": {
     "3": {
