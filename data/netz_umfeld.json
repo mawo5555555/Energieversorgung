@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17T11:05:12Z",
+ "stand": "2026-12-17T12:05:08Z",
  "quelle": "Energy-Charts (Fraunhofer ISE), CC BY 4.0",
  "fluesse": {
   "zeit": 1797492600,
@@ -57,13 +57,13 @@
  "installiert": {
   "monat": "12.2026",
   "gw": {
-   "Biomass": 9.043,
+   "Biomass": 9.044,
    "Wind offshore": 11.839,
-   "Wind onshore": 72.866,
-   "Solar DC": 135.117,
-   "Solar AC": 122.905,
-   "Battery storage (power)": 23.716,
-   "Battery storage (capacity)": 37.452
+   "Wind onshore": 72.92,
+   "Solar DC": 135.341,
+   "Solar AC": 123.108,
+   "Battery storage (power)": 23.815,
+   "Battery storage (capacity)": 37.624
   }
  }
 }
