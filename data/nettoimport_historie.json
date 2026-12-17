@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17T05:05:08Z",
+ "stand": "2026-12-17T07:14:06Z",
  "einheit": "GWh pro Tag",
  "spalten": ["entsog","bnetza"],
  "quellen": {"bnetza":"Bundesnetzagentur: Import minus Export plus Förderung (Tageswerte aus den Grafiken)","entsog":"ENTSOG Transparency Platform: Pipeline netto (Einspeisung minus Ausfuhr) plus LNG, nur Tage mit vollständigen Hauptpunkten"},
@@ -1723,6 +1723,7 @@
   "2026-12-12": [1499.3,3161.0],
   "2026-12-13": [1552.4,3131.0],
   "2026-12-14": [1506.9,2978.0],
-  "2026-12-15": [1300.1,2868.0]
+  "2026-12-15": [1300.1,2868.0],
+  "2026-12-16": [null,2134.0]
  }
 }
