@@ -14,5 +14,7 @@
  "letzter": {
   "t": 1797517192,
   "hz": 50.0015
- }
+ },
+ "fehler": "RuntimeError: 2026-12-17: HTTPError: HTTP Error 503: Service Unavailable",
+ "fehler_stand": "2026-12-17T16:05:13Z"
 }

@@ -65,5 +65,7 @@
    "Battery storage (power)": 23.815,
    "Battery storage (capacity)": 37.624
   }
- }
+ },
+ "fehler": "RuntimeError: Flüsse: HTTPError: HTTP Error 503: Service Unavailable; Installierte Leistung: HTTPError: HTTP Error 503: Service Unavailable",
+ "fehler_stand": "2026-12-17T16:05:13Z"
 }
