@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-17T14:22:04Z",
+ "stand": "2026-12-17T21:05:14Z",
  "quelle": "Energy-Charts (Fraunhofer ISE), CC BY 4.0, Messpunkt Freiburg",
  "tage": [
   "2026-12-10",
@@ -12,9 +12,7 @@
   "2026-12-17"
  ],
  "letzter": {
-  "t": 1797517192,
-  "hz": 50.0015
- },
- "fehler": "RuntimeError: 2026-12-17: HTTPError: HTTP Error 503: Service Unavailable",
- "fehler_stand": "2026-12-17T20:05:16Z"
+  "t": 1797541430,
+  "hz": 50.0177
+ }
 }

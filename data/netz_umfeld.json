@@ -1,28 +1,28 @@
 {
- "stand": "2026-12-17T14:22:04Z",
+ "stand": "2026-12-17T21:05:14Z",
  "quelle": "Energy-Charts (Fraunhofer ISE), CC BY 4.0",
  "fluesse": {
-  "zeit": 1797501600,
+  "zeit": 1797533100,
   "laender": [
    {
     "name": "Austria",
-    "gw": -0.759
+    "gw": -0.417
    },
    {
     "name": "Belgium",
-    "gw": -0.989
+    "gw": -0.477
    },
    {
     "name": "Czech Republic",
-    "gw": -2.044
+    "gw": -1.1
    },
    {
     "name": "Denmark",
-    "gw": 0.322
+    "gw": 0.544
    },
    {
     "name": "France",
-    "gw": 0.361
+    "gw": 1.572
    },
    {
     "name": "Luxembourg",
@@ -34,38 +34,36 @@
    },
    {
     "name": "Norway",
-    "gw": -0.872
+    "gw": 1.329
    },
    {
     "name": "Poland",
-    "gw": -1.39
+    "gw": -1.463
    },
    {
     "name": "Sweden",
-    "gw": 0.0
+    "gw": 0.097
    },
    {
     "name": "Switzerland",
-    "gw": -0.815
+    "gw": -0.646
    },
    {
     "name": "sum",
-    "gw": -6.187
+    "gw": -0.562
    }
   ]
  },
  "installiert": {
   "monat": "12.2026",
   "gw": {
-   "Biomass": 9.044,
+   "Biomass": 9.043,
    "Wind offshore": 11.839,
-   "Wind onshore": 72.92,
-   "Solar DC": 135.341,
-   "Solar AC": 123.108,
-   "Battery storage (power)": 23.815,
-   "Battery storage (capacity)": 37.624
+   "Wind onshore": 72.866,
+   "Solar DC": 135.117,
+   "Solar AC": 122.905,
+   "Battery storage (power)": 23.716,
+   "Battery storage (capacity)": 37.452
   }
- },
- "fehler": "RuntimeError: Flüsse: HTTPError: HTTP Error 503: Service Unavailable; Installierte Leistung: HTTPError: HTTP Error 503: Service Unavailable",
- "fehler_stand": "2026-12-17T20:05:16Z"
+ }
 }
