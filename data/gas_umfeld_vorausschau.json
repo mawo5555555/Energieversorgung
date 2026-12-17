@@ -139,15 +139,15 @@
     },
     "kalt": {
      "konstant": {
-      "fuellstand_ziel_tag": 69.3,
-      "fuellstand_ende": 72.8,
+      "fuellstand_ziel_tag": 69.2,
+      "fuellstand_ende": 72.7,
       "erreicht": {},
       "erster_engpass": null,
       "engpass_tage": 0
      },
      "faellt": {
-      "fuellstand_ziel_tag": 69.3,
-      "fuellstand_ende": 72.8,
+      "fuellstand_ziel_tag": 69.2,
+      "fuellstand_ende": 72.7,
       "erreicht": {},
       "erster_engpass": null,
       "engpass_tage": 0
@@ -1423,7 +1423,7 @@
      ],
      [
       "2027-02-23",
-      18.9
+      18.8
      ],
      [
       "2027-02-25",
@@ -1646,7 +1646,7 @@
      ],
      [
       "2027-02-23",
-      18.9
+      18.8
      ],
      [
       "2027-02-25",
@@ -1686,7 +1686,7 @@
      ],
      [
       "2027-03-15",
-      9.3
+      9.2
      ],
      [
       "2027-03-17",
@@ -1733,7 +1733,7 @@
  },
  "gesamt_kapazitaet_twh": 42.35,
  "gesamt_gas_twh": 22.83,
- "stand": "2026-12-17T21:05:14Z",
+ "stand": "2026-12-17T22:05:09Z",
  "quelle": "GIE AGSI+ (je Anlage seit 2018), Open-Meteo, eigene Berechnung",
  "ziel": {
   "prozent": 30,
