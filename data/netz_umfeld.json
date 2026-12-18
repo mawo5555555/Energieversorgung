@@ -1,28 +1,28 @@
 {
- "stand": "2026-12-18T10:07:16Z",
+ "stand": "2026-12-18T11:05:12Z",
  "quelle": "Energy-Charts (Fraunhofer ISE), CC BY 4.0",
  "fluesse": {
-  "zeit": 1797574500,
+  "zeit": 1797579000,
   "laender": [
    {
     "name": "Austria",
-    "gw": -0.355
+    "gw": 0.0
    },
    {
     "name": "Belgium",
-    "gw": 0.4
+    "gw": -0.016
    },
    {
     "name": "Czech Republic",
-    "gw": -2.258
+    "gw": -2.01
    },
    {
     "name": "Denmark",
-    "gw": -0.905
+    "gw": -0.849
    },
    {
     "name": "France",
-    "gw": 1.837
+    "gw": 0.0
    },
    {
     "name": "Luxembourg",
@@ -34,23 +34,23 @@
    },
    {
     "name": "Norway",
-    "gw": 0.221
+    "gw": 0.102
    },
    {
     "name": "Poland",
-    "gw": -2.341
+    "gw": -2.045
    },
    {
     "name": "Sweden",
-    "gw": 0.0
+    "gw": -0.169
    },
    {
     "name": "Switzerland",
-    "gw": -0.695
+    "gw": 0.0
    },
    {
     "name": "sum",
-    "gw": -4.096
+    "gw": -4.987
    }
   ]
  },
@@ -65,6 +65,5 @@
    "Battery storage (power)": 23.716,
    "Battery storage (capacity)": 37.452
   }
- },
- "hinweis": "Installierte Leistung: TimeoutError: The read operation timed out"
+ }
 }
