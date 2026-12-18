@@ -1,28 +1,28 @@
 {
- "stand": "2026-12-17T00:11:00Z",
- "datum": "2026-12-17",
+ "stand": "2026-12-18T00:09:15Z",
+ "datum": "2026-12-18",
  "einheit": "Prozentpunkte Füllstand, Vorhersage minus Ist (plus = zu optimistisch)",
  "alle": {
   "3": {
-   "n": 36,
-   "mae": 0.39,
-   "bias": -0.09,
-   "unabhaengig": 13,
-   "trefferquote": 0.375,
-   "treffer_n": 8
+   "n": 37,
+   "mae": 0.4,
+   "bias": -0.1,
+   "unabhaengig": 14,
+   "trefferquote": 0.333,
+   "treffer_n": 9
   },
   "7": {
-   "n": 32,
-   "mae": 0.79,
-   "bias": -0.24,
+   "n": 33,
+   "mae": 0.82,
+   "bias": -0.29,
    "unabhaengig": 6,
-   "trefferquote": 0.75,
-   "treffer_n": 4
+   "trefferquote": 0.6,
+   "treffer_n": 5
   },
   "14": {
-   "n": 25,
-   "mae": 1.01,
-   "bias": -0.38,
+   "n": 26,
+   "mae": 1.06,
+   "bias": -0.45,
    "unabhaengig": 3,
    "trefferquote": 1.0,
    "treffer_n": 3
@@ -38,20 +38,20 @@
  },
  "seit_modell_11": {
   "3": {
-   "n": 8,
-   "mae": 0.64,
-   "bias": -0.27,
+   "n": 9,
+   "mae": 0.63,
+   "bias": -0.3,
    "unabhaengig": 4,
-   "trefferquote": 0.375,
-   "treffer_n": 8
+   "trefferquote": 0.333,
+   "treffer_n": 9
   },
   "7": {
-   "n": 4,
-   "mae": 1.11,
-   "bias": 0.08,
+   "n": 5,
+   "mae": 1.27,
+   "bias": -0.32,
    "unabhaengig": 2,
-   "trefferquote": 0.75,
-   "treffer_n": 4
+   "trefferquote": 0.6,
+   "treffer_n": 5
   },
   "14": {
    "n": 3,
@@ -71,8 +71,8 @@
   }
  },
  "band": {
-  "trefferquote": 0.5,
-  "n": 18,
+  "trefferquote": 0.45,
+  "n": 20,
   "soll": 0.8
  },
  "unabhaengig": 4,
@@ -150,6 +150,14 @@
    "bias7": 0.08,
    "trefferquote": 0.5,
    "n": 18
+  },
+  {
+   "datum": "2026-12-18",
+   "mae3": 0.63,
+   "mae7": 1.27,
+   "bias7": -0.32,
+   "trefferquote": 0.45,
+   "n": 20
   }
  ]
 }
