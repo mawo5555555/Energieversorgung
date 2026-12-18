@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-18T11:19:41Z",
+ "stand": "2026-12-18T13:05:13Z",
  "einheit": "GWh/Tag",
  "tag": "2026-12-17",
  "neuester_tag_in_daten": "2026-12-18",
@@ -24,9 +24,9 @@
   },
   {
    "name": "Tschechien",
-   "einspeisung": 127.2,
+   "einspeisung": 155.0,
    "ausfuhr": 155.0,
-   "netto": -27.7
+   "netto": 0.1
   },
   {
    "name": "Österreich",
@@ -53,8 +53,8 @@
    "netto": null
   }
  ],
- "summe_einspeisung": 2645.2,
- "summe_netto": 975.7,
+ "summe_einspeisung": 2673.0,
+ "summe_netto": 1003.5,
  "verlauf": [
   [
    "2026-12-08",
@@ -94,7 +94,7 @@
   ],
   [
    "2026-12-17",
-   975.7
+   1003.5
   ]
  ],
  "ohne_daten": [
