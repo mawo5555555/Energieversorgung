@@ -4204,7 +4204,7 @@
   "verbrauch_tag_twh": 2.48,
   "tage": 45
  },
- "stand": "2026-12-18T03:05:13Z",
+ "stand": "2026-12-18T04:05:10Z",
  "modell_version": 11,
  "rueckrechnung_lowo": {
   "netto": {
@@ -4405,7 +4405,7 @@
  "winter_gesamt": 17,
  "winter_hinweis": "Importe werden als gleichbleibend angenommen; der Markt reagiert in Wirklichkeit.",
  "kaelte_wahrscheinlichkeit": {
-  "stand": "2026-12-18T03:05:13Z",
+  "stand": "2026-12-18T04:05:10Z",
   "wochen": [
    {
     "von": "2026-12-18",
