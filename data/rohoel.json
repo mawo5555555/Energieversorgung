@@ -1,8 +1,8 @@
 {
- "stand": "2026-12-18T11:05:12Z",
+ "stand": "2026-12-18T11:19:41Z",
  "datum": "2026-12-18",
- "brent_usd": 87.05,
- "aenderung_prozent": -2.91,
+ "brent_usd": 86.86,
+ "aenderung_prozent": -3.12,
  "verlauf": [
   [
    "2026-09-25",
@@ -242,7 +242,7 @@
   ],
   [
    "2026-12-18",
-   87.05
+   86.86
   ]
  ],
  "quelle": "Yahoo Finance (Brent Future BZ=F, verzögert)"
