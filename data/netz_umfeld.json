@@ -1,20 +1,20 @@
 {
- "stand": "2026-12-19T21:05:21Z",
+ "stand": "2026-12-19T22:05:11Z",
  "quelle": "Energy-Charts (Fraunhofer ISE), CC BY 4.0",
  "fluesse": {
-  "zeit": 1797706800,
+  "zeit": 1797710400,
   "laender": [
    {
     "name": "Austria",
-    "gw": -0.433
+    "gw": 0.0
    },
    {
     "name": "Belgium",
-    "gw": 0.785
+    "gw": 0.944
    },
    {
     "name": "Czech Republic",
-    "gw": -1.908
+    "gw": -1.684
    },
    {
     "name": "Denmark",
@@ -22,19 +22,19 @@
    },
    {
     "name": "France",
-    "gw": 1.993
+    "gw": 2.223
    },
    {
     "name": "Luxembourg",
-    "gw": -0.34
+    "gw": 0.0
    },
    {
     "name": "Netherlands",
-    "gw": -2.077
+    "gw": 0.0
    },
    {
     "name": "Norway",
-    "gw": -0.699
+    "gw": -0.811
    },
    {
     "name": "Poland",
@@ -46,11 +46,11 @@
    },
    {
     "name": "Switzerland",
-    "gw": -0.236
+    "gw": -0.132
    },
    {
     "name": "sum",
-    "gw": -2.915
+    "gw": 0.54
    }
   ]
  },
