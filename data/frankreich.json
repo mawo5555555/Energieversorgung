@@ -1,13 +1,13 @@
 {
- "stand": "2026-12-19T14:05:12Z",
- "zeit": "2026-12-19T13:45:00+00:00",
- "verbrauch_mw": 58557,
- "kernkraft_mw": 46897,
- "wind_mw": 17885,
- "solar_mw": 3549,
+ "stand": "2026-12-19T15:05:27Z",
+ "zeit": "2026-12-19T14:45:00+00:00",
+ "verbrauch_mw": 57283,
+ "kernkraft_mw": 47880,
+ "wind_mw": 17466,
+ "solar_mw": 1974,
  "co2_g_kwh": 18,
- "austausch_mw": -14293,
- "export_mw": 14293,
+ "austausch_mw": -14638,
+ "export_mw": 14638,
  "hinweis": "austausch_mw: physikalischer Saldo wie von RTE gemeldet, negativ = Frankreich exportiert, positiv = importiert. Kernkraft rund 61 GW installiert (Auslastung hier nur grob).",
  "quelle": "RTE éCO2mix über ODRE (opendata.reseaux-energies.fr), Licence Ouverte 2.0 (unbestätigt)"
 }
