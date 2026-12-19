@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T00:05:11Z",
+ "stand": "2026-12-19T01:05:32Z",
  "einheit": "MW (Stundenmittel)",
  "von": 1797634800,
  "bis": 1797807600,
@@ -9,7 +9,7 @@
    "verbrauch_mw": 47346,
    "erzeugung_mw": 53447,
    "wind_pv_mw": 26431,
-   "residual_ist_mw": 21477,
+   "residual_ist_mw": 21066,
    "residual_prognose_mw": 20915
   },
   {
@@ -17,7 +17,7 @@
    "verbrauch_mw": 45390,
    "erzeugung_mw": 52363,
    "wind_pv_mw": 26444,
-   "residual_ist_mw": null,
+   "residual_ist_mw": 18820,
    "residual_prognose_mw": 18946
   },
   {
@@ -202,7 +202,7 @@
   "min_anteil_wind_pv_zeit": 1797714000,
   "max_residuallast_mw": 22331,
   "max_residuallast_zeit": 1797696000,
-  "min_wind_pv_mw": 26444
+  "min_wind_pv_mw": 26875
  },
  "hinweis": "Prognose ab jetzt (laufende Stunde) bis Ende des letzten veröffentlichten Tags (morgen erst nach der Day-Ahead-Meldung, meist ab Mittag). Anteil = Wind+PV-Prognose / Verbrauchsprognose; residual_prognose_mw = Verbrauchsprognose minus Wind+PV-Prognose; residual_ist_mw = gemessene Residuallast (SMARD 4359, nachlaufend).",
  "quelle": "Bundesnetzagentur | SMARD.de",
