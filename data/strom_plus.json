@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-19T12:09:01Z",
+ "stand": "2026-12-19T12:13:22Z",
  "quellen": [
   {
    "name": "Energy-Charts (Fraunhofer ISE)",
@@ -414,7 +414,7 @@
     null
    ]
   ],
-  "jetzt_ts": 1797681177,
+  "jetzt_ts": 1797681459,
   "hinweis": "Anteil der Erneuerbaren an der Last (Prognose, Energy-Charts)",
   "quelle": "Energy-Charts (Fraunhofer ISE)",
   "lizenz": "CC BY 4.0"
@@ -1411,8 +1411,8 @@
   "state": 1,
   "vorschau": [
    {
-    "von": "2026-12-19T12:08:34.6558636+00:00",
-    "bis": "2026-12-20T12:08:34.6558638+00:00",
+    "von": "2026-12-19T12:13:07.7652191+00:00",
+    "bis": "2026-12-20T12:13:07.7652192+00:00",
     "state": 1
    }
   ],
@@ -1665,12 +1665,12 @@
  "regelzonen": {
   "zonen": {
    "50Hertz": {
-    "last_mw": 11838,
-    "ts": 1797679800
+    "last_mw": 11992,
+    "ts": 1797680700
    },
    "Amprion": {
-    "last_mw": 22007,
-    "ts": 1797679800
+    "last_mw": 22017,
+    "ts": 1797680700
    },
    "TenneT": {
     "last_mw": 13020,
@@ -1685,12 +1685,12 @@
   "lizenz": "CC BY 4.0"
  },
  "belastung": {
-  "index": 56,
+  "index": 54,
   "stufe": "mittel",
   "teile": {
    "last": 86,
    "wind": 73,
-   "frequenz": 30,
+   "frequenz": 21,
    "grenzfluss": 13
   },
   "gewichte": {
