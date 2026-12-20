@@ -1,11 +1,11 @@
 {
- "stand": "2026-12-19T18:05:12Z",
+ "stand": "2026-12-20T14:05:40Z",
  "quelle": "ENTSOG (Importe), Open-Meteo (Wetter)",
- "n": 647,
+ "n": 648,
  "r2": 0.01,
- "koeff_nachbarn": -14.3,
+ "koeff_nachbarn": -14.1,
  "t_nachbarn": -1.5,
- "koeff_de": 17.7,
+ "koeff_de": 17.6,
  "t_de": 2.3,
  "belegt": false,
  "winter": [
@@ -39,5 +39,5 @@
   }
  ],
  "kaltwelle_delta_hdd": 5.0,
- "effekt_kaltwelle_gwh": -71.0
+ "effekt_kaltwelle_gwh": -70.0
 }
