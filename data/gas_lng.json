@@ -1,8 +1,8 @@
 {
- "stand": "2026-12-20T06:05:12Z",
+ "stand": "2026-12-20T09:05:20Z",
  "einheit": "GWh/Tag",
  "tag": "2026-12-18",
- "neuester_tag_in_daten": "2026-12-19",
+ "neuester_tag_in_daten": "2026-12-20",
  "terminals": [
   {
    "name": "Wilhelmshaven",
@@ -67,7 +67,5 @@
   ]
  ],
  "ohne_daten": [],
- "quelle": "ENTSOG Transparency Platform (Einspeisung ins Netz)",
- "fehler": "HTTPError: HTTP Error 503: Service Unavailable",
- "fehler_stand": "2026-12-20T08:09:04Z"
+ "quelle": "ENTSOG Transparency Platform (Einspeisung ins Netz)"
 }
