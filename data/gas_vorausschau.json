@@ -4386,6 +4386,7 @@
   "schwelle_text": "Kalt = Wochenmittel mindestens 2.6 °C unter dem Normal der Woche (Abweichung des Szenarios kalt)",
   "kalt_abweichung_c": -2.6,
   "modell": "ECMWF IFS 0,25 Grad Ensemble, 51 Läufe (Open-Meteo, CC BY 4.0)",
-  "hinweis": "Wahrscheinlichkeit gilt je Woche; das Szenario kalt meint einen ganzen Winter, daher ist p_kalt ein vorsichtiges Frühsignal. Langfrist (45 Tage) nicht eingebaut."
+  "hinweis": "Wahrscheinlichkeit gilt je Woche; das Szenario kalt meint einen ganzen Winter, daher ist p_kalt ein vorsichtiges Frühsignal. Langfrist (45 Tage) nicht eingebaut.",
+  "fehler": "URLError: <urlopen error _ssl.c:994: The handshake operation timed out>"
  }
 }
