@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T08:08:51Z",
+ "stand": "2026-12-20T08:13:56Z",
  "quellen": [
   {
    "name": "Energy-Charts (Fraunhofer ISE)",
@@ -414,7 +414,7 @@
     null
    ]
   ],
-  "jetzt_ts": 1797753164,
+  "jetzt_ts": 1797753492,
   "hinweis": "Anteil der Erneuerbaren an der Last (Prognose, Energy-Charts)",
   "quelle": "Energy-Charts (Fraunhofer ISE)",
   "lizenz": "CC BY 4.0"
@@ -1392,26 +1392,6 @@
   "quelle": "Deutscher Wetterdienst über Bright Sky",
   "lizenz": "DWD Open Data (GeoNutzV)"
  },
- "stromgedacht": {
-  "state": 1,
-  "vorschau": [
-   {
-    "von": "2026-12-20T08:08:24.9746383+00:00",
-    "bis": "2026-12-21T08:08:24.9746385+00:00",
-    "state": 1
-   }
-  ],
-  "gebiet": "TransnetBW (Baden-Württemberg)",
-  "bedeutung": {
-   "-1": "Strom reichlich (supergrün)",
-   "1": "Normalbetrieb (grün)",
-   "2": "Netz angespannt (gelb)",
-   "3": "Strom sparen (orange)",
-   "4": "Strom dringend sparen (rot)"
-  },
-  "quelle": "StromGedacht (TransnetBW)",
-  "lizenz": "frei nutzbar mit Quellenangabe"
- },
  "pumpspeicher": {
   "fuell_prozent": 10.4,
   "ts": 1797746400,
@@ -1654,12 +1634,12 @@
  "regelzonen": {
   "zonen": {
    "50Hertz": {
-    "last_mw": 10783,
-    "ts": 1797751800
+    "last_mw": 10991,
+    "ts": 1797752700
    },
    "Amprion": {
-    "last_mw": 17707,
-    "ts": 1797751800
+    "last_mw": 18129,
+    "ts": 1797752700
    },
    "TenneT": {
     "last_mw": 14048,
@@ -1689,5 +1669,8 @@
    "grenzfluss": 0.2
   },
   "hinweis": "Eigene Näherung (Last/70 GW, Wind/45 GW, Frequenzabweichung/100 mHz, Grenzfluss/15 GW), kein amtlicher Wert."
+ },
+ "fehler_teile": {
+  "stromgedacht": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0x80 in position 2: invalid start byte"
  }
 }
