@@ -118,5 +118,7 @@
   1.8,
   2.21
  ],
- "wind_variable": "wind_speed_10m_mean"
+ "wind_variable": "wind_speed_10m_mean",
+ "fehler": "HTTPError: HTTP Error 429: Too Many Requests",
+ "fehler_stand": "2026-12-20T19:05:29Z"
 }
