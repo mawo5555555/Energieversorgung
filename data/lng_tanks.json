@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T16:05:11Z",
+ "stand": "2026-12-20T17:05:11Z",
  "quelle": "GIE ALSI (alsi.gie.eu)",
  "deutschland": {
   "name": "Deutschland gesamt",
@@ -65,6 +65,15 @@
    "fuellstand_prozent": null,
    "inhalt_gwh": 606.12,
    "ausspeisung_gwh": 90.3,
+   "anlieferung_schiffe": null
+  },
+  {
+   "name": "Stade LNG Terminal 1 (FSRU Energos Force)",
+   "firma": "Deutsche Energy Terminal GmbH",
+   "gastag": "2026-12-18",
+   "fuellstand_prozent": null,
+   "inhalt_gwh": 478.76,
+   "ausspeisung_gwh": 99.6,
    "anlieferung_schiffe": null
   },
   {
