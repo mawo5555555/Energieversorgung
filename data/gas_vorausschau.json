@@ -4354,7 +4354,7 @@
  "winter_gesamt": 17,
  "winter_hinweis": "Importe werden als gleichbleibend angenommen; der Markt reagiert in Wirklichkeit.",
  "kaelte_wahrscheinlichkeit": {
-  "stand": "2026-12-20T09:05:20Z",
+  "stand": "2026-12-20T09:44:27Z",
   "wochen": [
    {
     "von": "2026-12-20",
@@ -4363,10 +4363,10 @@
     "normal_c": 4.4,
     "schwelle_kalt_c": 1.8,
     "median_prognose_c": 5.1,
-    "p10_c": 4.1,
+    "p10_c": 4.2,
     "p90_c": 5.8,
     "p_kalt": 0.0,
-    "p_unter_normal": 0.2
+    "p_unter_normal": 0.14
    },
    {
     "von": "2026-12-27",
@@ -4374,11 +4374,11 @@
     "laeufe": 50,
     "normal_c": 4.0,
     "schwelle_kalt_c": 1.4,
-    "median_prognose_c": 4.0,
-    "p10_c": 2.4,
-    "p90_c": 5.9,
+    "median_prognose_c": 4.3,
+    "p10_c": 2.7,
+    "p90_c": 5.8,
     "p_kalt": 0.04,
-    "p_unter_normal": 0.52
+    "p_unter_normal": 0.4
    }
   ],
   "schwelle_text": "Kalt = Wochenmittel mindestens 2.6 °C unter dem Normal der Woche (Abweichung des Szenarios kalt)",
