@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T15:05:13Z",
+ "stand": "2026-12-20T16:05:11Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "laender": [
   {
@@ -73,16 +73,6 @@
    "ausspeicherung_gwh": 92.1
   },
   {
-   "code": "CZ",
-   "name": "Tschechien",
-   "gastag": "2026-12-18",
-   "fuellstand_prozent": 52.49,
-   "gas_twh": 23.781,
-   "kapazitaet_twh": 45.3059,
-   "einspeicherung_gwh": 16.92,
-   "ausspeicherung_gwh": 163.3
-  },
-  {
    "code": "HU",
    "name": "Ungarn",
    "gastag": "2026-12-18",
@@ -143,5 +133,7 @@
    "ausspeicherung_gwh": 217.3
   }
  ],
- "ohne_daten": []
+ "ohne_daten": [
+  "CZ"
+ ]
 }

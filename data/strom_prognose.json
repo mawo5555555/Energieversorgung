@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-20T15:05:13Z",
+ "stand": "2026-12-20T16:05:11Z",
  "einheit": "MW (Stundenmittel)",
  "von": 1797721200,
  "bis": 1797894000,
@@ -9,7 +9,7 @@
    "verbrauch_mw": 44919,
    "erzeugung_mw": 50369,
    "wind_pv_mw": 22877,
-   "residual_ist_mw": 23658,
+   "residual_ist_mw": 23665,
    "residual_prognose_mw": 22042
   },
   {
@@ -17,7 +17,7 @@
    "verbrauch_mw": 43005,
    "erzeugung_mw": 47911,
    "wind_pv_mw": 20546,
-   "residual_ist_mw": 24255,
+   "residual_ist_mw": 24262,
    "residual_prognose_mw": 22459
   },
   {
@@ -25,7 +25,7 @@
    "verbrauch_mw": 42182,
    "erzeugung_mw": 45635,
    "wind_pv_mw": 18319,
-   "residual_ist_mw": 23989,
+   "residual_ist_mw": 23997,
    "residual_prognose_mw": 23863
   },
   {
@@ -33,7 +33,7 @@
    "verbrauch_mw": 42086,
    "erzeugung_mw": 43998,
    "wind_pv_mw": 16123,
-   "residual_ist_mw": 24756,
+   "residual_ist_mw": 24760,
    "residual_prognose_mw": 25963
   },
   {
@@ -49,7 +49,7 @@
    "verbrauch_mw": 43272,
    "erzeugung_mw": 42187,
    "wind_pv_mw": 12735,
-   "residual_ist_mw": 28150,
+   "residual_ist_mw": 28155,
    "residual_prognose_mw": 30537
   },
   {
@@ -57,7 +57,7 @@
    "verbrauch_mw": 44783,
    "erzeugung_mw": 41216,
    "wind_pv_mw": 11418,
-   "residual_ist_mw": 30002,
+   "residual_ist_mw": 30005,
    "residual_prognose_mw": 33365
   },
   {
@@ -65,7 +65,7 @@
    "verbrauch_mw": 47019,
    "erzeugung_mw": 41303,
    "wind_pv_mw": 9979,
-   "residual_ist_mw": 32746,
+   "residual_ist_mw": 32747,
    "residual_prognose_mw": 37040
   },
   {
@@ -73,7 +73,7 @@
    "verbrauch_mw": 49530,
    "erzeugung_mw": 42902,
    "wind_pv_mw": 9270,
-   "residual_ist_mw": 36318,
+   "residual_ist_mw": 36319,
    "residual_prognose_mw": 40260
   },
   {
@@ -81,7 +81,7 @@
    "verbrauch_mw": 52282,
    "erzeugung_mw": 45553,
    "wind_pv_mw": 10429,
-   "residual_ist_mw": 38882,
+   "residual_ist_mw": 38880,
    "residual_prognose_mw": 41853
   },
   {
@@ -89,7 +89,7 @@
    "verbrauch_mw": 54364,
    "erzeugung_mw": 48216,
    "wind_pv_mw": 12456,
-   "residual_ist_mw": 39917,
+   "residual_ist_mw": 39914,
    "residual_prognose_mw": 41908
   },
   {
@@ -97,7 +97,7 @@
    "verbrauch_mw": 55624,
    "erzeugung_mw": 49889,
    "wind_pv_mw": 13561,
-   "residual_ist_mw": 41485,
+   "residual_ist_mw": 41479,
    "residual_prognose_mw": 42063
   },
   {
@@ -105,7 +105,7 @@
    "verbrauch_mw": 55739,
    "erzeugung_mw": 50326,
    "wind_pv_mw": 12942,
-   "residual_ist_mw": 42579,
+   "residual_ist_mw": 42573,
    "residual_prognose_mw": 42797
   },
   {
@@ -113,7 +113,7 @@
    "verbrauch_mw": 54890,
    "erzeugung_mw": 48817,
    "wind_pv_mw": 10935,
-   "residual_ist_mw": 44205,
+   "residual_ist_mw": 44200,
    "residual_prognose_mw": 43955
   },
   {
@@ -121,7 +121,7 @@
    "verbrauch_mw": 53913,
    "erzeugung_mw": 45708,
    "wind_pv_mw": 7759,
-   "residual_ist_mw": 45449,
+   "residual_ist_mw": 45444,
    "residual_prognose_mw": 46154
   },
   {
@@ -129,7 +129,7 @@
    "verbrauch_mw": 53891,
    "erzeugung_mw": 42970,
    "wind_pv_mw": 4339,
-   "residual_ist_mw": 46968,
+   "residual_ist_mw": 48589,
    "residual_prognose_mw": 49552
   },
   {
@@ -137,7 +137,7 @@
    "verbrauch_mw": 54930,
    "erzeugung_mw": 42621,
    "wind_pv_mw": 3002,
-   "residual_ist_mw": null,
+   "residual_ist_mw": 50978,
    "residual_prognose_mw": 51928
   },
   {
@@ -390,11 +390,11 @@
   }
  ],
  "kennzahlen": {
-  "min_anteil_wind_pv_prozent": 5.5,
-  "min_anteil_wind_pv_zeit": 1797778800,
+  "min_anteil_wind_pv_prozent": 6.0,
+  "min_anteil_wind_pv_zeit": 1797782400,
   "max_residuallast_mw": 53141,
   "max_residuallast_zeit": 1797782400,
-  "min_wind_pv_mw": 3002
+  "min_wind_pv_mw": 3369
  },
  "hinweis": "Prognose ab jetzt (laufende Stunde) bis Ende des letzten veröffentlichten Tags (morgen erst nach der Day-Ahead-Meldung, meist ab Mittag). Anteil = Wind+PV-Prognose / Verbrauchsprognose; residual_prognose_mw = Verbrauchsprognose minus Wind+PV-Prognose; residual_ist_mw = gemessene Residuallast (SMARD 4359, nachlaufend).",
  "quelle": "Bundesnetzagentur | SMARD.de",
