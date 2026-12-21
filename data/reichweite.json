@@ -1,15 +1,15 @@
 {
- "stand": "2026-12-20T23:29:47Z",
+ "stand": "2026-12-21T00:05:11Z",
  "annahmen": "Reine Schätzung nur für die Gasspeicher, ohne Importe, LNG und Verbrauchsänderungen. Grundlage: mittlere Ein- und Ausspeicherung der letzten 7 Tage. Mit Wetter: Die Ausspeicherung folgt dem Heizbedarf (Heizgradtage, Basis 15 °C) der Temperaturvorhersage.",
  "deutschland": {
   "name": "Deutschland",
-  "inhalt_twh": 110.421,
+  "inhalt_twh": 110.242,
   "kapazitaet_twh": 247.356,
   "fuellstand_prozent": 44.6,
-  "ausspeicherung_7t_gwh": 361.0,
-  "einspeicherung_7t_gwh": 185.9,
-  "netto_7t_gwh": 175.1,
-  "tage_aktuell": 631,
+  "ausspeicherung_7t_gwh": 379.4,
+  "einspeicherung_7t_gwh": 171.2,
+  "netto_7t_gwh": 208.2,
+  "tage_aktuell": 530,
   "projektion": [
    [
     "2026-12-21",
@@ -17,64 +17,64 @@
    ],
    [
     "2026-12-22",
-    44.4
+    44.3
    ],
    [
     "2026-12-23",
-    44.3
+    44.2
    ],
    [
     "2026-12-24",
-    44.3
+    44.1
    ],
    [
     "2026-12-25",
-    44.2
-   ],
-   [
-    "2026-12-26",
-    44.2
-   ],
-   [
-    "2026-12-27",
-    44.1
-   ],
-   [
-    "2026-12-28",
-    44.1
-   ],
-   [
-    "2026-12-29",
     44.0
    ],
    [
-    "2026-12-30",
+    "2026-12-26",
+    44.0
+   ],
+   [
+    "2026-12-27",
+    44.0
+   ],
+   [
+    "2026-12-28",
+    43.9
+   ],
+   [
+    "2026-12-29",
     43.8
    ],
    [
+    "2026-12-30",
+    43.6
+   ],
+   [
     "2026-12-31",
-    43.7
+    43.4
    ],
    [
     "2027-01-01",
-    43.5
+    43.2
    ],
    [
     "2027-01-02",
-    43.3
+    43.0
    ],
    [
     "2027-01-03",
-    43.1
+    42.8
    ]
   ],
-  "tage_wetter": 230,
+  "tage_wetter": 228,
   "ziel": {
    "prozent": 30,
    "datum": "2027-02-01",
-   "tage_bis_stichtag": 43,
-   "tage_bis_marke": 207,
-   "marke_ca_datum": "2027-07-15"
+   "tage_bis_stichtag": 42,
+   "tage_bis_marke": 173,
+   "marke_ca_datum": "2027-06-12"
   }
  },
  "ziel_quelle": "Bundesnetzagentur, Seite „Aktuelle Lage der Gasversorgung“ (Füllstandsvorgabe 30 % zum 1. Februar 2027)",
@@ -84,10 +84,10 @@
    "inhalt_twh": 0.661,
    "kapazitaet_twh": 0.999,
    "fuellstand_prozent": 66.1,
-   "ausspeicherung_7t_gwh": 8.2,
+   "ausspeicherung_7t_gwh": 8.5,
    "einspeicherung_7t_gwh": 0.0,
-   "netto_7t_gwh": 8.2,
-   "tage_aktuell": 81,
+   "netto_7t_gwh": 8.5,
+   "tage_aktuell": 77,
    "projektion": [
     [
      "2026-12-21",
@@ -99,54 +99,54 @@
     ],
     [
      "2026-12-23",
-     63.1
+     63.0
     ],
     [
      "2026-12-24",
-     62.3
+     62.2
     ],
     [
      "2026-12-25",
-     61.5
+     61.2
     ],
     [
      "2026-12-26",
-     61.1
+     60.8
     ],
     [
      "2026-12-27",
-     60.4
+     60.2
     ],
     [
      "2026-12-28",
-     59.7
+     59.4
     ],
     [
      "2026-12-29",
-     58.8
+     58.5
     ],
     [
      "2026-12-30",
-     57.9
+     57.5
     ],
     [
      "2026-12-31",
-     56.7
+     56.3
     ],
     [
      "2027-01-01",
-     55.4
+     54.9
     ],
     [
      "2027-01-02",
-     54.0
+     53.4
     ],
     [
      "2027-01-03",
-     52.6
+     52.0
     ]
    ],
-   "tage_wetter": 52
+   "tage_wetter": 51
   }
  ]
 }
