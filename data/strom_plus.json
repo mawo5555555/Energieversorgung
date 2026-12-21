@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-21T15:07:30Z",
+ "stand": "2026-12-21T15:11:33Z",
  "quellen": [
   {
    "name": "Energy-Charts (Fraunhofer ISE)",
@@ -414,7 +414,7 @@
     null
    ]
   ],
-  "jetzt_ts": 1797864710,
+  "jetzt_ts": 1797864953,
   "hinweis": "Anteil der Erneuerbaren an der Last (Prognose, Energy-Charts)",
   "quelle": "Energy-Charts (Fraunhofer ISE)",
   "lizenz": "CC BY 4.0"
@@ -1402,8 +1402,8 @@
   "state": 1,
   "vorschau": [
    {
-    "von": "2026-12-21T15:07:15.1142969+00:00",
-    "bis": "2026-12-22T15:07:15.114297+00:00",
+    "von": "2026-12-21T15:11:18.0550297+00:00",
+    "bis": "2026-12-22T15:11:18.0550298+00:00",
     "state": 1
    }
   ],
@@ -1664,8 +1664,8 @@
     "ts": 1797863400
    },
    "TenneT": {
-    "last_mw": 18083,
-    "ts": 1797861600
+    "last_mw": 18123,
+    "ts": 1797862500
    },
    "TransnetBW": {
     "last_mw": 7722,
@@ -1676,12 +1676,12 @@
   "lizenz": "CC BY 4.0"
  },
  "belastung": {
-  "index": 32,
+  "index": 31,
   "stufe": "niedrig",
   "teile": {
    "last": 87,
    "wind": 11,
-   "frequenz": 8,
+   "frequenz": 0,
    "grenzfluss": 7
   },
   "gewichte": {
