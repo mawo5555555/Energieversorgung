@@ -398,5 +398,7 @@
     ]
    ]
   }
- ]
+ ],
+ "fehler": "ValueError: AGSI+ lieferte keine Daten: ",
+ "fehler_stand": "2026-12-21T19:05:30Z"
 }
