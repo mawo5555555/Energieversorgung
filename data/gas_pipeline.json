@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-21T09:05:13Z",
+ "stand": "2026-12-21T10:05:12Z",
  "einheit": "GWh/Tag",
  "tag": "2026-12-20",
  "neuester_tag_in_daten": "2026-12-21",
@@ -19,8 +19,8 @@
   {
    "name": "Belgien",
    "einspeisung": 805.2,
-   "ausfuhr": 0.0,
-   "netto": 805.2
+   "ausfuhr": 805.2,
+   "netto": 0.0
   },
   {
    "name": "Tschechien",
@@ -54,7 +54,7 @@
   }
  ],
  "summe_einspeisung": 2141.2,
- "summe_netto": 1321.0,
+ "summe_netto": 515.8,
  "verlauf": [
   [
    "2026-12-11",
@@ -94,7 +94,7 @@
   ],
   [
    "2026-12-20",
-   1321.0
+   515.8
   ]
  ],
  "ohne_daten": [
