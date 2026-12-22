@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-22T11:05:12Z",
+ "stand": "2026-12-22T11:29:49Z",
  "quelle": "GIE ALSI (alsi.gie.eu)",
  "deutschland": {
   "name": "Deutschland gesamt",
@@ -73,15 +73,6 @@
    "gastag": "2026-12-20",
    "fuellstand_prozent": null,
    "inhalt_gwh": 109.24,
-   "ausspeisung_gwh": 120.5,
-   "anlieferung_schiffe": null
-  },
-  {
-   "name": "Wilhelmshaven LNG Terminal 2 (FSRU Excelerate Excelsior)",
-   "firma": "Deutsche Energy Terminal GmbH",
-   "gastag": "2026-12-20",
-   "fuellstand_prozent": null,
-   "inhalt_gwh": 797.71,
    "ausspeisung_gwh": 120.5,
    "anlieferung_schiffe": null
   },
