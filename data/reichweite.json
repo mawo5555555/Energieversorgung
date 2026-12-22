@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-22T03:53:54Z",
+ "stand": "2026-12-22T04:05:12Z",
  "annahmen": "Reine Schätzung nur für die Gasspeicher, ohne Importe, LNG und Verbrauchsänderungen. Grundlage: mittlere Ein- und Ausspeicherung der letzten 7 Tage. Mit Wetter: Die Ausspeicherung folgt dem Heizbedarf (Heizgradtage, Basis 15 °C) der Temperaturvorhersage.",
  "deutschland": {
   "name": "Deutschland",
@@ -78,75 +78,5 @@
   }
  },
  "ziel_quelle": "Bundesnetzagentur, Seite „Aktuelle Lage der Gasversorgung“ (Füllstandsvorgabe 30 % zum 1. Februar 2027)",
- "brandenburg": [
-  {
-   "name": "Rüdersdorf H (EWE)",
-   "inhalt_twh": 0.652,
-   "kapazitaet_twh": 0.999,
-   "fuellstand_prozent": 65.2,
-   "ausspeicherung_7t_gwh": 9.5,
-   "einspeicherung_7t_gwh": 0.0,
-   "netto_7t_gwh": 9.5,
-   "tage_aktuell": 69,
-   "projektion": [
-    [
-     "2026-12-22",
-     63.9
-    ],
-    [
-     "2026-12-23",
-     62.7
-    ],
-    [
-     "2026-12-24",
-     61.8
-    ],
-    [
-     "2026-12-25",
-     61.0
-    ],
-    [
-     "2026-12-26",
-     60.5
-    ],
-    [
-     "2026-12-27",
-     59.6
-    ],
-    [
-     "2026-12-28",
-     58.6
-    ],
-    [
-     "2026-12-29",
-     57.7
-    ],
-    [
-     "2026-12-30",
-     56.6
-    ],
-    [
-     "2026-12-31",
-     55.4
-    ],
-    [
-     "2027-01-01",
-     54.1
-    ],
-    [
-     "2027-01-02",
-     52.7
-    ],
-    [
-     "2027-01-03",
-     51.2
-    ],
-    [
-     "2027-01-04",
-     49.6
-    ]
-   ],
-   "tage_wetter": 45
-  }
- ]
+ "brandenburg": []
 }
