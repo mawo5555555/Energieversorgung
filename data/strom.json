@@ -1,31 +1,27 @@
 {
- "stand": "2026-12-22T04:05:12Z",
- "daten_stand_ms": 1797909300000,
+ "stand": "2026-12-22T05:05:12Z",
+ "daten_stand_ms": 1797912000000,
  "erzeugung_mw": {
-  "Braunkohle": 8992,
-  "Steinkohle": 5454,
-  "Erdgas": 9827,
-  "Wind offshore": 3388,
-  "Wind onshore": 7674,
+  "Braunkohle": 9051,
+  "Steinkohle": 5560,
+  "Erdgas": 10059,
+  "Wind offshore": 3179,
+  "Wind onshore": 7334,
   "Photovoltaik": 0,
-  "Wasserkraft": 1074,
-  "Sonstige Konventionelle": 1639,
+  "Wasserkraft": 1081,
+  "Sonstige Konventionelle": 1630,
   "Sonstige Erneuerbare": 95,
-  "Pumpspeicher": 273
+  "Pumpspeicher": 13
  },
- "verbrauch_mw": 46010,
- "preis_eur_mwh": 152.56,
+ "verbrauch_mw": 46892,
+ "preis_eur_mwh": 167.17,
  "preis_aktuell": {
-  "eur_mwh": 152.56,
-  "zeit_ms": 1797912000000,
-  "zeit": "2026-12-22T04:00:00Z",
+  "eur_mwh": 167.17,
+  "zeit_ms": 1797915600000,
+  "zeit": "2026-12-22T05:00:00Z",
   "aufloesung": "Stundenmittel (Day-Ahead)"
  },
  "preis_verlauf": [
-  [
-   1797742800,
-   157.73
-  ],
   [
    1797746400,
    164.34
@@ -213,13 +209,13 @@
   [
    1797912000,
    152.56
-  ]
- ],
- "preis_zukunft": [
+  ],
   [
    1797915600,
    167.17
-  ],
+  ]
+ ],
+ "preis_zukunft": [
   [
    1797919200,
    187.89
