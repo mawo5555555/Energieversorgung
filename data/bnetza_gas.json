@@ -1228,5 +1228,7 @@
     0.1
    ]
   }
- }
+ },
+ "fehler": "ValueError: Importdaten unvollständig",
+ "fehler_stand": "2026-12-22T09:05:13Z"
 }
