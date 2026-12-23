@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T06:05:15Z",
+ "stand": "2026-12-23T07:05:13Z",
  "daten_stand_ms": 1797997500000,
  "einheit": "MW",
  "aktuell_mw": {
@@ -216,12 +216,20 @@
    10754,
    null,
    null,
-   null,
+   5805,
    null
   ],
   [
    1798002000,
    11166,
+   null,
+   null,
+   null,
+   null
+  ],
+  [
+   1798005600,
+   11543,
    null,
    null,
    null,
