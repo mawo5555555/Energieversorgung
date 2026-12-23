@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T20:01:29Z",
+ "stand": "2026-12-23T20:14:58Z",
  "quellen": [
   {
    "name": "Energy-Charts (Fraunhofer ISE)",
@@ -702,7 +702,7 @@
     null
    ]
   ],
-  "jetzt_ts": 1798055114,
+  "jetzt_ts": 1798055907,
   "hinweis": "Anteil der Erneuerbaren an der Last (Prognose, Energy-Charts)",
   "quelle": "Energy-Charts (Fraunhofer ISE)",
   "lizenz": "CC BY 4.0"
@@ -1725,13 +1725,13 @@
   "state": 1,
   "vorschau": [
    {
-    "von": "2026-12-23T21:01:08.8267009+01:00",
+    "von": "2026-12-23T21:14:37.1872364+01:00",
     "bis": "2026-12-23T22:45:00+01:00",
     "state": 1
    },
    {
     "von": "2026-12-23T22:45:00+01:00",
-    "bis": "2026-12-24T21:01:08.826701+01:00",
+    "bis": "2026-12-24T21:14:37.1872366+01:00",
     "state": -1
    }
   ],
@@ -1988,32 +1988,32 @@
  "regelzonen": {
   "zonen": {
    "50Hertz": {
-    "last_mw": 10538,
-    "ts": 1798054200
+    "last_mw": 10380,
+    "ts": 1798055100
    },
    "Amprion": {
-    "last_mw": 20994,
-    "ts": 1798054200
+    "last_mw": 20762,
+    "ts": 1798055100
    },
    "TenneT": {
-    "last_mw": 16955,
-    "ts": 1798052400
+    "last_mw": 16868,
+    "ts": 1798053300
    },
    "TransnetBW": {
-    "last_mw": 7039,
-    "ts": 1798054200
+    "last_mw": 6950,
+    "ts": 1798055100
    }
   },
   "quelle": "Bundesnetzagentur | SMARD.de",
   "lizenz": "CC BY 4.0"
  },
  "belastung": {
-  "index": 66,
+  "index": 68,
   "stufe": "hoch",
   "teile": {
    "last": 85,
    "wind": 98,
-   "frequenz": 8,
+   "frequenz": 19,
    "grenzfluss": 48
   },
   "gewichte": {
