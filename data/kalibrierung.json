@@ -2,10 +2,21 @@
  "sigma_neu": 0.1,
  "sigma_alt": 0.13,
  "faktor": 1.0,
- "pruefungen": [],
+ "pruefungen": [
+  {
+   "datum": "2026-12-23",
+   "unabhaengig": 7,
+   "mae7": 1.61,
+   "bias7": -1.61,
+   "trefferquote": 0.056,
+   "ergebnis": [
+    "keine Änderung: erst 7 von 14 unabhängigen Vergleichen"
+   ]
+  }
+ ],
  "protokoll": [],
- "naechste_pruefung": "2026-12-23",
+ "naechste_pruefung": "2027-01-06",
  "faktor_seit": null,
  "sigma_seit": null,
- "stand": "2026-12-22"
+ "stand": "2026-12-23"
 }
