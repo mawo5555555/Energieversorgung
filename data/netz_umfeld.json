@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T07:05:13Z",
+ "stand": "2026-12-23T10:53:26Z",
  "quelle": "Energy-Charts (Fraunhofer ISE), CC BY 4.0",
  "fluesse": {
   "zeit": 1797997500,
@@ -66,6 +66,5 @@
    "Battery storage (capacity)": 37.982
   }
  },
- "fehler": "RuntimeError: Flüsse: HTTPError: HTTP Error 503: Service Unavailable; Installierte Leistung: TimeoutError: The read operation timed out",
- "fehler_stand": "2026-12-23T10:05:12Z"
+ "hinweis": "Flüsse: HTTPError: HTTP Error 503: Service Unavailable"
 }

@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T10:05:12Z",
+ "stand": "2026-12-23T10:53:26Z",
  "einheit": "GWh/Tag",
  "tag": "2026-12-22",
  "neuester_tag_in_daten": "2026-12-23",
@@ -30,9 +30,9 @@
   },
   {
    "name": "Österreich",
-   "einspeisung": 98.7,
+   "einspeisung": 103.3,
    "ausfuhr": 4.9,
-   "netto": 93.8
+   "netto": 98.4
   },
   {
    "name": "Polen",
@@ -53,8 +53,8 @@
    "netto": null
   }
  ],
- "summe_einspeisung": 1937.5,
- "summe_netto": 344.6,
+ "summe_einspeisung": 1942.1,
+ "summe_netto": 349.2,
  "verlauf": [
   [
    "2026-12-13",
@@ -94,7 +94,7 @@
   ],
   [
    "2026-12-22",
-   344.7
+   349.3
   ]
  ],
  "ohne_daten": [
