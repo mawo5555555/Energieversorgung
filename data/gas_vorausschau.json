@@ -606,7 +606,7 @@
      ],
      [
       "2027-03-06",
-      13.7
+      13.6
      ],
      [
       "2027-03-08",
@@ -822,7 +822,7 @@
      ],
      [
       "2027-03-06",
-      13.7
+      13.6
      ],
      [
       "2027-03-08",
@@ -1319,8 +1319,8 @@
      "10": "2027-02-19"
     },
     "engpass_tage": 27,
-    "ungedeckt_twh": 11.51,
-    "fehl_twh": 11.51,
+    "ungedeckt_twh": 11.52,
+    "fehl_twh": 11.52,
     "fehl_tage": 27,
     "fehl_erster": "2027-03-01",
     "fehl_spitze_gwh": 682
@@ -1855,7 +1855,7 @@
    38.5,
    37.0,
    35.3,
-   33.6,
+   33.5,
    31.6,
    30.0,
    28.3,
@@ -1874,7 +1874,7 @@
    6.9,
    5.3,
    3.8,
-   2.7,
+   2.6,
    2.2,
    1.4,
    0.8,
@@ -1928,7 +1928,7 @@
    15.0,
    14.6,
    13.6,
-   13.1,
+   13.0,
    12.5,
    11.7,
    11.2,
@@ -1997,7 +1997,7 @@
    22.4,
    22.3,
    22.7,
-   23.6
+   23.5
   ],
   "sigma_pp_je_tag": 0.1,
   "wetterjahre": 17,
@@ -2035,7 +2035,7 @@
    "datum": "2027-03-31",
    "p10": 0.0,
    "p50": 8.9,
-   "p90": 23.8
+   "p90": 23.6
   }
  },
  "modell_variante": {
@@ -2063,7 +2063,7 @@
     },
     "vorgabe_1_feb": {
      "noetig_gwh": 302,
-     "zusatz_gwh": 124,
+     "zusatz_gwh": 125,
      "faktor": 1.7
     }
    },
@@ -2225,7 +2225,7 @@
    {
     "winter": "2025/26",
     "ziel": 20.2,
-    "ende": 7.3,
+    "ende": 7.2,
     "unter20": "2027-02-02",
     "leer": null
    }
@@ -2278,7 +2278,7 @@
     ],
     [
      "2027-01-13",
-     34.5
+     34.4
     ],
     [
      "2027-01-15",
@@ -2402,7 +2402,7 @@
     ],
     [
      "2027-03-16",
-     5.7
+     5.6
     ],
     [
      "2027-03-18",
@@ -2628,7 +2628,7 @@
     ],
     [
      "2027-03-28",
-     21.3
+     21.2
     ],
     [
      "2027-03-30",
@@ -2863,7 +2863,7 @@
    "ende": 2.2,
    "unter20": "2027-01-27",
    "leer": "2027-02-19",
-   "fehl_twh": 31.38,
+   "fehl_twh": 31.39,
    "fehl_tage": 31,
    "fehl_erster": "2027-01-25",
    "fehl_spitze_gwh": 2037,
@@ -3307,7 +3307,7 @@
     "ziel": 28.6,
     "ende": 0.0,
     "tiefster": 0.0,
-    "fehl_twh": 5.79,
+    "fehl_twh": 5.8,
     "unter20": "2027-02-13",
     "leer": "2027-03-21"
    },
@@ -3317,7 +3317,7 @@
     "ziel": 15.0,
     "ende": 2.2,
     "tiefster": 0.0,
-    "fehl_twh": 31.38,
+    "fehl_twh": 31.39,
     "unter20": "2027-01-27",
     "leer": "2027-02-19"
    },
@@ -3375,8 +3375,8 @@
     "winter": "2025/26",
     "mittel_djf_c": 2.1,
     "ziel": 20.2,
-    "ende": 7.3,
-    "tiefster": 7.3,
+    "ende": 7.2,
+    "tiefster": 7.2,
     "fehl_twh": 0.0,
     "unter20": "2027-02-02",
     "leer": null
@@ -3446,7 +3446,7 @@
     "mittel_djf_c": 4.3,
     "ziel": 23.4,
     "ende": 20.0,
-    "tiefster": 18.2,
+    "tiefster": 18.1,
     "fehl_twh": 0.0,
     "unter20": "2027-02-28",
     "leer": null
@@ -3472,7 +3472,7 @@
    },
    "ende": {
     "p10": 2.2,
-    "p50": 7.3,
+    "p50": 7.2,
     "p90": 16.3,
     "min": 0.0,
     "max": 20.4
@@ -3682,7 +3682,7 @@
     "fehl_spitze_gwh": 0
    },
    "kalt": {
-    "fuellstand_ziel_tag": 20.6,
+    "fuellstand_ziel_tag": 20.5,
     "fuellstand_ende": 0.8,
     "erreicht": {
      "30": "2027-01-20",
@@ -3722,7 +3722,7 @@
     "fehl_twh": 12.07,
     "fehl_tage": 28,
     "fehl_erster": "2027-02-26",
-    "fehl_spitze_gwh": 694
+    "fehl_spitze_gwh": 695
    }
   },
   {
@@ -3736,7 +3736,7 @@
      "20": "2027-02-03",
      "10": "2027-02-22"
     },
-    "fehl_twh": 5.26,
+    "fehl_twh": 5.27,
     "fehl_tage": 20,
     "fehl_erster": "2027-03-02",
     "fehl_spitze_gwh": 441
@@ -3766,7 +3766,7 @@
      "20": "2027-01-27",
      "10": "2027-02-09"
     },
-    "fehl_twh": 33.3,
+    "fehl_twh": 33.31,
     "fehl_tage": 51,
     "fehl_erster": "2027-01-20",
     "fehl_spitze_gwh": 1215
@@ -3809,7 +3809,7 @@
      "20": "2027-01-26",
      "10": "2027-02-08"
     },
-    "fehl_twh": 50.23,
+    "fehl_twh": 50.24,
     "fehl_tage": 67,
     "fehl_erster": "2027-01-18",
     "fehl_spitze_gwh": 1499
@@ -3865,10 +3865,10 @@
    },
    "kalt": {
     "fuellstand_ziel_tag": 24.2,
-    "fuellstand_ende": 3.4,
+    "fuellstand_ende": 3.3,
     "erreicht": {
      "30": "2027-01-23",
-     "20": "2027-02-09",
+     "20": "2027-02-08",
      "10": "2027-03-02"
     },
     "fehl_twh": 0.0,
@@ -4057,7 +4057,7 @@
   "verbrauch_tag_twh": 2.48,
   "tage": 44
  },
- "stand": "2026-12-23T17:05:14Z",
+ "stand": "2026-12-23T18:05:14Z",
  "modell_version": 11,
  "rueckrechnung_lowo": {
   "netto": {
@@ -4258,7 +4258,7 @@
  "winter_gesamt": 17,
  "winter_hinweis": "Importe werden als gleichbleibend angenommen; der Markt reagiert in Wirklichkeit.",
  "kaelte_wahrscheinlichkeit": {
-  "stand": "2026-12-23T17:05:14Z",
+  "stand": "2026-12-23T18:05:14Z",
   "wochen": [
    {
     "von": "2026-12-23",
