@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T06:05:11Z",
+ "stand": "2026-12-24T13:05:14Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "anlagen": [
   {
@@ -341,6 +341,16 @@
    "kapazitaet_twh": 1.0,
    "einspeicherung_gwh": 0.0,
    "ausspeicherung_gwh": 0.0
+  },
+  {
+   "name": "Rüdersdorf H",
+   "firma": "EWE Gasspeicher GmbH",
+   "gastag": "2026-12-22",
+   "fuellstand_prozent": 62.64,
+   "gas_twh": 0.6258,
+   "kapazitaet_twh": 0.999,
+   "einspeicherung_gwh": 0.0,
+   "ausspeicherung_gwh": 14.0
   },
   {
    "name": "Kiel-Rönne",
