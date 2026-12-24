@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T11:05:11Z",
+ "stand": "2026-12-24T12:05:10Z",
  "einheit": "GWh/Tag",
  "tag": "2026-12-23",
  "neuester_tag_in_daten": "2026-12-24",
@@ -37,8 +37,8 @@
   {
    "name": "Polen",
    "einspeisung": 39.8,
-   "ausfuhr": 40.0,
-   "netto": -0.1
+   "ausfuhr": 39.8,
+   "netto": 0.0
   },
   {
    "name": "Dänemark",
@@ -54,7 +54,7 @@
   }
  ],
  "summe_einspeisung": 2603.0,
- "summe_netto": 930.4,
+ "summe_netto": 930.5,
  "verlauf": [
   [
    "2026-12-14",
@@ -94,7 +94,7 @@
   ],
   [
    "2026-12-23",
-   930.3
+   930.4
   ]
  ],
  "ohne_daten": [
