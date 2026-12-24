@@ -1,29 +1,29 @@
 {
- "stand": "2026-12-24T20:08:24Z",
- "g_stufe_heute": 1,
+ "stand": "2026-12-24T21:05:09Z",
+ "g_stufe_heute": 0,
  "g_vorhersage_3_tage": [
   {
    "datum": "2026-12-24",
-   "g_stufe": 1,
-   "r_minor_prozent": 1.0,
+   "g_stufe": 0,
+   "r_minor_prozent": 5.0,
    "s_prozent": 1.0
   },
   {
    "datum": "2026-12-25",
    "g_stufe": 1,
-   "r_minor_prozent": 1.0,
+   "r_minor_prozent": 5.0,
    "s_prozent": 1.0
   },
   {
    "datum": "2026-12-26",
    "g_stufe": 0,
-   "r_minor_prozent": 1.0,
+   "r_minor_prozent": 10.0,
    "s_prozent": 1.0
   }
  ],
  "g_max_3_tage": 1,
- "kp_aktuell": 5.33,
- "kp_aktuell_zeit": "2026-12-24T15:00:00",
+ "kp_aktuell": 5.67,
+ "kp_aktuell_zeit": "2026-12-24T18:00:00",
  "kp_prognose": [
   [
    "2026-12-25T00:00:00",
