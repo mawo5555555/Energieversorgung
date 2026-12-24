@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T16:05:10Z",
+ "stand": "2026-12-24T17:05:13Z",
  "g_stufe_heute": 1,
  "g_vorhersage_3_tage": [
   {
@@ -10,7 +10,7 @@
   },
   {
    "datum": "2026-12-25",
-   "g_stufe": 0,
+   "g_stufe": 1,
    "r_minor_prozent": 5.0,
    "s_prozent": 1.0
   },
@@ -27,7 +27,7 @@
  "kp_prognose": [
   [
    "2026-12-25T00:00:00",
-   3.67
+   4.67
   ],
   [
    "2026-12-25T03:00:00",
@@ -35,15 +35,15 @@
   ],
   [
    "2026-12-25T06:00:00",
-   2.67
+   3.33
   ],
   [
    "2026-12-25T09:00:00",
-   1.67
+   3.0
   ],
   [
    "2026-12-25T12:00:00",
-   2.0
+   2.33
   ],
   [
    "2026-12-25T15:00:00",
@@ -94,7 +94,7 @@
    2.67
   ]
  ],
- "kp_max_3_tage": 3.67,
+ "kp_max_3_tage": 4.67,
  "hinweis": "G-Stufe 0 bis 5 (NOAA-Skala geomagnetischer Stürme); Kp 5 entspricht G1. Zeiten UTC.",
  "quelle": "NOAA Space Weather Prediction Center (US-Behörde, gemeinfrei)"
 }

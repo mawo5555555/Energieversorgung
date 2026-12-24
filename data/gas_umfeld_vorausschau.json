@@ -1661,7 +1661,7 @@
  },
  "gesamt_kapazitaet_twh": 42.35,
  "gesamt_gas_twh": 22.32,
- "stand": "2026-12-24T16:05:10Z",
+ "stand": "2026-12-24T17:05:13Z",
  "quelle": "GIE AGSI+ (je Anlage seit 2018), Open-Meteo, eigene Berechnung",
  "ziel": {
   "prozent": 30,
