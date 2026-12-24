@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T10:55:14Z",
+ "stand": "2026-12-24T11:05:11Z",
  "quelle": "Bundesnetzagentur, Aktuelle Lage Gasversorgung (Tageswerte aus den Grafiken)",
  "einheit": "GWh/Tag",
  "tag": "2026-12-23",
@@ -33,6 +33,22 @@
  "netto_pipeline": 2653.0,
  "netto_gesamt": 3209.0,
  "verlauf_netto": [
+  [
+   "2026-12-17",
+   2910
+  ],
+  [
+   "2026-12-18",
+   3086
+  ],
+  [
+   "2026-12-19",
+   3094
+  ],
+  [
+   "2026-12-20",
+   3119
+  ],
   [
    "2026-12-21",
    3032
