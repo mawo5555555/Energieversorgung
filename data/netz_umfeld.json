@@ -65,5 +65,7 @@
    "Battery storage (power)": 24.211,
    "Battery storage (capacity)": 38.385
   }
- }
+ },
+ "fehler": "RuntimeError: Flüsse: TimeoutError: The read operation timed out; Installierte Leistung: HTTPError: HTTP Error 503: Service Unavailable",
+ "fehler_stand": "2026-12-24T06:05:11Z"
 }
