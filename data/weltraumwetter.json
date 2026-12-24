@@ -1,23 +1,23 @@
 {
- "stand": "2026-12-24T19:05:09Z",
+ "stand": "2026-12-24T19:57:58Z",
  "g_stufe_heute": 1,
  "g_vorhersage_3_tage": [
   {
    "datum": "2026-12-24",
    "g_stufe": 1,
-   "r_minor_prozent": 5.0,
+   "r_minor_prozent": 1.0,
    "s_prozent": 1.0
   },
   {
    "datum": "2026-12-25",
    "g_stufe": 1,
-   "r_minor_prozent": 5.0,
+   "r_minor_prozent": 1.0,
    "s_prozent": 1.0
   },
   {
    "datum": "2026-12-26",
    "g_stufe": 0,
-   "r_minor_prozent": 5.0,
+   "r_minor_prozent": 1.0,
    "s_prozent": 1.0
   }
  ],
