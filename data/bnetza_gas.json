@@ -1229,5 +1229,7 @@
     0.1
    ]
   }
- }
+ },
+ "fehler": "IndexError: list index out of range",
+ "fehler_stand": "2026-12-24T22:05:12Z"
 }
