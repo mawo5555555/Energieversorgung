@@ -16,5 +16,5 @@
   "hz": 49.9734
  },
  "fehler": "RuntimeError: 2026-12-23: HTTPError: HTTP Error 503: Service Unavailable; 2026-12-24: HTTPError: HTTP Error 503: Service Unavailable; 2026-12-25: HTTPError: HTTP Error 503: Service Unavailable",
- "fehler_stand": "2026-12-25T11:13:02Z"
+ "fehler_stand": "2026-12-25T12:05:11Z"
 }
