@@ -4009,7 +4009,7 @@
   "verbrauch_tag_twh": 2.48,
   "tage": 45
  },
- "stand": "2026-12-25T21:05:13Z",
+ "stand": "2026-12-25T22:05:13Z",
  "modell_version": 11,
  "rueckrechnung_lowo": {
   "netto": {
@@ -4210,7 +4210,7 @@
  "winter_gesamt": 17,
  "winter_hinweis": "Importe werden als gleichbleibend angenommen; der Markt reagiert in Wirklichkeit.",
  "kaelte_wahrscheinlichkeit": {
-  "stand": "2026-12-25T21:05:13Z",
+  "stand": "2026-12-25T22:05:13Z",
   "wochen": [
    {
     "von": "2026-12-25",
@@ -4218,9 +4218,9 @@
     "laeufe": 50,
     "normal_c": 3.5,
     "schwelle_kalt_c": 0.9,
-    "median_prognose_c": 6.7,
-    "p10_c": 6.4,
-    "p90_c": 7.0,
+    "median_prognose_c": 6.6,
+    "p10_c": 6.2,
+    "p90_c": 6.8,
     "p_kalt": 0.0,
     "p_unter_normal": 0.0
    },
@@ -4230,11 +4230,11 @@
     "laeufe": 50,
     "normal_c": 3.7,
     "schwelle_kalt_c": 1.1,
-    "median_prognose_c": 2.3,
-    "p10_c": 0.3,
-    "p90_c": 3.5,
-    "p_kalt": 0.18,
-    "p_unter_normal": 0.94
+    "median_prognose_c": 2.7,
+    "p10_c": 0.9,
+    "p90_c": 4.4,
+    "p_kalt": 0.1,
+    "p_unter_normal": 0.82
    }
   ],
   "schwelle_text": "Kalt = Wochenmittel mindestens 2.6 °C unter dem Normal der Woche (Abweichung des Szenarios kalt)",
