@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T16:05:28Z",
+ "stand": "2026-12-25T17:05:13Z",
  "quelle": "Bundesnetzagentur, Aktuelle Lage Gasversorgung (Tageswerte aus den Grafiken)",
  "einheit": "GWh/Tag",
  "tag": "2026-12-24",
@@ -28,10 +28,10 @@
   "Schweiz": 1.0
  },
  "export_gesamt": 382.0,
- "foerderung": 82.0,
+ "foerderung": 100.0,
  "summe_pruefung": 0.0,
  "netto_pipeline": 2537.0,
- "netto_gesamt": 3266.0,
+ "netto_gesamt": 3284.0,
  "verlauf_netto": [
   [
    "2026-12-11",
@@ -87,7 +87,7 @@
   ],
   [
    "2026-12-24",
-   3266
+   3284
   ]
  ],
  "verbrauch": {
