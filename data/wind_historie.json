@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T23:05:11Z",
+ "stand": "2026-12-25T00:05:27Z",
  "variable": "wind_speed_10m_mean",
  "quelle": "Open-Meteo Archiv (CC BY 4.0), Mittel aus 6 Großstädten",
  "tage": {
@@ -13094,6 +13094,10 @@
   "2026-12-17": [
    10.72,
    2.46
+  ],
+  "2026-12-18": [
+   9.5,
+   2.23
   ]
  }
 }
