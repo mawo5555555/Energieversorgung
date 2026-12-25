@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-24T19:57:58Z",
+ "stand": "2026-12-25T02:05:16Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "anlagen": [
   {
@@ -143,6 +143,16 @@
    "ausspeicherung_gwh": 0.0
   },
   {
+   "name": "Jemgum H (EWE)",
+   "firma": "EWE Gasspeicher GmbH",
+   "gastag": "2026-12-23",
+   "fuellstand_prozent": 25.03,
+   "gas_twh": 0.8502,
+   "kapazitaet_twh": 3.3968,
+   "einspeicherung_gwh": 6.05,
+   "ausspeicherung_gwh": 14.9
+  },
+  {
    "name": "Ronnenberg-Empelde",
    "firma": "enercity Speichervermarktungsgesellschaft mbH",
    "gastag": "2026-12-23",
@@ -191,16 +201,6 @@
    "kapazitaet_twh": 2.5085,
    "einspeicherung_gwh": 0.0,
    "ausspeicherung_gwh": 0.0
-  },
-  {
-   "name": "Kraak",
-   "firma": "Energiespeicher Kraak GmbH",
-   "gastag": "2026-12-23",
-   "fuellstand_prozent": 63.11,
-   "gas_twh": 1.4325,
-   "kapazitaet_twh": 2.27,
-   "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 11.5
   },
   {
    "name": "Etzel EGL (Equinor Storage Deutschland)",
@@ -341,6 +341,16 @@
    "kapazitaet_twh": 0.999,
    "einspeicherung_gwh": 0.0,
    "ausspeicherung_gwh": 9.0
+  },
+  {
+   "name": "Kiel-Rönne",
+   "firma": "SWKiel Speicher GmbH",
+   "gastag": "2026-12-23",
+   "fuellstand_prozent": 22.55,
+   "gas_twh": 0.1179,
+   "kapazitaet_twh": 0.523,
+   "einspeicherung_gwh": 0.0,
+   "ausspeicherung_gwh": 0.0
   }
  ],
  "ohne_daten": 0
