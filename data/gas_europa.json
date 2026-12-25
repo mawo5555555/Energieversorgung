@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T05:05:14Z",
+ "stand": "2026-12-25T09:05:13Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "laender": [
   {
@@ -43,14 +43,14 @@
    "ausspeicherung_gwh": 31.8
   },
   {
-   "code": "FR",
-   "name": "Frankreich",
+   "code": "IT",
+   "name": "Italien",
    "gastag": "2026-12-23",
-   "fuellstand_prozent": 50.7,
-   "gas_twh": 62.8115,
-   "kapazitaet_twh": 123.8779,
-   "einspeicherung_gwh": 207.89,
-   "ausspeicherung_gwh": 666.9
+   "fuellstand_prozent": 70.88,
+   "gas_twh": 144.1847,
+   "kapazitaet_twh": 203.4249,
+   "einspeicherung_gwh": 29.7,
+   "ausspeicherung_gwh": 855.4
   },
   {
    "code": "PL",
@@ -134,6 +134,6 @@
   }
  ],
  "ohne_daten": [
-  "IT"
+  "FR"
  ]
 }
