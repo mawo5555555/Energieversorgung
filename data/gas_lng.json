@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-25T18:05:22Z",
+ "stand": "2026-12-25T19:48:45Z",
  "einheit": "GWh/Tag",
  "tag": "2026-12-24",
  "neuester_tag_in_daten": "2026-12-25",
@@ -67,7 +67,5 @@
   ]
  ],
  "ohne_daten": [],
- "quelle": "ENTSOG Transparency Platform (Einspeisung ins Netz)",
- "fehler": "HTTPError: HTTP Error 503: Service Unavailable",
- "fehler_stand": "2026-12-25T19:05:10Z"
+ "quelle": "ENTSOG Transparency Platform (Einspeisung ins Netz)"
 }
