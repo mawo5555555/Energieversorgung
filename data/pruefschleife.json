@@ -1,19 +1,19 @@
 {
- "stand": "2026-12-25T00:18:07Z",
- "datum": "2026-12-25",
+ "stand": "2026-12-26T00:08:53Z",
+ "datum": "2026-12-26",
  "einheit": "Prozentpunkte Füllstand, Vorhersage minus Ist (plus = zu optimistisch)",
  "alle": {
   "3": {
    "n": 47,
-   "mae": 0.43,
-   "bias": -0.19,
+   "mae": 0.44,
+   "bias": -0.2,
    "unabhaengig": 18,
    "trefferquote": 0.263,
    "treffer_n": 19
   },
   "7": {
    "n": 43,
-   "mae": 1.0,
+   "mae": 1.01,
    "bias": -0.6,
    "unabhaengig": 8,
    "trefferquote": 0.267,
@@ -21,8 +21,8 @@
   },
   "14": {
    "n": 36,
-   "mae": 1.95,
-   "bias": -1.51,
+   "mae": 1.96,
+   "bias": -1.52,
    "unabhaengig": 4,
    "trefferquote": 0.375,
    "treffer_n": 8
@@ -39,24 +39,24 @@
  "seit_modell_11": {
   "3": {
    "n": 19,
-   "mae": 0.58,
-   "bias": -0.43,
+   "mae": 0.6,
+   "bias": -0.45,
    "unabhaengig": 9,
    "trefferquote": 0.263,
    "treffer_n": 19
   },
   "7": {
    "n": 15,
-   "mae": 1.48,
-   "bias": -1.16,
+   "mae": 1.5,
+   "bias": -1.19,
    "unabhaengig": 4,
    "trefferquote": 0.267,
    "treffer_n": 15
   },
   "14": {
    "n": 8,
-   "mae": 3.26,
-   "bias": -3.26,
+   "mae": 3.3,
+   "bias": -3.3,
    "unabhaengig": 2,
    "trefferquote": 0.375,
    "treffer_n": 8
@@ -212,6 +212,14 @@
    "mae3": 0.58,
    "mae7": 1.48,
    "bias7": -1.16,
+   "trefferquote": 0.255,
+   "n": 47
+  },
+  {
+   "datum": "2026-12-26",
+   "mae3": 0.6,
+   "mae7": 1.5,
+   "bias7": -1.19,
    "trefferquote": 0.255,
    "n": 47
   }
