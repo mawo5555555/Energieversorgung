@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T06:05:11Z",
+ "stand": "2026-12-26T08:05:12Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "laender": [
   {
@@ -41,16 +41,6 @@
    "kapazitaet_twh": 100.2789,
    "einspeicherung_gwh": 416.48,
    "ausspeicherung_gwh": 0.0
-  },
-  {
-   "code": "FR",
-   "name": "Frankreich",
-   "gastag": "2026-12-24",
-   "fuellstand_prozent": 50.6,
-   "gas_twh": 62.6763,
-   "kapazitaet_twh": 123.8779,
-   "einspeicherung_gwh": 431.07,
-   "ausspeicherung_gwh": 566.3
   },
   {
    "code": "IT",
@@ -143,5 +133,7 @@
    "ausspeicherung_gwh": 160.1
   }
  ],
- "ohne_daten": []
+ "ohne_daten": [
+  "FR"
+ ]
 }
