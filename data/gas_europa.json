@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T16:05:13Z",
+ "stand": "2026-12-26T17:05:12Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "laender": [
   {
@@ -13,14 +13,14 @@
    "ausspeicherung_gwh": 2453.5
   },
   {
-   "code": "DE",
-   "name": "Deutschland",
+   "code": "NL",
+   "name": "Niederlande",
    "gastag": "2026-12-24",
-   "fuellstand_prozent": 44.67,
-   "gas_twh": 110.5001,
-   "kapazitaet_twh": 247.3563,
-   "einspeicherung_gwh": 987.3,
-   "ausspeicherung_gwh": 66.8
+   "fuellstand_prozent": 45.97,
+   "gas_twh": 66.2193,
+   "kapazitaet_twh": 144.0428,
+   "einspeicherung_gwh": 260.34,
+   "ausspeicherung_gwh": 445.3
   },
   {
    "code": "AT",
@@ -134,6 +134,6 @@
   }
  ],
  "ohne_daten": [
-  "NL"
+  "DE"
  ]
 }

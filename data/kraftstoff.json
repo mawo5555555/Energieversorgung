@@ -1,23 +1,23 @@
 {
- "stand": "2026-12-26T16:05:13Z",
+ "stand": "2026-12-26T17:05:12Z",
  "preise": {
   "diesel": {
    "min": 1.959,
    "median": 2.089,
    "max": 2.769,
-   "anzahl": 312
+   "anzahl": 310
   },
   "e5": {
    "min": 1.729,
-   "median": 1.919,
+   "median": 1.899,
    "max": 2.569,
-   "anzahl": 306
+   "anzahl": 304
   },
   "e10": {
    "min": 1.669,
-   "median": 1.869,
+   "median": 1.839,
    "max": 2.539,
-   "anzahl": 302
+   "anzahl": 300
   }
  },
  "stationen": 332,
@@ -231,6 +231,11 @@
    "diesel": 2.089,
    "e5": 1.919,
    "e10": 1.869
+  },
+  "1798304712": {
+   "diesel": 2.089,
+   "e5": 1.899,
+   "e10": 1.839
   }
  },
  "verlauf_hinweis": "verlauf = Tagesmedian (UTC-Tag) aus allen Läufen des Tages, der laufende Tag wird bei jedem Lauf aktualisiert",
