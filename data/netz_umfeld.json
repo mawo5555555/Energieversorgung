@@ -67,5 +67,5 @@
   }
  },
  "fehler": "RuntimeError: Flüsse: HTTPError: HTTP Error 503: Service Unavailable; Installierte Leistung: HTTPError: HTTP Error 503: Service Unavailable",
- "fehler_stand": "2026-12-26T09:05:12Z"
+ "fehler_stand": "2026-12-26T10:05:21Z"
 }
