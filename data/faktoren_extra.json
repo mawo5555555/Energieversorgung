@@ -1,11 +1,11 @@
 {
- "stand": "2026-12-26T05:47:34Z",
+ "stand": "2026-12-26T06:05:11Z",
  "rhein": {
-  "pegel_cm": 139.0,
+  "pegel_cm": 138.0,
   "zustand": "normal",
   "min_30t": 74.0,
   "max_30t": 237.0,
-  "zeit": "2026-12-26T06:45:00+01:00",
+  "zeit": "2026-12-26T07:00:00+01:00",
   "quelle": "Pegelonline (WSV), Pegel Kaub"
  },
  "industrie": {
