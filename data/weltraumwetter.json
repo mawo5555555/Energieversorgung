@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T11:05:12Z",
+ "stand": "2026-12-26T12:05:12Z",
  "g_stufe_heute": 0,
  "g_vorhersage_3_tage": [
   {
@@ -22,8 +22,8 @@
   }
  ],
  "g_max_3_tage": 0,
- "kp_aktuell": 1.33,
- "kp_aktuell_zeit": "2026-12-26T06:00:00",
+ "kp_aktuell": 1.0,
+ "kp_aktuell_zeit": "2026-12-26T09:00:00",
  "kp_prognose": [
   [
    "2026-12-27T00:00:00",
