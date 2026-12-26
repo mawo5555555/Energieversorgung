@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-26T02:05:11Z",
+ "stand": "2026-12-26T03:05:10Z",
  "einheit": "MW (Stundenmittel)",
  "von": 1798239600,
  "bis": 1798412400,
@@ -198,11 +198,11 @@
   }
  ],
  "kennzahlen": {
-  "min_anteil_wind_pv_prozent": 41.1,
-  "min_anteil_wind_pv_zeit": 1798250400,
+  "min_anteil_wind_pv_prozent": 41.7,
+  "min_anteil_wind_pv_zeit": 1798254000,
   "max_residuallast_mw": 24935,
   "max_residuallast_zeit": 1798272000,
-  "min_wind_pv_mw": 16061
+  "min_wind_pv_mw": 16226
  },
  "hinweis": "Prognose ab jetzt (laufende Stunde) bis Ende des letzten veröffentlichten Tags (morgen erst nach der Day-Ahead-Meldung, meist ab Mittag). Anteil = Wind+PV-Prognose / Verbrauchsprognose; residual_prognose_mw = Verbrauchsprognose minus Wind+PV-Prognose; residual_ist_mw = gemessene Residuallast (SMARD 4359, nachlaufend).",
  "quelle": "Bundesnetzagentur | SMARD.de",
