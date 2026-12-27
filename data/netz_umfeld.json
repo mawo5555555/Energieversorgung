@@ -1,44 +1,44 @@
 {
- "stand": "2026-12-23T22:05:11Z",
+ "stand": "2026-12-27T08:46:40Z",
  "quelle": "Energy-Charts (Fraunhofer ISE), CC BY 4.0",
  "fluesse": {
-  "zeit": 1798056000,
+  "zeit": 1798347600,
   "laender": [
    {
     "name": "Austria",
-    "gw": -1.312
+    "gw": -0.932
    },
    {
     "name": "Belgium",
-    "gw": -0.996
+    "gw": -0.988
    },
    {
     "name": "Czech Republic",
-    "gw": -1.279
+    "gw": -2.135
    },
    {
     "name": "Denmark",
-    "gw": 0.489
+    "gw": -0.167
    },
    {
     "name": "France",
-    "gw": -0.047
+    "gw": 1.168
    },
    {
     "name": "Luxembourg",
-    "gw": -0.342
+    "gw": -0.117
    },
    {
     "name": "Netherlands",
-    "gw": -0.499
+    "gw": 0.297
    },
    {
     "name": "Norway",
-    "gw": -1.206
+    "gw": -1.21
    },
    {
     "name": "Poland",
-    "gw": -2.139
+    "gw": -1.732
    },
    {
     "name": "Sweden",
@@ -46,11 +46,11 @@
    },
    {
     "name": "Switzerland",
-    "gw": -3.832
+    "gw": -2.377
    },
    {
     "name": "sum",
-    "gw": -11.163
+    "gw": -8.193
    }
   ]
  },
@@ -65,7 +65,5 @@
    "Battery storage (power)": 24.211,
    "Battery storage (capacity)": 38.385
   }
- },
- "fehler": "RuntimeError: Flüsse: HTTPError: HTTP Error 503: Service Unavailable; Installierte Leistung: HTTPError: HTTP Error 503: Service Unavailable",
- "fehler_stand": "2026-12-26T18:12:57Z"
+ }
 }

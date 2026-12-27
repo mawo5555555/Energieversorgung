@@ -1,31 +1,31 @@
 {
- "stand": "2026-12-26T00:08:53Z",
- "datum": "2026-12-26",
+ "stand": "2026-12-27T09:00:41Z",
+ "datum": "2026-12-27",
  "einheit": "Prozentpunkte Füllstand, Vorhersage minus Ist (plus = zu optimistisch)",
  "alle": {
   "3": {
-   "n": 47,
+   "n": 48,
    "mae": 0.44,
-   "bias": -0.2,
-   "unabhaengig": 18,
-   "trefferquote": 0.263,
-   "treffer_n": 19
+   "bias": -0.21,
+   "unabhaengig": 19,
+   "trefferquote": 0.25,
+   "treffer_n": 20
   },
   "7": {
-   "n": 43,
-   "mae": 1.01,
-   "bias": -0.6,
+   "n": 44,
+   "mae": 1.03,
+   "bias": -0.63,
    "unabhaengig": 8,
-   "trefferquote": 0.267,
-   "treffer_n": 15
+   "trefferquote": 0.25,
+   "treffer_n": 16
   },
   "14": {
-   "n": 36,
-   "mae": 1.96,
-   "bias": -1.52,
+   "n": 37,
+   "mae": 2.04,
+   "bias": -1.61,
    "unabhaengig": 4,
-   "trefferquote": 0.375,
-   "treffer_n": 8
+   "trefferquote": 0.333,
+   "treffer_n": 9
   },
   "30": {
    "n": 5,
@@ -38,28 +38,28 @@
  },
  "seit_modell_11": {
   "3": {
-   "n": 19,
-   "mae": 0.6,
-   "bias": -0.45,
+   "n": 20,
+   "mae": 0.61,
+   "bias": -0.46,
    "unabhaengig": 9,
-   "trefferquote": 0.263,
-   "treffer_n": 19
+   "trefferquote": 0.25,
+   "treffer_n": 20
   },
   "7": {
-   "n": 15,
-   "mae": 1.5,
-   "bias": -1.19,
+   "n": 16,
+   "mae": 1.52,
+   "bias": -1.23,
    "unabhaengig": 4,
-   "trefferquote": 0.267,
-   "treffer_n": 15
+   "trefferquote": 0.25,
+   "treffer_n": 16
   },
   "14": {
-   "n": 8,
-   "mae": 3.3,
-   "bias": -3.3,
+   "n": 9,
+   "mae": 3.48,
+   "bias": -3.48,
    "unabhaengig": 2,
-   "trefferquote": 0.375,
-   "treffer_n": 8
+   "trefferquote": 0.333,
+   "treffer_n": 9
   },
   "30": {
    "n": 5,
@@ -71,8 +71,8 @@
   }
  },
  "band": {
-  "trefferquote": 0.255,
-  "n": 47,
+  "trefferquote": 0.24,
+  "n": 50,
   "soll": 0.8
  },
  "unabhaengig": 9,
@@ -222,6 +222,14 @@
    "bias7": -1.19,
    "trefferquote": 0.255,
    "n": 47
+  },
+  {
+   "datum": "2026-12-27",
+   "mae3": 0.61,
+   "mae7": 1.52,
+   "bias7": -1.23,
+   "trefferquote": 0.24,
+   "n": 50
   }
  ]
 }

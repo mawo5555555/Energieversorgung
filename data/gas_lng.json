@@ -1,8 +1,8 @@
 {
- "stand": "2026-12-26T18:12:57Z",
+ "stand": "2026-12-27T08:46:40Z",
  "einheit": "GWh/Tag",
  "tag": "2026-12-25",
- "neuester_tag_in_daten": "2026-12-26",
+ "neuester_tag_in_daten": "2026-12-27",
  "terminals": [
   {
    "name": "Wilhelmshaven",
