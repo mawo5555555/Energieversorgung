@@ -2761,7 +2761,7 @@
    "fuellstand": 45.0,
    "mild_feb": 29.7,
    "normal_feb": 28.2,
-   "kalt_feb": 24.1,
+   "kalt_feb": 24.0,
    "normal_ende": 13.4,
    "normal_unter30": "2027-01-28",
    "normal_unter20": "2027-02-19",
@@ -2799,7 +2799,7 @@
      41.7
     ]
    ],
-   "stand": "2026-12-27T15:05:11Z",
+   "stand": "2026-12-27T16:05:13Z",
    "version": 11,
    "h": {
     "3": {
