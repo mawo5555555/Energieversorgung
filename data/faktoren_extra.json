@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T16:05:13Z",
+ "stand": "2026-12-27T16:10:51Z",
  "rhein": {
   "pegel_cm": 150.0,
   "zustand": "normal",
@@ -82,7 +82,7 @@
   },
   {
    "land": "Österreich",
-   "temp_naechste_7": 5.3,
+   "temp_naechste_7": 5.4,
    "temp_letzte_7": 7.7
   },
   {
