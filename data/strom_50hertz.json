@@ -1,15 +1,15 @@
 {
- "stand": "2026-12-27T08:46:40Z",
- "daten_stand_ms": 1798353000000,
+ "stand": "2026-12-27T09:05:10Z",
+ "daten_stand_ms": 1798354800000,
  "einheit": "MW",
  "aktuell_mw": {
-  "last": 7807,
-  "wind_onshore": 12036,
+  "last": 8204,
+  "wind_onshore": 11694,
   "pv": 0,
-  "braunkohle": 1315,
-  "erdgas": 1124
+  "braunkohle": 1316,
+  "erdgas": 1164
  },
- "anteil_wind_pv_an_last_prozent": 154.2,
+ "anteil_wind_pv_an_last_prozent": 142.5,
  "verlauf_spalten": [
   "ts",
   "last",
@@ -214,10 +214,10 @@
   [
    1798354800,
    8204,
-   null,
-   null,
-   null,
-   null
+   11694,
+   0,
+   1316,
+   1164
   ],
   [
    1798358400,
