@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-27T20:05:10Z",
+ "stand": "2026-12-27T20:39:09Z",
  "daten_stand_ms": 1798392600000,
  "erzeugung_mw": {
   "Braunkohle": 2819,
@@ -12,7 +12,7 @@
   "Sonstige Erneuerbare": 92,
   "Pumpspeicher": 4260
  },
- "verbrauch_mw": 52025,
+ "verbrauch_mw": 52040,
  "preis_eur_mwh": 31.71,
  "preis_aktuell": {
   "eur_mwh": 31.71,
