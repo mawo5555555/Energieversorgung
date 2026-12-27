@@ -1,34 +1,30 @@
 {
- "stand": "2026-12-27T09:05:10Z",
+ "stand": "2026-12-27T11:05:10Z",
  "einheit": "GWh/Tag",
- "tag": "2026-12-25",
+ "tag": "2026-12-26",
  "neuester_tag_in_daten": "2026-12-27",
  "terminals": [
   {
    "name": "Wilhelmshaven",
-   "einspeisung": 243.5,
+   "einspeisung": 245.3,
    "ausfuhr": null,
-   "netto": 243.5
+   "netto": 245.3
   },
   {
    "name": "Brunsbüttel",
-   "einspeisung": 92.1,
+   "einspeisung": 93.7,
    "ausfuhr": null,
-   "netto": 92.1
+   "netto": 93.7
   },
   {
    "name": "Stade",
-   "einspeisung": 135.9,
+   "einspeisung": 136.1,
    "ausfuhr": null,
-   "netto": 135.9
+   "netto": 136.1
   }
  ],
- "summe": 471.5,
+ "summe": 475.1,
  "verlauf": [
-  [
-   "2026-12-16",
-   469.5
-  ],
   [
    "2026-12-17",
    442.1
@@ -64,10 +60,12 @@
   [
    "2026-12-25",
    471.5
+  ],
+  [
+   "2026-12-26",
+   475.1
   ]
  ],
  "ohne_daten": [],
- "quelle": "ENTSOG Transparency Platform (Einspeisung ins Netz)",
- "fehler": "HTTPError: HTTP Error 503: Service Unavailable",
- "fehler_stand": "2026-12-27T10:05:10Z"
+ "quelle": "ENTSOG Transparency Platform (Einspeisung ins Netz)"
 }
