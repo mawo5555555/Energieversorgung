@@ -1,8 +1,8 @@
 {
- "stand": "2026-12-27T22:05:14Z",
- "hz": 50.019,
- "hz_zeit": "2026-12-27T22:05:14Z",
- "hz_zeit_ts": 1798409114,
+ "stand": "2026-12-27T23:05:12Z",
+ "hz": 49.971,
+ "hz_zeit": "2026-12-27T23:05:12Z",
+ "hz_zeit_ts": 1798412712,
  "hinweis_alter": "Einzelwert zum Abrufzeitpunkt (hz_zeit); nach 15 min nicht mehr als aktuell bewerten.",
  "quelle": "netzfrequenz.info (inoffiziell)",
  "verlauf": [
@@ -73,6 +73,10 @@
   [
    1798409114,
    50.019
+  ],
+  [
+   1798412712,
+   49.971
   ]
  ]
 }
