@@ -1,146 +1,146 @@
 {
- "stand": "2026-12-28T18:05:12Z",
+ "stand": "2026-12-28T18:58:12Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "laender": [
   {
    "code": "EU",
    "name": "Europäische Union",
-   "gastag": "2026-12-26",
-   "fuellstand_prozent": 54.82,
-   "gas_twh": 620.7457,
+   "gastag": "2026-12-27",
+   "fuellstand_prozent": 54.78,
+   "gas_twh": 620.2552,
    "kapazitaet_twh": 1132.3616,
-   "einspeicherung_gwh": 2500.32,
-   "ausspeicherung_gwh": 2060.8
+   "einspeicherung_gwh": 1974.74,
+   "ausspeicherung_gwh": 2432.0
   },
   {
    "code": "DE",
    "name": "Deutschland",
-   "gastag": "2026-12-26",
-   "fuellstand_prozent": 45.42,
-   "gas_twh": 112.3406,
+   "gastag": "2026-12-27",
+   "fuellstand_prozent": 45.71,
+   "gas_twh": 113.0697,
    "kapazitaet_twh": 247.3563,
-   "einspeicherung_gwh": 1024.24,
-   "ausspeicherung_gwh": 24.7
+   "einspeicherung_gwh": 758.86,
+   "ausspeicherung_gwh": 50.0
   },
   {
    "code": "NL",
    "name": "Niederlande",
-   "gastag": "2026-12-26",
-   "fuellstand_prozent": 45.69,
-   "gas_twh": 65.8166,
+   "gastag": "2026-12-27",
+   "fuellstand_prozent": 45.46,
+   "gas_twh": 65.4797,
    "kapazitaet_twh": 144.0428,
-   "einspeicherung_gwh": 208.59,
-   "ausspeicherung_gwh": 459.1
+   "einspeicherung_gwh": 122.25,
+   "ausspeicherung_gwh": 463.7
   },
   {
    "code": "AT",
    "name": "Österreich",
-   "gastag": "2026-12-26",
-   "fuellstand_prozent": 52.97,
-   "gas_twh": 53.1188,
+   "gastag": "2026-12-27",
+   "fuellstand_prozent": 53.38,
+   "gas_twh": 53.5333,
    "kapazitaet_twh": 100.2789,
-   "einspeicherung_gwh": 480.21,
-   "ausspeicherung_gwh": 1.4
+   "einspeicherung_gwh": 414.46,
+   "ausspeicherung_gwh": 0.0
   },
   {
    "code": "FR",
    "name": "Frankreich",
-   "gastag": "2026-12-26",
-   "fuellstand_prozent": 50.51,
-   "gas_twh": 62.5749,
+   "gastag": "2026-12-27",
+   "fuellstand_prozent": 50.44,
+   "gas_twh": 62.4827,
    "kapazitaet_twh": 123.8779,
-   "einspeicherung_gwh": 425.57,
-   "ausspeicherung_gwh": 542.9
+   "einspeicherung_gwh": 430.27,
+   "ausspeicherung_gwh": 522.5
   },
   {
    "code": "IT",
    "name": "Italien",
-   "gastag": "2026-12-26",
-   "fuellstand_prozent": 70.21,
-   "gas_twh": 142.8244,
+   "gastag": "2026-12-27",
+   "fuellstand_prozent": 69.8,
+   "gas_twh": 141.9928,
    "kapazitaet_twh": 203.4249,
-   "einspeicherung_gwh": 134.15,
-   "ausspeicherung_gwh": 492.2
+   "einspeicherung_gwh": 41.12,
+   "ausspeicherung_gwh": 815.3
   },
   {
    "code": "PL",
    "name": "Polen",
-   "gastag": "2026-12-26",
-   "fuellstand_prozent": 81.17,
-   "gas_twh": 29.9099,
+   "gastag": "2026-12-27",
+   "fuellstand_prozent": 81.21,
+   "gas_twh": 29.9268,
    "kapazitaet_twh": 36.8491,
-   "einspeicherung_gwh": 33.23,
-   "ausspeicherung_gwh": 20.2
+   "einspeicherung_gwh": 50.04,
+   "ausspeicherung_gwh": 33.1
   },
   {
    "code": "CZ",
    "name": "Tschechien",
-   "gastag": "2026-12-26",
-   "fuellstand_prozent": 50.51,
-   "gas_twh": 22.8841,
+   "gastag": "2026-12-27",
+   "fuellstand_prozent": 50.32,
+   "gas_twh": 22.7964,
    "kapazitaet_twh": 45.3059,
-   "einspeicherung_gwh": 41.12,
-   "ausspeicherung_gwh": 126.2
+   "einspeicherung_gwh": 41.3,
+   "ausspeicherung_gwh": 128.3
   },
   {
    "code": "HU",
    "name": "Ungarn",
-   "gastag": "2026-12-26",
+   "gastag": "2026-12-27",
    "fuellstand_prozent": 60.45,
-   "gas_twh": 41.1504,
+   "gas_twh": 41.1492,
    "kapazitaet_twh": 68.0767,
    "einspeicherung_gwh": 21.95,
-   "ausspeicherung_gwh": 23.0
+   "ausspeicherung_gwh": 23.1
   },
   {
    "code": "ES",
    "name": "Spanien",
-   "gastag": "2026-12-26",
-   "fuellstand_prozent": 68.09,
-   "gas_twh": 24.3974,
+   "gastag": "2026-12-27",
+   "fuellstand_prozent": 67.89,
+   "gas_twh": 24.3268,
    "kapazitaet_twh": 35.8318,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 89.5
+   "ausspeicherung_gwh": 70.6
   },
   {
    "code": "BE",
    "name": "Belgien",
-   "gastag": "2026-12-26",
-   "fuellstand_prozent": 61.76,
-   "gas_twh": 4.6999,
+   "gastag": "2026-12-27",
+   "fuellstand_prozent": 62.34,
+   "gas_twh": 4.7439,
    "kapazitaet_twh": 7.61,
-   "einspeicherung_gwh": 63.14,
+   "einspeicherung_gwh": 44.04,
    "ausspeicherung_gwh": 0.0
   },
   {
    "code": "DK",
    "name": "Dänemark",
-   "gastag": "2026-12-26",
-   "fuellstand_prozent": 73.91,
-   "gas_twh": 6.0536,
+   "gastag": "2026-12-27",
+   "fuellstand_prozent": 73.81,
+   "gas_twh": 6.0454,
    "kapazitaet_twh": 8.19,
-   "einspeicherung_gwh": 21.21,
-   "ausspeicherung_gwh": 2.6
+   "einspeicherung_gwh": 4.99,
+   "ausspeicherung_gwh": 13.2
   },
   {
    "code": "SK",
    "name": "Slowakei",
-   "gastag": "2026-12-26",
-   "fuellstand_prozent": 33.33,
-   "gas_twh": 12.6009,
+   "gastag": "2026-12-27",
+   "fuellstand_prozent": 33.19,
+   "gas_twh": 12.546,
    "kapazitaet_twh": 37.803,
-   "einspeicherung_gwh": 21.75,
-   "ausspeicherung_gwh": 75.2
+   "einspeicherung_gwh": 21.37,
+   "ausspeicherung_gwh": 76.3
   },
   {
    "code": "RO",
    "name": "Rumänien",
-   "gastag": "2026-12-26",
-   "fuellstand_prozent": 64.2,
-   "gas_twh": 21.7399,
+   "gastag": "2026-12-27",
+   "fuellstand_prozent": 63.66,
+   "gas_twh": 21.558,
    "kapazitaet_twh": 33.8636,
    "einspeicherung_gwh": 0.0,
-   "ausspeicherung_gwh": 141.2
+   "ausspeicherung_gwh": 181.9
   }
  ],
  "ohne_daten": []
