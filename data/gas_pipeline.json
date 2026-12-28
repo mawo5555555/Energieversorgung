@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-28T13:05:13Z",
+ "stand": "2026-12-28T14:05:11Z",
  "einheit": "GWh/Tag",
  "tag": "2026-12-27",
  "neuester_tag_in_daten": "2026-12-28",
@@ -48,9 +48,9 @@
   },
   {
    "name": "Frankreich",
-   "einspeisung": null,
-   "ausfuhr": null,
-   "netto": null
+   "einspeisung": 0.0,
+   "ausfuhr": 0.0,
+   "netto": 0.0
   }
  ],
  "summe_einspeisung": 2688.0,
