@@ -2112,7 +2112,7 @@
    "laenge_tage": 95
   },
   "einspeicherleistung_gemeldet_gwh": 4294,
-  "importe_gwh": 2359
+  "importe_gwh": 3122
  },
  "analog": {
   "anzahl": 8,
@@ -3410,7 +3410,7 @@
   "spitzentag": {
    "leistung_hoch_gwh": 3018,
    "leistung_tief_gwh": 1845,
-   "zufuhr_netto_gwh": 2411,
+   "zufuhr_netto_gwh": 3204,
    "max_entnahme": {
     "tag": "2018-02-27",
     "gwh": 3809
@@ -3419,37 +3419,37 @@
     {
      "verbrauch_gwh": 3500,
      "beschreibung": "etwa heutiger Wochenverbrauch (Bundesnetzagentur, Woche 46)",
-     "bedarf_speicher_gwh": 1089,
-     "reserve_hoch_gwh": 1928,
-     "reserve_tief_gwh": 756
+     "bedarf_speicher_gwh": 296,
+     "reserve_hoch_gwh": 2722,
+     "reserve_tief_gwh": 1549
     },
     {
      "verbrauch_gwh": 4100,
      "beschreibung": "Februar 2025 im Monatsmittel (DVGW)",
-     "bedarf_speicher_gwh": 1689,
-     "reserve_hoch_gwh": 1328,
-     "reserve_tief_gwh": 156
+     "bedarf_speicher_gwh": 896,
+     "reserve_hoch_gwh": 2122,
+     "reserve_tief_gwh": 949
     },
     {
      "verbrauch_gwh": 4700,
      "beschreibung": "Januar im Monatsmittel bei Normaltemperatur (INES-Szenario)",
-     "bedarf_speicher_gwh": 2289,
-     "reserve_hoch_gwh": 728,
-     "reserve_tief_gwh": -444
+     "bedarf_speicher_gwh": 1496,
+     "reserve_hoch_gwh": 1522,
+     "reserve_tief_gwh": 349
     },
     {
      "verbrauch_gwh": 5200,
      "beschreibung": "Tagesspitze bei strengem Frost (eigene Annahme, +10 % auf INES)",
-     "bedarf_speicher_gwh": 2789,
-     "reserve_hoch_gwh": 228,
-     "reserve_tief_gwh": -944
+     "bedarf_speicher_gwh": 1996,
+     "reserve_hoch_gwh": 1022,
+     "reserve_tief_gwh": -151
     },
     {
      "verbrauch_gwh": 5712,
      "beschreibung": "höchstes Wochenmittel 2018 bis 2021 (Bundesnetzagentur)",
-     "bedarf_speicher_gwh": 3301,
-     "reserve_hoch_gwh": -284,
-     "reserve_tief_gwh": -1456
+     "bedarf_speicher_gwh": 2508,
+     "reserve_hoch_gwh": 510,
+     "reserve_tief_gwh": -663
     }
    ],
    "kaelteste_tage": [
@@ -3631,122 +3631,122 @@
   },
   {
    "fall": "Importe 10 % niedriger",
-   "gwh_tag": 236,
+   "gwh_tag": 312,
    "normal": {
-    "fuellstand_ziel_tag": 25.1,
-    "fuellstand_ende": 4.6,
+    "fuellstand_ziel_tag": 24.0,
+    "fuellstand_ende": 2.2,
     "erreicht": {
-     "30": "2027-01-25",
-     "20": "2027-02-10",
-     "10": "2027-03-05"
+     "30": "2027-01-23",
+     "20": "2027-02-08",
+     "10": "2027-03-01"
     },
-    "fehl_twh": 0.0,
-    "fehl_tage": 0,
-    "fehl_erster": null,
-    "fehl_spitze_gwh": 0
+    "fehl_twh": 1.21,
+    "fehl_tage": 9,
+    "fehl_erster": "2027-03-17",
+    "fehl_spitze_gwh": 182
    },
    "kalt": {
-    "fuellstand_ziel_tag": 21.2,
-    "fuellstand_ende": 0.5,
+    "fuellstand_ziel_tag": 20.1,
+    "fuellstand_ende": 0.3,
     "erreicht": {
-     "30": "2027-01-22",
-     "20": "2027-02-03",
-     "10": "2027-02-16"
+     "30": "2027-01-21",
+     "20": "2027-02-02",
+     "10": "2027-02-15"
     },
-    "fehl_twh": 25.38,
-    "fehl_tage": 41,
-    "fehl_erster": "2027-02-08",
-    "fehl_spitze_gwh": 1022
+    "fehl_twh": 32.31,
+    "fehl_tage": 47,
+    "fehl_erster": "2027-02-05",
+    "fehl_spitze_gwh": 1191
    }
   },
   {
    "fall": "Importe 20 % niedriger",
-   "gwh_tag": 472,
+   "gwh_tag": 624,
    "normal": {
-    "fuellstand_ziel_tag": 21.6,
-    "fuellstand_ende": 0.8,
-    "erreicht": {
-     "30": "2027-01-21",
-     "20": "2027-02-04",
-     "10": "2027-02-19"
-    },
-    "fehl_twh": 12.91,
-    "fehl_tage": 30,
-    "fehl_erster": "2027-02-26",
-    "fehl_spitze_gwh": 730
-   },
-   "kalt": {
-    "fuellstand_ziel_tag": 18.1,
-    "fuellstand_ende": 0.2,
+    "fuellstand_ziel_tag": 19.3,
+    "fuellstand_ende": 0.4,
     "erreicht": {
      "30": "2027-01-20",
-     "20": "2027-01-30",
-     "10": "2027-02-12"
+     "20": "2027-02-01",
+     "10": "2027-02-14"
     },
-    "fehl_twh": 47.24,
-    "fehl_tage": 67,
+    "fehl_twh": 26.51,
+    "fehl_tage": 44,
+    "fehl_erster": "2027-02-08",
+    "fehl_spitze_gwh": 1061
+   },
+   "kalt": {
+    "fuellstand_ziel_tag": 16.7,
+    "fuellstand_ende": 0.2,
+    "erreicht": {
+     "30": "2027-01-18",
+     "20": "2027-01-28",
+     "10": "2027-02-10"
+    },
+    "fehl_twh": 61.67,
+    "fehl_tage": 69,
     "fehl_erster": "2027-01-18",
-    "fehl_spitze_gwh": 1471
+    "fehl_spitze_gwh": 1683
    }
   },
   {
    "fall": "LNG fällt ganz aus",
-   "gwh_tag": 506,
+   "gwh_tag": 648,
    "normal": {
-    "fuellstand_ziel_tag": 21.1,
-    "fuellstand_ende": 0.7,
-    "erreicht": {
-     "30": "2027-01-21",
-     "20": "2027-02-03",
-     "10": "2027-02-18"
-    },
-    "fehl_twh": 15.9,
-    "fehl_tage": 32,
-    "fehl_erster": "2027-02-25",
-    "fehl_spitze_gwh": 799
-   },
-   "kalt": {
-    "fuellstand_ziel_tag": 17.8,
-    "fuellstand_ende": 0.2,
+    "fuellstand_ziel_tag": 19.0,
+    "fuellstand_ende": 0.4,
     "erreicht": {
      "30": "2027-01-19",
-     "20": "2027-01-30",
-     "10": "2027-02-11"
+     "20": "2027-01-31",
+     "10": "2027-02-13"
     },
-    "fehl_twh": 50.48,
-    "fehl_tage": 67,
+    "fehl_twh": 28.66,
+    "fehl_tage": 46,
+    "fehl_erster": "2027-02-08",
+    "fehl_spitze_gwh": 1111
+   },
+   "kalt": {
+    "fuellstand_ziel_tag": 16.5,
+    "fuellstand_ende": 0.2,
+    "erreicht": {
+     "30": "2027-01-18",
+     "20": "2027-01-28",
+     "10": "2027-02-10"
+    },
+    "fehl_twh": 63.9,
+    "fehl_tage": 69,
     "fehl_erster": "2027-01-18",
-    "fehl_spitze_gwh": 1517
+    "fehl_spitze_gwh": 1715
    }
   },
   {
    "fall": "Norwegen fällt ganz aus",
-   "gwh_tag": 1023,
+   "gwh_tag": 1445,
    "normal": {
-    "fuellstand_ziel_tag": 14.8,
-    "fuellstand_ende": 0.2,
+    "fuellstand_ziel_tag": 12.4,
+    "fuellstand_ende": 0.1,
     "erreicht": {
-     "30": "2027-01-16",
-     "20": "2027-01-26",
-     "10": "2027-02-08"
+     "30": "2027-01-13",
+     "20": "2027-01-24",
+     "10": "2027-02-05"
     },
-    "fehl_twh": 63.78,
-    "fehl_tage": 69,
-    "fehl_erster": "2027-01-18",
-    "fehl_spitze_gwh": 1703
+    "fehl_twh": 103.78,
+    "fehl_tage": 82,
+    "fehl_erster": "2027-01-04",
+    "fehl_spitze_gwh": 2200
    },
    "kalt": {
-    "fuellstand_ziel_tag": 14.2,
-    "fuellstand_ende": 0.2,
+    "fuellstand_ziel_tag": 12.4,
+    "fuellstand_ende": 0.1,
     "erreicht": {
-     "30": "2027-01-16",
-     "20": "2027-01-26",
-     "10": "2027-02-07"
+     "30": "2027-01-13",
+     "20": "2027-01-24",
+     "10": "2027-02-05"
     },
-    "fehl_twh": 99.42,
-    "fehl_tage": 80,
-    "fehl_erster": "2027-01-11",
-    "fehl_spitze_gwh": 2172
+    "fehl_twh": 139.45,
+    "fehl_tage": 82,
+    "fehl_erster": "2027-01-04",
+    "fehl_spitze_gwh": 2647
    }
   }
  ],
@@ -3949,9 +3949,9 @@
   }
  },
  "importe_ref": {
-  "pipeline_netto": 1853.0,
-  "lng": 506.0,
-  "norwegen": 1023.0,
+  "pipeline_netto": 2474.0,
+  "lng": 648.0,
+  "norwegen": 1445.0,
   "quelle": "Bundesnetzagentur",
   "verbrauch_winter_gwh": 3553
  },
@@ -3961,7 +3961,7 @@
   "verbrauch_tag_twh": 2.48,
   "tage": 45
  },
- "stand": "2026-12-28T08:06:42Z",
+ "stand": "2026-12-28T09:05:10Z",
  "modell_version": 11,
  "rueckrechnung_lowo": {
   "netto": {
@@ -4162,7 +4162,7 @@
  "winter_gesamt": 17,
  "winter_hinweis": "Importe werden als gleichbleibend angenommen; der Markt reagiert in Wirklichkeit.",
  "kaelte_wahrscheinlichkeit": {
-  "stand": "2026-12-28T08:06:42Z",
+  "stand": "2026-12-28T09:05:10Z",
   "wochen": [
    {
     "von": "2026-12-28",
