@@ -4114,7 +4114,7 @@
  "winter_gesamt": 17,
  "winter_hinweis": "Importe werden als gleichbleibend angenommen; der Markt reagiert in Wirklichkeit.",
  "kaelte_wahrscheinlichkeit": {
-  "stand": "2026-12-29T01:05:12Z",
+  "stand": "2026-12-29T02:23:22Z",
   "wochen": [
    {
     "von": "2026-12-29",
@@ -4123,10 +4123,10 @@
     "normal_c": 4.3,
     "schwelle_kalt_c": 1.7,
     "median_prognose_c": 3.8,
-    "p10_c": 3.1,
-    "p90_c": 4.4,
+    "p10_c": 3.3,
+    "p90_c": 4.6,
     "p_kalt": 0.0,
-    "p_unter_normal": 0.82
+    "p_unter_normal": 0.8
    },
    {
     "von": "2027-01-05",
