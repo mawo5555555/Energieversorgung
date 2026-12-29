@@ -109,15 +109,15 @@
    "szenarien": {
     "mild": {
      "konstant": {
-      "fuellstand_ziel_tag": 61.0,
-      "fuellstand_ende": 61.0,
+      "fuellstand_ziel_tag": 60.9,
+      "fuellstand_ende": 60.9,
       "erreicht": {},
       "erster_engpass": null,
       "engpass_tage": 0
      },
      "faellt": {
-      "fuellstand_ziel_tag": 61.0,
-      "fuellstand_ende": 61.0,
+      "fuellstand_ziel_tag": 60.9,
+      "fuellstand_ende": 60.9,
       "erreicht": {},
       "erster_engpass": null,
       "engpass_tage": 0
@@ -125,15 +125,15 @@
     },
     "normal": {
      "konstant": {
-      "fuellstand_ziel_tag": 61.0,
-      "fuellstand_ende": 61.0,
+      "fuellstand_ziel_tag": 60.9,
+      "fuellstand_ende": 60.9,
       "erreicht": {},
       "erster_engpass": null,
       "engpass_tage": 0
      },
      "faellt": {
-      "fuellstand_ziel_tag": 61.0,
-      "fuellstand_ende": 61.0,
+      "fuellstand_ziel_tag": 60.9,
+      "fuellstand_ende": 60.9,
       "erreicht": {},
       "erster_engpass": null,
       "engpass_tage": 0
@@ -141,15 +141,15 @@
     },
     "kalt": {
      "konstant": {
-      "fuellstand_ziel_tag": 59.2,
-      "fuellstand_ende": 58.2,
+      "fuellstand_ziel_tag": 58.9,
+      "fuellstand_ende": 57.8,
       "erreicht": {},
       "erster_engpass": null,
       "engpass_tage": 0
      },
      "faellt": {
-      "fuellstand_ziel_tag": 59.2,
-      "fuellstand_ende": 58.2,
+      "fuellstand_ziel_tag": 58.9,
+      "fuellstand_ende": 57.8,
       "erreicht": {},
       "erster_engpass": null,
       "engpass_tage": 0
@@ -854,7 +854,7 @@
      ],
      [
       "2027-02-10",
-      42.6
+      42.5
      ],
      [
       "2027-02-12",
@@ -1049,7 +1049,7 @@
      ],
      [
       "2027-02-10",
-      42.6
+      42.5
      ],
      [
       "2027-02-12",
@@ -1218,7 +1218,7 @@
      ],
      [
       "2027-01-27",
-      42.8
+      42.7
      ],
      [
       "2027-01-29",
@@ -1266,11 +1266,11 @@
      ],
      [
       "2027-02-20",
-      33.6
+      33.5
      ],
      [
       "2027-02-22",
-      33.1
+      33.0
      ],
      [
       "2027-02-24",
@@ -1282,7 +1282,7 @@
      ],
      [
       "2027-02-28",
-      31.1
+      31.0
      ],
      [
       "2027-03-02",
@@ -1294,15 +1294,15 @@
      ],
      [
       "2027-03-06",
-      29.0
+      28.9
      ],
      [
       "2027-03-08",
-      28.4
+      28.3
      ],
      [
       "2027-03-10",
-      28.0
+      27.9
      ],
      [
       "2027-03-12",
@@ -1342,13 +1342,13 @@
      ],
      [
       "2027-03-30",
-      25.0
+      24.9
      ]
     ],
     "fuellstand_ziel_tag": 40.9,
     "fuellstand_ende": 24.9,
     "erreicht": {
-     "30": "2027-03-04"
+     "30": "2027-03-03"
     }
    },
    "faellt": {
@@ -1415,7 +1415,7 @@
      ],
      [
       "2027-01-27",
-      42.8
+      42.7
      ],
      [
       "2027-01-29",
@@ -1463,11 +1463,11 @@
      ],
      [
       "2027-02-20",
-      33.6
+      33.5
      ],
      [
       "2027-02-22",
-      33.1
+      33.0
      ],
      [
       "2027-02-24",
@@ -1479,7 +1479,7 @@
      ],
      [
       "2027-02-28",
-      31.1
+      31.0
      ],
      [
       "2027-03-02",
@@ -1499,7 +1499,7 @@
      ],
      [
       "2027-03-10",
-      28.0
+      27.9
      ],
      [
       "2027-03-12",
@@ -1539,20 +1539,20 @@
      ],
      [
       "2027-03-30",
-      25.0
+      24.9
      ]
     ],
     "fuellstand_ziel_tag": 40.9,
     "fuellstand_ende": 24.9,
     "erreicht": {
-     "30": "2027-03-04"
+     "30": "2027-03-03"
     }
    }
   }
  },
  "gesamt_kapazitaet_twh": 42.35,
  "gesamt_gas_twh": 22.79,
- "stand": "2026-12-29T00:05:10Z",
+ "stand": "2026-12-29T01:05:12Z",
  "quelle": "GIE AGSI+ (je Anlage seit 2018), Open-Meteo, eigene Berechnung",
  "ziel": {
   "prozent": 30,
