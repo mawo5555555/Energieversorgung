@@ -1,22 +1,22 @@
 {
- "stand": "2026-12-30T11:16:13Z",
+ "stand": "2026-12-30T12:05:11Z",
  "preise": {
   "diesel": {
-   "min": 1.999,
-   "median": 2.159,
-   "max": 2.829,
+   "min": 2.029,
+   "median": 2.139,
+   "max": 2.759,
    "anzahl": 331
   },
   "e5": {
-   "min": 1.819,
-   "median": 2.019,
-   "max": 2.629,
+   "min": 1.799,
+   "median": 1.979,
+   "max": 2.569,
    "anzahl": 324
   },
   "e10": {
-   "min": 1.759,
-   "median": 1.959,
-   "max": 2.569,
+   "min": 1.739,
+   "median": 1.919,
+   "max": 2.539,
    "anzahl": 319
   }
  },
@@ -129,9 +129,9 @@
   [
    1798588800,
    {
-    "diesel": 2.149,
-    "e5": 1.989,
-    "e10": 1.929
+    "diesel": 2.144,
+    "e5": 1.984,
+    "e10": 1.924
    }
   ]
  ],
@@ -151,6 +151,11 @@
    "diesel": 2.159,
    "e5": 2.019,
    "e10": 1.959
+  },
+  "1798632311": {
+   "diesel": 2.139,
+   "e5": 1.979,
+   "e10": 1.919
   }
  },
  "verlauf_hinweis": "verlauf = Tagesmedian (UTC-Tag) aus allen Läufen des Tages, der laufende Tag wird bei jedem Lauf aktualisiert",
