@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-30T10:05:12Z",
+ "stand": "2026-12-30T16:10:47Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "anlagen": [
   {
@@ -231,6 +231,16 @@
    "kapazitaet_twh": 2.0978,
    "einspeicherung_gwh": 17.91,
    "ausspeicherung_gwh": 0.5
+  },
+  {
+   "name": "Nüttermoor H-5",
+   "firma": "EWE Gasspeicher GmbH",
+   "gastag": "2026-12-28",
+   "fuellstand_prozent": 24.37,
+   "gas_twh": 0.4949,
+   "kapazitaet_twh": 2.0308,
+   "einspeicherung_gwh": 4.32,
+   "ausspeicherung_gwh": 0.0
   },
   {
    "name": "Epe (MET Epe Speicher)",
