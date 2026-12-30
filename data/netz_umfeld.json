@@ -66,5 +66,7 @@
    "Battery storage (capacity)": 38.385
   }
  },
- "hinweis": "Flüsse: HTTPError: HTTP Error 504: Gateway Time-out"
+ "hinweis": "Flüsse: HTTPError: HTTP Error 504: Gateway Time-out",
+ "fehler": "RuntimeError: Flüsse: HTTPError: HTTP Error 504: Gateway Time-out; Installierte Leistung: HTTPError: HTTP Error 504: Gateway Time-out",
+ "fehler_stand": "2026-12-30T23:05:25Z"
 }
