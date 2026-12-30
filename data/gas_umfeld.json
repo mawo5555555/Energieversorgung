@@ -1,20 +1,20 @@
 {
- "stand": "2026-12-30T18:05:11Z",
+ "stand": "2026-12-30T19:05:11Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "ohne_daten": [],
  "anlagen": [
   {
    "name": "Rüdersdorf H (EWE)",
    "region": "Brandenburg",
-   "gastag": "2026-12-28",
-   "fuellstand_prozent": 56.97,
-   "gas_twh": 0.5691,
+   "gastag": "2026-12-29",
+   "fuellstand_prozent": 56.58,
+   "gas_twh": 0.5652,
    "kapazitaet_twh": 0.999,
-   "ausspeicherung_gwh": 23.7,
+   "ausspeicherung_gwh": 3.9,
    "einspeicherung_gwh": 0.0,
    "ausspeicherleistung_gwh": 32.76,
    "einspeicherleistung_gwh": 10.66,
-   "ausspeicherung_7t_gwh": 10.1,
+   "ausspeicherung_7t_gwh": 8.7,
    "einspeicherung_7t_gwh": 0.0,
    "leistung_verlauf": [
     [
@@ -111,21 +111,26 @@
      "2026-12-28",
      32.76,
      56.97
+    ],
+    [
+     "2026-12-29",
+     32.76,
+     56.58
     ]
    ]
   },
   {
    "name": "Kraak",
    "region": "Mecklenburg-Vorpommern",
-   "gastag": "2026-12-28",
-   "fuellstand_prozent": 60.86,
-   "gas_twh": 1.3815,
+   "gastag": "2026-12-29",
+   "fuellstand_prozent": 60.06,
+   "gas_twh": 1.3634,
    "kapazitaet_twh": 2.27,
-   "ausspeicherung_gwh": 12.4,
+   "ausspeicherung_gwh": 18.1,
    "einspeicherung_gwh": 0.0,
    "ausspeicherleistung_gwh": 80.64,
    "einspeicherleistung_gwh": 48.38,
-   "ausspeicherung_7t_gwh": 11.1,
+   "ausspeicherung_7t_gwh": 11.5,
    "einspeicherung_7t_gwh": 0.0,
    "leistung_verlauf": [
     [
@@ -222,22 +227,27 @@
      "2026-12-28",
      80.64,
      60.86
+    ],
+    [
+     "2026-12-29",
+     80.64,
+     60.06
     ]
    ]
   },
   {
    "name": "Peckensen",
    "region": "Sachsen-Anhalt",
-   "gastag": "2026-12-28",
-   "fuellstand_prozent": 85.38,
-   "gas_twh": 3.3135,
+   "gastag": "2026-12-29",
+   "fuellstand_prozent": 86.03,
+   "gas_twh": 3.3389,
    "kapazitaet_twh": 3.881,
    "ausspeicherung_gwh": 0.0,
-   "einspeicherung_gwh": 44.44,
+   "einspeicherung_gwh": 25.41,
    "ausspeicherleistung_gwh": 244.32,
    "einspeicherleistung_gwh": 86.04,
-   "ausspeicherung_7t_gwh": 0.6,
-   "einspeicherung_7t_gwh": 31.7,
+   "ausspeicherung_7t_gwh": 0.0,
+   "einspeicherung_7t_gwh": 35.4,
    "leistung_verlauf": [
     [
      "2026-12-10",
@@ -333,21 +343,26 @@
      "2026-12-28",
      244.32,
      85.38
+    ],
+    [
+     "2026-12-29",
+     244.32,
+     86.03
     ]
    ]
   },
   {
    "name": "Staßfurt",
    "region": "Sachsen-Anhalt",
-   "gastag": "2026-12-28",
-   "fuellstand_prozent": 67.21,
-   "gas_twh": 4.2971,
+   "gastag": "2026-12-29",
+   "fuellstand_prozent": 67.07,
+   "gas_twh": 4.2879,
    "kapazitaet_twh": 6.3936,
-   "ausspeicherung_gwh": 12.1,
+   "ausspeicherung_gwh": 9.2,
    "einspeicherung_gwh": 0.0,
    "ausspeicherleistung_gwh": 179.74,
    "einspeicherleistung_gwh": 85.72,
-   "ausspeicherung_7t_gwh": 13.2,
+   "ausspeicherung_7t_gwh": 8.8,
    "einspeicherung_7t_gwh": 4.9,
    "leistung_verlauf": [
     [
@@ -444,22 +459,27 @@
      "2026-12-28",
      179.74,
      67.21
+    ],
+    [
+     "2026-12-29",
+     179.74,
+     67.07
     ]
    ]
   },
   {
    "name": "VNG Storage Hub (Bernburg, Bad Lauchstädt, Katharina)",
    "region": "Sachsen-Anhalt",
-   "gastag": "2026-12-28",
-   "fuellstand_prozent": 46.16,
-   "gas_twh": 13.297,
+   "gastag": "2026-12-29",
+   "fuellstand_prozent": 46.39,
+   "gas_twh": 13.3629,
    "kapazitaet_twh": 28.8064,
-   "ausspeicherung_gwh": 7.1,
-   "einspeicherung_gwh": 69.66,
+   "ausspeicherung_gwh": 8.4,
+   "einspeicherung_gwh": 74.26,
    "ausspeicherleistung_gwh": 785.08,
    "einspeicherleistung_gwh": 486.01,
-   "ausspeicherung_7t_gwh": 7.9,
-   "einspeicherung_7t_gwh": 68.3,
+   "ausspeicherung_7t_gwh": 5.3,
+   "einspeicherung_7t_gwh": 78.9,
    "leistung_verlauf": [
     [
      "2026-12-10",
@@ -555,6 +575,11 @@
      "2026-12-28",
      785.08,
      46.16
+    ],
+    [
+     "2026-12-29",
+     785.08,
+     46.39
     ]
    ]
   }
@@ -642,69 +667,69 @@
   }
  ],
  "summe": {
-  "gas_twh": 22.86,
+  "gas_twh": 22.92,
   "kapazitaet_twh": 42.35,
-  "fuellstand_prozent": 54.0,
-  "ausspeicherung_7t_gwh": 42.9,
-  "einspeicherung_7t_gwh": 104.9,
+  "fuellstand_prozent": 54.1,
+  "ausspeicherung_7t_gwh": 34.3,
+  "einspeicherung_7t_gwh": 119.2,
   "ausspeicherleistung_gwh": 1322.5
  },
  "projektion": [
   [
    "2026-12-30",
-   54.1
-  ],
-  [
-   "2026-12-31",
    54.3
   ],
   [
-   "2027-01-01",
-   54.4
-  ],
-  [
-   "2027-01-02",
+   "2026-12-31",
    54.5
   ],
   [
-   "2027-01-03",
-   54.6
-  ],
-  [
-   "2027-01-04",
+   "2027-01-01",
    54.7
   ],
   [
-   "2027-01-05",
-   54.7
-  ],
-  [
-   "2027-01-06",
-   54.8
-  ],
-  [
-   "2027-01-07",
+   "2027-01-02",
    54.9
   ],
   [
-   "2027-01-08",
+   "2027-01-03",
    55.0
   ],
   [
-   "2027-01-09",
-   55.1
-  ],
-  [
-   "2027-01-10",
+   "2027-01-04",
    55.2
   ],
   [
-   "2027-01-11",
+   "2027-01-05",
    55.3
   ],
   [
+   "2027-01-06",
+   55.5
+  ],
+  [
+   "2027-01-07",
+   55.6
+  ],
+  [
+   "2027-01-08",
+   55.7
+  ],
+  [
+   "2027-01-09",
+   55.9
+  ],
+  [
+   "2027-01-10",
+   56.1
+  ],
+  [
+   "2027-01-11",
+   56.3
+  ],
+  [
    "2027-01-12",
-   55.3
+   56.4
   ]
  ],
  "engpass_tage": 0
