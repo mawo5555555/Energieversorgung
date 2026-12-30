@@ -1,46 +1,38 @@
 {
- "stand": "2026-12-29T02:27:11Z",
+ "stand": "2026-12-30T10:05:12Z",
  "quelle": "Bundesnetzagentur, Aktuelle Lage Gasversorgung (Tageswerte aus den Grafiken)",
  "einheit": "GWh/Tag",
- "tag": "2026-12-27",
+ "tag": "2026-12-29",
  "import_land": {
   "Tschechien": 0.0,
-  "Niederlande": 710.0,
-  "Belgien": 812.0,
+  "Niederlande": 688.0,
+  "Belgien": 773.0,
   "Polen": 0.0,
-  "Norwegen": 1445.0,
+  "Norwegen": 1450.0,
   "Dänemark": 0.0,
   "Frankreich": 0.0,
   "Österreich": 0.0,
-  "Schweiz": 22.0,
+  "Schweiz": 6.0,
   "Russland": 0.0
  },
- "import_lng": 648.0,
- "import_gesamt": 3637.0,
+ "import_lng": 620.0,
+ "import_gesamt": 3537.0,
  "export_land": {
-  "Tschechien": 160.0,
-  "Niederlande": 75.0,
+  "Tschechien": 147.0,
+  "Niederlande": 72.0,
   "Belgien": 0.0,
-  "Polen": 39.0,
+  "Polen": 38.0,
   "Dänemark": 0.0,
   "Frankreich": 0.0,
-  "Österreich": 241.0,
-  "Schweiz": 0.0
+  "Österreich": 229.0,
+  "Schweiz": 1.0
  },
- "export_gesamt": 515.0,
- "foerderung": 100.0,
+ "export_gesamt": 487.0,
+ "foerderung": 99.0,
  "summe_pruefung": 0.0,
- "netto_pipeline": 2474.0,
- "netto_gesamt": 3222.0,
+ "netto_pipeline": 2430.0,
+ "netto_gesamt": 3149.0,
  "verlauf_netto": [
-  [
-   "2026-12-14",
-   2978
-  ],
-  [
-   "2026-12-15",
-   2868
-  ],
   [
    "2026-12-16",
    2900
@@ -88,6 +80,14 @@
   [
    "2026-12-27",
    3222
+  ],
+  [
+   "2026-12-28",
+   3289
+  ],
+  [
+   "2026-12-29",
+   3149
   ]
  ],
  "verbrauch": {

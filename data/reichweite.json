@@ -1,150 +1,150 @@
 {
- "stand": "2026-12-29T02:27:11Z",
+ "stand": "2026-12-30T10:05:12Z",
  "annahmen": "Reine Schätzung nur für die Gasspeicher, ohne Importe, LNG und Verbrauchsänderungen. Grundlage: mittlere Ein- und Ausspeicherung der letzten 7 Tage. Mit Wetter: Die Ausspeicherung folgt dem Heizbedarf (Heizgradtage, Basis 15 °C) der Temperaturvorhersage.",
  "deutschland": {
   "name": "Deutschland",
-  "inhalt_twh": 113.07,
+  "inhalt_twh": 113.547,
   "kapazitaet_twh": 247.356,
-  "fuellstand_prozent": 45.7,
-  "ausspeicherung_7t_gwh": 204.5,
-  "einspeicherung_7t_gwh": 596.7,
-  "netto_7t_gwh": -392.3,
+  "fuellstand_prozent": 45.9,
+  "ausspeicherung_7t_gwh": 144.7,
+  "einspeicherung_7t_gwh": 671.0,
+  "netto_7t_gwh": -526.3,
   "tage_aktuell": null,
   "projektion": [
    [
-    "2026-12-29",
-    45.9
-   ],
-   [
     "2026-12-30",
-    46.0
+    46.1
    ],
    [
     "2026-12-31",
-    46.2
-   ],
-   [
-    "2027-01-01",
     46.3
    ],
    [
-    "2027-01-02",
-    46.4
-   ],
-   [
-    "2027-01-03",
+    "2027-01-01",
     46.5
    ],
    [
-    "2027-01-04",
-    46.6
-   ],
-   [
-    "2027-01-05",
+    "2027-01-02",
     46.7
    ],
    [
-    "2027-01-06",
+    "2027-01-03",
     46.8
    ],
    [
-    "2027-01-07",
-    46.9
-   ],
-   [
-    "2027-01-08",
-    46.9
-   ],
-   [
-    "2027-01-09",
+    "2027-01-04",
     47.0
    ],
    [
-    "2027-01-10",
+    "2027-01-05",
     47.2
    ],
    [
-    "2027-01-11",
+    "2027-01-06",
     47.3
+   ],
+   [
+    "2027-01-07",
+    47.5
+   ],
+   [
+    "2027-01-08",
+    47.7
+   ],
+   [
+    "2027-01-09",
+    47.8
+   ],
+   [
+    "2027-01-10",
+    48.0
+   ],
+   [
+    "2027-01-11",
+    48.2
+   ],
+   [
+    "2027-01-12",
+    48.3
    ]
   ],
   "tage_wetter": null,
   "ziel": {
    "prozent": 30,
    "datum": "2027-02-01",
-   "tage_bis_stichtag": 34
+   "tage_bis_stichtag": 33
   }
  },
  "ziel_quelle": "Bundesnetzagentur, Seite „Aktuelle Lage der Gasversorgung“ (Füllstandsvorgabe 30 % zum 1. Februar 2027)",
  "brandenburg": [
   {
    "name": "Rüdersdorf H (EWE)",
-   "inhalt_twh": 0.593,
+   "inhalt_twh": 0.569,
    "kapazitaet_twh": 0.999,
-   "fuellstand_prozent": 59.3,
-   "ausspeicherung_7t_gwh": 8.4,
+   "fuellstand_prozent": 57.0,
+   "ausspeicherung_7t_gwh": 10.1,
    "einspeicherung_7t_gwh": 0.0,
-   "netto_7t_gwh": 8.4,
-   "tage_aktuell": 71,
+   "netto_7t_gwh": 10.1,
+   "tage_aktuell": 56,
    "projektion": [
     [
-     "2026-12-29",
-     58.6
-    ],
-    [
      "2026-12-30",
-     57.9
-    ],
-    [
-     "2026-12-31",
-     57.1
-    ],
-    [
-     "2027-01-01",
      56.1
     ],
     [
+     "2026-12-31",
+     55.1
+    ],
+    [
+     "2027-01-01",
+     53.8
+    ],
+    [
      "2027-01-02",
-     54.9
+     52.2
     ],
     [
      "2027-01-03",
-     53.6
+     50.7
     ],
     [
      "2027-01-04",
-     52.3
+     49.1
     ],
     [
      "2027-01-05",
-     50.8
+     47.5
     ],
     [
      "2027-01-06",
-     49.4
+     45.9
     ],
     [
      "2027-01-07",
-     48.1
+     44.3
     ],
     [
      "2027-01-08",
-     46.7
+     42.8
     ],
     [
      "2027-01-09",
-     45.3
+     41.2
     ],
     [
      "2027-01-10",
-     44.1
+     39.5
     ],
     [
      "2027-01-11",
-     43.1
+     37.9
+    ],
+    [
+     "2027-01-12",
+     36.2
     ]
    ],
-   "tage_wetter": 57
+   "tage_wetter": 35
   }
  ]
 }
