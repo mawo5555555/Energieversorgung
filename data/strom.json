@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-30T19:05:11Z",
+ "stand": "2026-12-30T22:18:33Z",
  "daten_stand_ms": 1798600500000,
  "erzeugung_mw": {
   "Braunkohle": 2088,
@@ -10,27 +10,15 @@
   "Sonstige Erneuerbare": 93,
   "Pumpspeicher": 598
  },
- "verbrauch_mw": 43119,
- "preis_eur_mwh": 137.67,
+ "verbrauch_mw": 43126,
+ "preis_eur_mwh": 101.38,
  "preis_aktuell": {
-  "eur_mwh": 137.67,
-  "zeit_ms": 1798657200000,
-  "zeit": "2026-12-30T19:00:00Z",
+  "eur_mwh": 101.38,
+  "zeit_ms": 1798668000000,
+  "zeit": "2026-12-30T22:00:00Z",
   "aufloesung": "Stundenmittel (Day-Ahead)"
  },
  "preis_verlauf": [
-  [
-   1798488000,
-   58.6
-  ],
-  [
-   1798491600,
-   59.9
-  ],
-  [
-   1798495200,
-   47.75
-  ],
   [
    1798498800,
    23.53
@@ -210,9 +198,7 @@
   [
    1798657200,
    137.67
-  ]
- ],
- "preis_zukunft": [
+  ],
   [
    1798660800,
    125.32
@@ -224,7 +210,9 @@
   [
    1798668000,
    101.38
-  ],
+  ]
+ ],
+ "preis_zukunft": [
   [
    1798671600,
    103.01
