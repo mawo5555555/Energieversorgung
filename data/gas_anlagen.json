@@ -1,17 +1,7 @@
 {
- "stand": "2026-12-31T10:05:09Z",
+ "stand": "2026-12-31T18:05:07Z",
  "quelle": "GIE AGSI+ (agsi.gie.eu)",
  "anlagen": [
-  {
-   "name": "Rehden",
-   "firma": "SEFE Storage GmbH",
-   "gastag": "2026-12-29",
-   "fuellstand_prozent": 10.62,
-   "gas_twh": 3.7963,
-   "kapazitaet_twh": 35.741,
-   "einspeicherung_gwh": 27.05,
-   "ausspeicherung_gwh": 0.0
-  },
   {
    "name": "Epe Uniper H-Gas",
    "firma": "Uniper Energy Storage GmbH",

@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-31T15:15:05Z",
+ "stand": "2026-12-31T18:18:27Z",
  "quellen": [
   {
    "name": "Energy-Charts (Fraunhofer ISE)",
@@ -42,74 +42,10 @@
    ]
   }
  ],
- "grenzfluss": {
-  "laender": {
-   "Austria": {
-    "gw": -0.29,
-    "ts": 1798722900,
-    "mittel_24h_gw": -0.65
-   },
-   "Belgium": {
-    "gw": 0.56,
-    "ts": 1798722900,
-    "mittel_24h_gw": 0.72
-   },
-   "Czech Republic": {
-    "gw": -2.12,
-    "ts": 1798722900,
-    "mittel_24h_gw": -0.89
-   },
-   "Denmark": {
-    "gw": 0.0,
-    "ts": 1798722900,
-    "mittel_24h_gw": -0.29
-   },
-   "France": {
-    "gw": 1.94,
-    "ts": 1798722900,
-    "mittel_24h_gw": 2.85
-   },
-   "Luxembourg": {
-    "gw": -0.23,
-    "ts": 1798722900,
-    "mittel_24h_gw": -0.25
-   },
-   "Netherlands": {
-    "gw": -1.94,
-    "ts": 1798722900,
-    "mittel_24h_gw": -1.59
-   },
-   "Norway": {
-    "gw": 0.0,
-    "ts": 1798722900,
-    "mittel_24h_gw": -1.22
-   },
-   "Poland": {
-    "gw": 0.0,
-    "ts": 1798722900,
-    "mittel_24h_gw": -1.53
-   },
-   "Sweden": {
-    "gw": 0.0,
-    "ts": 1798722900,
-    "mittel_24h_gw": 0.04
-   },
-   "Switzerland": {
-    "gw": 0.11,
-    "ts": 1798722900,
-    "mittel_24h_gw": -1.17
-   }
-  },
-  "summe_gw": -1.97,
-  "ts": 1798722900,
-  "vorzeichen": "positiv = Import nach Deutschland, negativ = Export",
-  "quelle": "Energy-Charts (Fraunhofer ISE), physikalische Flüsse",
-  "lizenz": "CC BY 4.0"
- },
  "ampel": {
   "signal": 2,
-  "anteil_prozent": 85.6,
-  "ts": 1798729200,
+  "anteil_prozent": 89.9,
+  "ts": 1798740900,
   "verlauf": [
    [
     1798671600,
@@ -144,17 +80,17 @@
    [
     1798693200,
     2,
-    91.7
+    91.8
    ],
    [
     1798696800,
     2,
-    90.8
+    90.9
    ],
    [
     1798700400,
     2,
-    87.2
+    87.5
    ],
    [
     1798704000,
@@ -164,17 +100,17 @@
    [
     1798707600,
     2,
-    85.4
+    85.6
    ],
    [
     1798711200,
     2,
-    92.4
+    92.3
    ],
    [
     1798714800,
     2,
-    95.5
+    95.6
    ],
    [
     1798718400,
@@ -184,52 +120,52 @@
    [
     1798722000,
     2,
-    88.7
+    94.8
    ],
    [
     1798725600,
     2,
-    88.2
+    89.1
    ],
    [
     1798729200,
     2,
-    85.6
+    87.2
    ],
    [
     1798732800,
     2,
-    85.7
+    87.1
    ],
    [
     1798736400,
     2,
-    85.6
+    86.5
    ],
    [
     1798740000,
     2,
-    88.3
+    89.2
    ],
    [
     1798743600,
     2,
-    92.4
+    93.3
    ],
    [
     1798747200,
     2,
-    97.1
+    98.3
    ],
    [
     1798750800,
     2,
-    99.7
+    101.6
    ],
    [
     1798754400,
     2,
-    106.3
+    107.0
    ]
   ],
   "bedeutung": "0 rot (wenig Erneuerbare) · 1 gelb · 2 grün · 3 sehr grün (Energy-Charts Stromampel)",
@@ -352,80 +288,80 @@
    ],
    [
     1798725600,
-    88.2,
-    62.5,
-    11.0,
-    5.1
+    89.1,
+    63.3,
+    11.1,
+    5.2
    ],
    [
     1798729200,
-    85.6,
-    64.2,
-    11.3,
+    87.2,
+    65.9,
+    11.2,
     0.6
    ],
    [
     1798732800,
-    85.7,
-    64.7,
-    11.6,
+    87.1,
+    66.4,
+    11.4,
     null
    ],
    [
     1798736400,
-    85.6,
-    64.5,
-    12.0,
+    86.5,
+    66.0,
+    11.5,
     null
    ],
    [
     1798740000,
-    88.3,
-    66.9,
-    12.1,
+    89.2,
+    68.1,
+    11.8,
     null
    ],
    [
     1798743600,
-    92.4,
-    70.7,
+    93.3,
+    71.7,
     12.0,
     null
    ],
    [
     1798747200,
-    97.1,
-    75.2,
+    98.3,
+    76.4,
     11.8,
     null
    ],
    [
     1798750800,
-    99.7,
-    77.3,
-    11.8,
+    101.6,
+    78.7,
+    12.4,
     null
    ],
    [
     1798754400,
-    106.3,
-    82.5,
-    12.7,
+    107.0,
+    83.1,
+    12.8,
     null
    ]
   ],
-  "jetzt_ts": 1798729156,
+  "jetzt_ts": 1798740165,
   "hinweis": "Anteil der Erneuerbaren an der Last (Prognose, Energy-Charts)",
   "quelle": "Energy-Charts (Fraunhofer ISE)",
   "lizenz": "CC BY 4.0"
  },
  "heute": {
   "mix_jetzt": {
-   "ts": 1798723800,
+   "ts": 1798733700,
    "erneuerbar": [
     {
      "n": "Wind an Land",
-     "mw": 32504
+     "mw": 37908
     },
     {
      "n": "Biomasse",
@@ -444,40 +380,40 @@
    "fossil": [
     {
      "n": "Kuppelgas",
-     "mw": 338
+     "mw": 360
     }
    ],
-   "last_mw": 51236,
+   "last_mw": 53535,
    "ren_anteil_last_prozent": null,
-   "handel_mw": -9954
+   "handel_mw": -11650
   },
   "seit_mitternacht": {
    "seit_ts": 1798671600,
-   "bis_ts": 1798723800,
-   "verbrauch_gwh": 648.2,
-   "erzeugung_gwh": 674.2,
-   "erneuerbar_gwh": 567.8,
-   "ren_anteil_last_prozent": 87.6,
-   "co2_t": 71573,
-   "co2_g_kwh": 106,
-   "boersenwert_mio_eur": 56.17,
-   "preis_ct_kwh": 8.66,
+   "bis_ts": 1798733700,
+   "verbrauch_gwh": 791.0,
+   "erzeugung_gwh": 838.1,
+   "erneuerbar_gwh": 704.8,
+   "ren_anteil_last_prozent": 89.1,
+   "co2_t": 89434,
+   "co2_g_kwh": 107,
+   "boersenwert_mio_eur": 69.07,
+   "preis_ct_kwh": 8.73,
    "nach_typ_gwh": {
-    "Hydro Run-of-River": 19.0,
-    "Biomass": 59.0,
-    "Fossil brown coal / lignite": 37.0,
-    "Fossil hard coal": 12.3,
-    "Fossil oil": 2.0,
-    "Fossil coal-derived gas": 5.3,
-    "Fossil gas": 31.6,
+    "Hydro Run-of-River": 22.6,
+    "Biomass": 69.9,
+    "Fossil brown coal / lignite": 46.4,
+    "Fossil hard coal": 14.9,
+    "Fossil oil": 2.5,
+    "Fossil coal-derived gas": 6.3,
+    "Fossil gas": 41.1,
     "Geothermal": 0.2,
-    "Hydro water reservoir": 0.7,
-    "Hydro pumped storage": 3.9,
+    "Hydro water reservoir": 0.9,
+    "Hydro pumped storage": 5.4,
     "Others": 1.1,
-    "Waste": 13.2,
-    "Wind offshore": 47.1,
-    "Wind onshore": 415.5,
-    "Solar": 26.4
+    "Waste": 15.7,
+    "Wind offshore": 57.9,
+    "Wind onshore": 517.3,
+    "Solar": 35.8
    }
   },
   "hinweis_co2": "Grobe direkte Emissionsfaktoren (Braunkohle 1100, Steinkohle 900, Gas 400, Öl 700 g/kWh), ohne Vorkette; Börsenwert = Last × Day-Ahead-Preis.",
@@ -500,679 +436,679 @@
   ],
   "punkte": [
    [
-    7.06,
-    7.2,
-    1.0,
-    3.1
-   ],
-   [
-    6.27,
-    6.4,
-    1.0,
+    9.6,
+    9.8,
+    0.0,
     3.3
    ],
    [
-    12.8,
-    13.06,
-    1.0,
-    5.8
-   ],
-   [
-    8.58,
-    8.76,
-    2.0,
-    7.7
-   ],
-   [
-    7.39,
-    7.54,
-    1.0,
-    7.5
-   ],
-   [
-    7.94,
-    8.1,
-    2.0,
-    7.2
-   ],
-   [
-    8.09,
-    8.25,
-    1.0,
-    7.7
-   ],
-   [
-    8.46,
-    8.63,
-    1.0,
-    7.8
-   ],
-   [
-    7.77,
-    7.93,
-    1.0,
-    7.9
-   ],
-   [
-    7.69,
-    7.84,
-    0.0,
-    7.7
-   ],
-   [
-    7.87,
-    8.03,
-    1.0,
-    7.8
-   ],
-   [
-    8.83,
-    9.01,
-    1.0,
-    7.8
-   ],
-   [
-    7.87,
-    8.03,
-    1.0,
-    7.6
-   ],
-   [
-    8.46,
-    8.63,
-    0.0,
-    7.3
-   ],
-   [
-    7.69,
-    7.84,
-    2.0,
-    3.8
-   ],
-   [
-    7.83,
-    7.99,
-    1.0,
-    3.7
-   ],
-   [
-    8.69,
-    8.87,
-    0.0,
-    3.6
-   ],
-   [
-    10.14,
-    10.35,
-    1.0,
-    7.3
-   ],
-   [
-    9.68,
-    9.88,
-    1.0,
-    7.4
-   ],
-   [
-    8.9,
-    9.08,
-    2.0,
-    7.4
-   ],
-   [
-    7.78,
-    7.94,
-    1.0,
-    7.4
-   ],
-   [
-    7.15,
-    7.3,
-    0.0,
-    8.0
-   ],
-   [
-    7.19,
-    7.33,
-    1.0,
-    8.4
-   ],
-   [
-    8.03,
-    8.2,
-    1.0,
-    7.4
-   ],
-   [
-    7.68,
-    7.84,
-    1.0,
-    7.1
-   ],
-   [
-    8.72,
-    8.9,
-    0.0,
-    7.0
-   ],
-   [
-    8.47,
-    8.64,
-    0.0,
-    7.4
-   ],
-   [
-    7.25,
-    7.4,
-    0.0,
-    7.5
-   ],
-   [
-    7.08,
-    7.22,
-    1.0,
-    4.2
-   ],
-   [
-    6.04,
-    6.17,
-    0.0,
-    3.8
-   ],
-   [
-    6.97,
-    7.12,
-    0.0,
-    4.1
-   ],
-   [
-    13.86,
-    14.14,
-    1.0,
-    7.0
-   ],
-   [
-    9.37,
-    9.56,
-    0.0,
-    7.1
-   ],
-   [
-    9.44,
-    9.63,
-    1.0,
-    7.2
-   ],
-   [
-    9.12,
-    9.31,
-    1.0,
-    7.0
-   ],
-   [
-    8.61,
-    8.79,
-    0.0,
-    7.1
-   ],
-   [
-    7.9,
-    8.06,
-    0.0,
-    7.0
-   ],
-   [
-    8.52,
-    8.7,
-    1.0,
-    7.0
-   ],
-   [
-    8.96,
-    9.15,
-    0.0,
-    6.4
-   ],
-   [
-    8.34,
-    8.51,
-    0.0,
-    6.9
-   ],
-   [
-    7.62,
-    7.78,
-    0.0,
-    7.0
-   ],
-   [
-    8.17,
-    8.34,
-    0.0,
-    6.4
-   ],
-   [
-    5.83,
-    5.95,
-    1.0,
-    4.4
-   ],
-   [
-    7.37,
-    7.52,
-    0.0,
-    4.2
-   ],
-   [
-    10.1,
-    10.31,
-    0.0,
-    4.2
-   ],
-   [
-    7.35,
-    7.5,
-    0.0,
-    6.6
-   ],
-   [
-    8.6,
-    8.78,
-    1.0,
-    6.7
-   ],
-   [
-    8.83,
-    9.01,
-    1.0,
-    6.8
-   ],
-   [
-    8.11,
-    8.27,
-    1.0,
-    6.4
-   ],
-   [
-    8.92,
-    9.11,
-    0.0,
-    6.9
-   ],
-   [
-    8.89,
-    9.07,
-    0.0,
-    6.9
-   ],
-   [
-    8.22,
-    8.39,
-    0.0,
-    6.9
-   ],
-   [
-    7.84,
-    8.0,
-    0.0,
-    6.8
-   ],
-   [
-    7.94,
-    8.1,
-    0.0,
-    6.2
-   ],
-   [
-    9.44,
-    9.64,
-    0.0,
-    6.2
-   ],
-   [
-    8.98,
-    9.17,
-    0.0,
-    6.2
-   ],
-   [
-    7.73,
-    7.89,
-    1.0,
-    4.9
-   ],
-   [
-    9.18,
-    9.36,
-    0.0,
-    4.7
-   ],
-   [
-    10.26,
-    10.48,
-    1.0,
-    4.8
-   ],
-   [
-    9.47,
-    9.67,
-    1.0,
-    5.2
-   ],
-   [
-    7.06,
-    7.21,
-    1.0,
-    6.1
-   ],
-   [
-    7.99,
-    8.16,
-    1.0,
-    6.3
-   ],
-   [
-    8.3,
-    8.47,
-    0.0,
-    6.4
-   ],
-   [
-    8.96,
-    9.14,
-    0.0,
-    6.6
-   ],
-   [
-    9.1,
-    9.29,
-    0.0,
-    6.7
-   ],
-   [
-    9.3,
-    9.49,
-    0.0,
-    6.5
-   ],
-   [
-    7.75,
-    7.91,
-    0.0,
-    6.7
-   ],
-   [
-    10.29,
-    10.5,
-    0.0,
-    6.5
-   ],
-   [
-    9.05,
-    9.23,
-    0.0,
-    6.4
-   ],
-   [
-    9.39,
     9.59,
+    9.79,
     0.0,
-    6.0
+    3.5
    ],
    [
-    9.33,
-    9.52,
-    1.0,
-    4.4
-   ],
-   [
-    8.29,
-    8.46,
-    1.0,
-    5.3
-   ],
-   [
-    10.39,
-    10.6,
-    1.0,
-    5.3
-   ],
-   [
-    10.17,
-    10.38,
+    10.24,
+    10.45,
     0.0,
-    5.3
+    3.2
    ],
    [
-    7.74,
-    7.9,
+    9.49,
+    9.69,
     0.0,
-    6.3
+    3.4
    ],
    [
-    8.15,
-    8.32,
+    9.32,
+    9.51,
     0.0,
-    6.5
+    3.0
    ],
    [
-    8.52,
-    8.7,
-    0.0,
-    6.3
-   ],
-   [
-    8.56,
-    8.73,
-    0.0,
-    6.2
-   ],
-   [
-    9.08,
-    9.26,
-    0.0,
-    6.4
-   ],
-   [
-    9.02,
-    9.2,
-    0.0,
-    6.6
-   ],
-   [
-    10.74,
-    10.97,
-    0.0,
-    6.7
-   ],
-   [
-    10.51,
-    10.73,
-    0.0,
-    6.5
-   ],
-   [
-    10.63,
-    10.85,
-    0.0,
-    6.3
-   ],
-   [
-    9.61,
-    9.81,
-    0.0,
-    6.3
-   ],
-   [
-    7.82,
-    7.98,
-    0.0,
-    5.4
-   ],
-   [
+    8.62,
     8.8,
-    8.98,
     0.0,
-    5.6
+    2.8
    ],
    [
-    9.01,
-    9.2,
+    6.87,
+    7.01,
     0.0,
-    5.7
+    2.6
    ],
    [
-    8.35,
-    8.53,
+    7.86,
+    8.03,
     0.0,
-    5.9
+    2.6
    ],
    [
-    10.73,
-    10.96,
+    7.11,
+    7.26,
     0.0,
-    6.2
+    2.5
    ],
    [
-    7.63,
-    7.78,
+    6.06,
+    6.19,
     0.0,
-    6.1
+    2.9
    ],
    [
-    8.47,
-    8.65,
+    5.59,
+    5.7,
     0.0,
-    6.6
+    2.9
    ],
    [
-    9.42,
-    9.62,
+    6.63,
+    6.77,
     0.0,
-    6.6
+    2.8
    ],
    [
-    9.89,
-    10.1,
+    6.81,
+    6.95,
     0.0,
-    6.5
+    3.1
    ],
    [
-    10.04,
-    10.25,
+    9.82,
+    10.02,
     0.0,
-    6.4
+    3.0
    ],
    [
-    11.1,
-    11.33,
+    8.74,
+    8.92,
     0.0,
-    6.5
+    3.4
    ],
    [
     9.27,
     9.46,
     0.0,
-    6.7
+    3.2
    ],
    [
-    10.72,
-    10.94,
+    9.5,
+    9.7,
     0.0,
-    6.2
+    2.9
    ],
    [
-    9.74,
-    9.94,
+    9.1,
+    9.28,
     0.0,
-    5.7
+    3.1
    ],
    [
-    7.94,
-    8.1,
+    9.13,
+    9.32,
     0.0,
-    5.6
+    3.3
    ],
    [
-    8.3,
-    8.47,
-    1.0,
-    5.3
+    9.25,
+    9.44,
+    0.0,
+    2.7
+   ],
+   [
+    8.27,
+    8.44,
+    0.0,
+    3.1
+   ],
+   [
+    8.08,
+    8.25,
+    0.0,
+    3.5
+   ],
+   [
+    6.86,
+    7.0,
+    0.0,
+    4.0
+   ],
+   [
+    7.61,
+    7.77,
+    0.0,
+    3.3
+   ],
+   [
+    6.8,
+    6.94,
+    0.0,
+    3.0
+   ],
+   [
+    7.67,
+    7.83,
+    0.0,
+    2.4
+   ],
+   [
+    8.21,
+    8.38,
+    0.0,
+    3.1
    ],
    [
     7.16,
     7.31,
     0.0,
-    6.0
+    3.4
    ],
    [
-    7.26,
-    7.41,
+    9.43,
+    9.63,
     0.0,
-    5.7
+    3.2
+   ],
+   [
+    9.62,
+    9.82,
+    0.0,
+    3.2
+   ],
+   [
+    8.89,
+    9.08,
+    0.0,
+    3.1
+   ],
+   [
+    10.11,
+    10.32,
+    0.0,
+    2.9
+   ],
+   [
+    10.91,
+    11.13,
+    0.0,
+    2.7
+   ],
+   [
+    9.78,
+    9.99,
+    0.0,
+    2.6
+   ],
+   [
+    9.27,
+    9.46,
+    0.0,
+    2.3
+   ],
+   [
+    9.02,
+    9.21,
+    0.0,
+    2.3
+   ],
+   [
+    8.27,
+    8.44,
+    0.0,
+    2.2
+   ],
+   [
+    7.78,
+    7.94,
+    0.0,
+    2.9
+   ],
+   [
+    8.72,
+    8.9,
+    0.0,
+    2.4
+   ],
+   [
+    8.07,
+    8.23,
+    0.0,
+    2.7
+   ],
+   [
+    8.31,
+    8.48,
+    0.0,
+    3.0
+   ],
+   [
+    9.03,
+    9.22,
+    0.0,
+    2.8
+   ],
+   [
+    8.94,
+    9.12,
+    0.0,
+    3.6
+   ],
+   [
+    9.76,
+    9.96,
+    0.0,
+    3.3
+   ],
+   [
+    8.6,
+    8.78,
+    0.0,
+    3.1
+   ],
+   [
+    9.7,
+    9.9,
+    0.0,
+    3.0
+   ],
+   [
+    9.99,
+    10.2,
+    0.0,
+    2.9
+   ],
+   [
+    9.9,
+    10.1,
+    0.0,
+    2.9
+   ],
+   [
+    8.68,
+    8.86,
+    0.0,
+    2.5
+   ],
+   [
+    8.86,
+    9.04,
+    0.0,
+    2.5
+   ],
+   [
+    7.64,
+    7.8,
+    0.0,
+    2.4
+   ],
+   [
+    7.23,
+    7.38,
+    0.0,
+    2.6
+   ],
+   [
+    7.06,
+    7.21,
+    0.0,
+    2.8
+   ],
+   [
+    6.05,
+    6.17,
+    0.0,
+    2.7
+   ],
+   [
+    8.13,
+    8.3,
+    0.0,
+    2.7
+   ],
+   [
+    9.73,
+    9.93,
+    0.0,
+    2.7
+   ],
+   [
+    8.37,
+    8.54,
+    0.0,
+    3.3
+   ],
+   [
+    9.73,
+    9.94,
+    0.0,
+    3.1
+   ],
+   [
+    8.45,
+    8.63,
+    0.0,
+    3.3
+   ],
+   [
+    9.25,
+    9.44,
+    0.0,
+    3.1
    ],
    [
     9.98,
     10.18,
     0.0,
-    6.3
+    2.8
    ],
    [
-    9.15,
-    9.34,
+    7.9,
+    8.06,
     0.0,
-    6.3
+    3.2
    ],
    [
-    9.38,
-    9.57,
+    7.92,
+    8.08,
     0.0,
-    6.3
+    3.0
    ],
    [
-    9.89,
-    10.09,
+    8.13,
+    8.3,
     0.0,
-    6.6
+    2.7
    ],
    [
-    10.31,
-    10.53,
+    8.28,
+    8.45,
     0.0,
-    6.4
+    2.7
    ],
    [
-    10.75,
-    10.98,
+    8.02,
+    8.18,
     0.0,
-    6.6
+    2.5
    ],
    [
-    10.67,
-    10.89,
+    8.11,
+    8.27,
     0.0,
-    6.5
+    2.8
    ],
    [
-    10.24,
-    10.46,
+    7.56,
+    7.72,
     0.0,
-    6.2
+    2.9
    ],
    [
-    9.36,
-    9.56,
+    7.47,
+    7.62,
     0.0,
-    6.0
+    3.3
+   ],
+   [
+    10.2,
+    10.41,
+    0.0,
+    3.0
+   ],
+   [
+    9.48,
+    9.67,
+    0.0,
+    2.7
+   ],
+   [
+    8.42,
+    8.59,
+    0.0,
+    3.3
    ],
    [
     9.86,
     10.07,
     0.0,
-    5.7
+    3.2
+   ],
+   [
+    9.4,
+    9.59,
+    0.0,
+    3.3
+   ],
+   [
+    9.08,
+    9.26,
+    0.0,
+    3.5
+   ],
+   [
+    9.3,
+    9.49,
+    0.0,
+    3.4
+   ],
+   [
+    8.8,
+    8.98,
+    0.0,
+    3.3
+   ],
+   [
+    8.81,
+    8.99,
+    0.0,
+    3.0
+   ],
+   [
+    8.62,
+    8.8,
+    0.0,
+    2.9
+   ],
+   [
+    8.97,
+    9.15,
+    0.0,
+    2.9
+   ],
+   [
+    7.99,
+    8.16,
+    0.0,
+    3.3
+   ],
+   [
+    8.37,
+    8.54,
+    0.0,
+    3.2
+   ],
+   [
+    9.26,
+    9.45,
+    0.0,
+    3.0
+   ],
+   [
+    10.92,
+    11.14,
+    0.0,
+    4.2
+   ],
+   [
+    8.51,
+    8.68,
+    0.0,
+    3.4
+   ],
+   [
+    8.57,
+    8.75,
+    0.0,
+    4.0
+   ],
+   [
+    8.37,
+    8.54,
+    0.0,
+    4.2
+   ],
+   [
+    9.29,
+    9.48,
+    0.0,
+    4.0
+   ],
+   [
+    9.15,
+    9.34,
+    0.0,
+    4.1
+   ],
+   [
+    9.42,
+    9.62,
+    0.0,
+    3.8
+   ],
+   [
+    8.73,
+    8.91,
+    0.0,
+    4.1
+   ],
+   [
+    9.35,
+    9.55,
+    0.0,
+    4.1
+   ],
+   [
+    10.09,
+    10.29,
+    0.0,
+    3.5
+   ],
+   [
+    9.89,
+    10.1,
+    0.0,
+    3.6
+   ],
+   [
+    7.59,
+    7.75,
+    0.0,
+    3.6
+   ],
+   [
+    8.17,
+    8.34,
+    0.0,
+    3.7
+   ],
+   [
+    8.93,
+    9.12,
+    0.0,
+    3.8
+   ],
+   [
+    11.67,
+    11.91,
+    0.0,
+    4.0
+   ],
+   [
+    8.11,
+    8.27,
+    0.0,
+    4.1
+   ],
+   [
+    9.03,
+    9.22,
+    0.0,
+    4.0
+   ],
+   [
+    9.31,
+    9.5,
+    0.0,
+    4.3
+   ],
+   [
+    9.73,
+    9.94,
+    0.0,
+    3.9
+   ],
+   [
+    9.41,
+    9.6,
+    0.0,
+    4.6
+   ],
+   [
+    9.98,
+    10.18,
+    0.0,
+    4.5
+   ],
+   [
+    9.29,
+    9.48,
+    0.0,
+    4.3
+   ],
+   [
+    9.25,
+    9.44,
+    0.0,
+    4.6
+   ],
+   [
+    9.86,
+    10.06,
+    0.0,
+    4.3
+   ],
+   [
+    9.03,
+    9.22,
+    0.0,
+    4.1
+   ],
+   [
+    8.19,
+    8.35,
+    0.0,
+    3.8
+   ],
+   [
+    8.02,
+    8.19,
+    0.0,
+    3.4
+   ],
+   [
+    10.32,
+    10.54,
+    0.0,
+    4.3
+   ],
+   [
+    11.8,
+    12.04,
+    0.0,
+    4.9
    ]
   ],
-  "zeit": "2026-12-31T15:00Z",
+  "zeit": "2026-12-31T18:15Z",
   "quelle": "Open-Meteo.com (Wettermodelle, u. a. DWD ICON)",
   "lizenz": "CC BY 4.0"
  },
@@ -1253,9 +1189,19 @@
  "dwd": {
   "laender": {
    "Schleswig-Holstein": {
-    "stufe": 0,
-    "warnungen": [],
-    "anzahl": 0
+    "stufe": 1,
+    "warnungen": [
+     {
+      "id": "2.49.0.0.276.0.DWD.PVW.1798732620000.d2e7cafb-6451-4afd-87ba-f0f910f5c880",
+      "ereignis": "WINDBÖEN",
+      "stufe": 1,
+      "titel": "Amtliche WARNUNG vor WINDBÖEN",
+      "text": "In Schauernähe treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) aus südwestlicher Richtung auf.",
+      "ab": "2026-12-31T22:00:00+00:00",
+      "bis": "2027-01-01T07:00:00+00:00"
+     }
+    ],
+    "anzahl": 1
    },
    "Hamburg": {
     "stufe": 0,
@@ -1263,28 +1209,19 @@
     "anzahl": 0
    },
    "Niedersachsen": {
-    "stufe": 2,
+    "stufe": 1,
     "warnungen": [
      {
-      "id": "2.49.0.0.276.0.DWD.PVW.1798728960000.2f8b2a58-664d-4399-8f12-b2b4c94fc998",
-      "ereignis": "STARKES GEWITTER",
-      "stufe": 2,
-      "titel": "Amtliche WARNUNG vor STARKEM GEWITTER",
-      "text": "Von Westen ziehen einzelne Gewitter auf. Dabei gibt es Sturmböen mit Geschwindigkeiten um 65 km/h (18 m/s, 35 kn, Bft 8).",
-      "ab": "2026-12-31T14:30:00+00:00",
-      "bis": "2026-12-31T15:30:00+00:00"
-     },
-     {
-      "id": "2.49.0.0.276.0.DWD.PVW.1798652760000.ad8a3286-b8e5-4a16-8ab0-3fa2e6b15c2d",
+      "id": "2.49.0.0.276.0.DWD.PVW.1798732620000.4476c2e5-e777-4d96-9fed-1f95bd2d38b5",
       "ereignis": "WINDBÖEN",
       "stufe": 1,
       "titel": "Amtliche WARNUNG vor WINDBÖEN",
-      "text": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) aus südwestlicher Richtung auf. In Schauernähe muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden.",
-      "ab": "2026-12-31T11:00:00+00:00",
-      "bis": "2026-12-31T17:00:00+00:00"
+      "text": "In Schauernähe treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) aus südwestlicher Richtung auf.",
+      "ab": "2026-12-31T17:00:00+00:00",
+      "bis": "2027-01-01T03:00:00+00:00"
      }
     ],
-    "anzahl": 2
+    "anzahl": 1
    },
    "Bremen": {
     "stufe": 0,
@@ -1292,25 +1229,25 @@
     "anzahl": 0
    },
    "Nordrhein-Westfalen": {
-    "stufe": 2,
+    "stufe": 1,
     "warnungen": [
      {
-      "id": "2.49.0.0.276.0.DWD.PVW.1798729920000.b5118686-4168-4cfd-ac72-1c8f4b64249a",
-      "ereignis": "STARKES GEWITTER",
-      "stufe": 2,
-      "titel": "Amtliche WARNUNG vor STARKEM GEWITTER",
-      "text": "Von Westen ziehen Gewitter auf. Dabei gibt es Sturmböen mit Geschwindigkeiten um 65 km/h (18 m/s, 35 kn, Bft 8).",
-      "ab": "2026-12-31T15:15:00+00:00",
-      "bis": "2026-12-31T16:30:00+00:00"
-     },
-     {
-      "id": "2.49.0.0.276.0.DWD.PVW.1798653360000.0e5664a3-e2af-4d53-8bd6-1c1b8005e21f",
+      "id": "2.49.0.0.276.0.DWD.PVW.1798740720000.0d52e94f-3b34-4143-848e-ddcb3bd39ca8",
       "ereignis": "WINDBÖEN",
       "stufe": 1,
       "titel": "Amtliche WARNUNG vor WINDBÖEN",
-      "text": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) aus südwestlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen um 65 km/h (18 m/s, 35 kn, Bft 8) gerechnet werden.",
-      "ab": "2026-12-31T11:00:00+00:00",
-      "bis": "2026-12-31T17:00:00+00:00"
+      "text": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus südwestlicher, später aus südlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 65 km/h (18 m/s, 35 kn, Bft 8) gerechnet werden.",
+      "ab": "2027-01-01T09:00:00+00:00",
+      "bis": "2027-01-01T14:00:00+00:00"
+     },
+     {
+      "id": "2.49.0.0.276.0.DWD.PVW.1798740720000.a2fc0536-7b78-475d-b81f-d3e18b7c477a",
+      "ereignis": "WINDBÖEN",
+      "stufe": 1,
+      "titel": "Amtliche WARNUNG vor WINDBÖEN",
+      "text": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus südlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 75 km/h (21 m/s, 41 kn, Bft 9) gerechnet werden.",
+      "ab": "2027-01-01T14:00:00+00:00",
+      "bis": "2027-01-01T20:00:00+00:00"
      }
     ],
     "anzahl": 2
@@ -1326,8 +1263,26 @@
     "anzahl": 0
    },
    "Baden-Württemberg": {
-    "stufe": 1,
+    "stufe": 2,
     "warnungen": [
+     {
+      "id": "2.49.0.0.276.0.DWD.PVW.1798740720000.53a72094-3b2e-4b0b-83b9-26f5e36f1bc8",
+      "ereignis": "SCHWERE STURMBÖEN",
+      "stufe": 2,
+      "titel": "Amtliche WARNUNG vor SCHWEREN STURMBÖEN",
+      "text": "Es treten schwere Sturmböen mit Geschwindigkeiten zwischen 75 km/h (21 m/s, 41 kn, Bft 9) und 90 km/h (25 m/s, 48 kn, Bft 10) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit orkanartigen Böen bis 105 km/h (29 m/s, 56 kn, Bft 11) gerec",
+      "ab": "2027-01-01T17:00:00+00:00",
+      "bis": "2027-01-02T05:00:00+00:00"
+     },
+     {
+      "id": "2.49.0.0.276.0.DWD.PVW.1798740720000.04831696-1fdf-414f-a8d7-fa77b9356f80",
+      "ereignis": "WINDBÖEN",
+      "stufe": 1,
+      "titel": "Amtliche WARNUNG vor WINDBÖEN",
+      "text": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus südlicher, später aus südwestlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden.",
+      "ab": "2027-01-01T14:00:00+00:00",
+      "bis": "2027-01-01T17:00:00+00:00"
+     },
      {
       "id": "2.49.0.0.276.0.DWD.PVW.1798716720000.7c12a78f-099c-4a20-a173-a9f9ddd38e12",
       "ereignis": "GLÄTTE",
@@ -1338,27 +1293,46 @@
       "bis": "2027-01-01T08:00:00+00:00"
      }
     ],
-    "anzahl": 1
+    "anzahl": 3
    },
    "Bayern": {
-    "stufe": 1,
+    "stufe": 2,
     "warnungen": [
      {
-      "id": "2.49.0.0.276.0.DWD.PVW.1798625580000.f850acb3-21cb-4e4f-8de8-7208f0e146bb",
+      "id": "2.49.0.0.276.0.DWD.PVW.1798740720000.101b059c-6a6e-48ed-b744-bc59c64d1385",
+      "ereignis": "SCHWERE STURMBÖEN",
+      "stufe": 2,
+      "titel": "Amtliche WARNUNG vor SCHWEREN STURMBÖEN",
+      "text": "Es treten schwere Sturmböen mit Geschwindigkeiten zwischen 75 km/h (21 m/s, 41 kn, Bft 9) und 90 km/h (25 m/s, 48 kn, Bft 10) anfangs aus südwestlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit orkanartigen Böen bis 105 km/h (29 m/s, 56 kn, Bft 11) gerec",
+      "ab": "2027-01-01T20:00:00+00:00",
+      "bis": "2027-01-02T02:00:00+00:00"
+     },
+     {
+      "id": "2.49.0.0.276.0.DWD.PVW.1798740720000.97258b2c-8427-4ac7-a995-31c2f14d8850",
       "ereignis": "WINDBÖEN",
       "stufe": 1,
       "titel": "Amtliche WARNUNG vor WINDBÖEN",
-      "text": "Es treten Windböen mit Geschwindigkeiten zwischen 50 km/h (14 m/s, 28 kn, Bft 7) und 60 km/h (17 m/s, 33 kn, Bft 7) aus südwestlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 75 km/h (21 m/s, 41 kn, Bft 9) gerechnet werden.",
-      "ab": "2026-12-31T10:00:00+00:00",
-      "bis": "2026-12-31T17:00:00+00:00"
+      "text": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus südlicher, später aus südwestlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 75 km/h (21 m/s, 41 kn, Bft 9) gerechnet werden.",
+      "ab": "2027-01-01T14:00:00+00:00",
+      "bis": "2027-01-01T20:00:00+00:00"
+     }
+    ],
+    "anzahl": 2
+   },
+   "Saarland": {
+    "stufe": 2,
+    "warnungen": [
+     {
+      "id": "2.49.0.0.276.0.DWD.PVW.1798740720000.aa86951f-d2fc-46a3-9891-d84e76705dc5",
+      "ereignis": "SCHWERE STURMBÖEN",
+      "stufe": 2,
+      "titel": "Amtliche WARNUNG vor SCHWEREN STURMBÖEN",
+      "text": "Es treten schwere Sturmböen mit Geschwindigkeiten zwischen 75 km/h (21 m/s, 41 kn, Bft 9) und 90 km/h (25 m/s, 48 kn, Bft 10) anfangs aus südlicher, später aus westlicher Richtung auf. In exponierten Lagen muss mit orkanartigen Böen bis 105 km/h (29 m/s, 56 kn, Bft 11) gerechnet werden.",
+      "ab": "2027-01-01T14:00:00+00:00",
+      "bis": "2027-01-02T02:00:00+00:00"
      }
     ],
     "anzahl": 1
-   },
-   "Saarland": {
-    "stufe": 0,
-    "warnungen": [],
-    "anzahl": 0
    },
    "Berlin": {
     "stufe": 0,
@@ -1396,37 +1370,37 @@
     "anzahl": 0
    },
    "Thüringen": {
-    "stufe": 0,
-    "warnungen": [],
-    "anzahl": 0
+    "stufe": 1,
+    "warnungen": [
+     {
+      "id": "2.49.0.0.276.0.DWD.PVW.1798740720000.35f38933-62e7-4ced-832a-e4f7352a375c",
+      "ereignis": "WINDBÖEN",
+      "stufe": 1,
+      "titel": "Amtliche WARNUNG vor WINDBÖEN",
+      "text": "Es treten Windböen mit Geschwindigkeiten um 55 km/h (15 m/s, 30 kn, Bft 7) anfangs aus südlicher, später aus westlicher Richtung auf. In Schauernähe sowie in exponierten Lagen muss mit Sturmböen bis 75 km/h (21 m/s, 41 kn, Bft 9) gerechnet werden.",
+      "ab": "2027-01-01T14:00:00+00:00",
+      "bis": "2027-01-02T05:00:00+00:00"
+     }
+    ],
+    "anzahl": 1
    }
   },
-  "anzahl_ab_stufe2": 2,
+  "anzahl_ab_stufe2": 3,
   "quelle": "Deutscher Wetterdienst über Bright Sky",
   "lizenz": "DWD Open Data (GeoNutzV)"
  },
  "stromgedacht": {
-  "state": -1,
+  "state": 1,
   "vorschau": [
    {
-    "von": "2026-12-31T16:14:44.509014+01:00",
-    "bis": "2026-12-31T17:15:00+01:00",
-    "state": -1
-   },
-   {
-    "von": "2026-12-31T17:15:00+01:00",
+    "von": "2026-12-31T19:18:12.18359+01:00",
     "bis": "2026-12-31T20:30:00+01:00",
     "state": 1
    },
    {
     "von": "2026-12-31T20:30:00+01:00",
-    "bis": "2027-01-01T00:00:00+01:00",
+    "bis": "2027-01-01T19:18:12.1835901+01:00",
     "state": -1
-   },
-   {
-    "von": "2027-01-01T00:00:00+01:00",
-    "bis": "2027-01-01T16:14:44.5090142+01:00",
-    "state": 1
    }
   ],
   "gebiet": "TransnetBW (Baden-Württemberg)",
@@ -1697,21 +1671,7 @@
   "quelle": "Bundesnetzagentur | SMARD.de",
   "lizenz": "CC BY 4.0"
  },
- "belastung": {
-  "index": 52,
-  "stufe": "mittel",
-  "teile": {
-   "last": 73,
-   "wind": 72,
-   "frequenz": 30,
-   "grenzfluss": 13
-  },
-  "gewichte": {
-   "last": 0.3,
-   "wind": 0.3,
-   "frequenz": 0.2,
-   "grenzfluss": 0.2
-  },
-  "hinweis": "Eigene Näherung (Last/70 GW, Wind/45 GW, Frequenzabweichung/100 mHz, Grenzfluss/15 GW), kein amtlicher Wert."
+ "fehler_teile": {
+  "grenzfluss": "HTTPError: HTTP Error 504: Gateway Time-out"
  }
 }
