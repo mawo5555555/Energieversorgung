@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-30T22:18:33Z",
+ "stand": "2026-12-31T15:05:13Z",
  "quelle": "Energy-Charts (Fraunhofer ISE), CC BY 4.0",
  "fluesse": {
   "zeit": 1798501500,
@@ -57,16 +57,14 @@
  "installiert": {
   "monat": "12.2026",
   "gw": {
-   "Biomass": 9.045,
+   "Biomass": 9.049,
    "Wind offshore": 11.839,
-   "Wind onshore": 73.262,
-   "Solar DC": 136.4,
-   "Solar AC": 124.051,
-   "Battery storage (power)": 24.211,
-   "Battery storage (capacity)": 38.385
+   "Wind onshore": 73.381,
+   "Solar DC": 137.089,
+   "Solar AC": 124.653,
+   "Battery storage (power)": 24.418,
+   "Battery storage (capacity)": 38.719
   }
  },
- "hinweis": "Flüsse: HTTPError: HTTP Error 504: Gateway Time-out",
- "fehler": "RuntimeError: Flüsse: HTTPError: HTTP Error 504: Gateway Time-out; Installierte Leistung: HTTPError: HTTP Error 502: Bad Gateway",
- "fehler_stand": "2026-12-31T13:05:13Z"
+ "hinweis": "Flüsse: HTTPError: HTTP Error 504: Gateway Time-out"
 }
