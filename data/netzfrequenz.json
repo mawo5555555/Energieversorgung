@@ -15,5 +15,7 @@
   "t": 1798747494,
   "hz": 49.9947
  },
- "hinweis": "2026-12-30: HTTPError: HTTP Error 504: Gateway Time-out"
+ "hinweis": "2026-12-30: HTTPError: HTTP Error 504: Gateway Time-out",
+ "fehler": "RuntimeError: 2026-12-30: HTTPError: HTTP Error 504: Gateway Time-out; 2026-12-31: HTTPError: HTTP Error 504: Gateway Time-out",
+ "fehler_stand": "2026-12-31T21:05:07Z"
 }

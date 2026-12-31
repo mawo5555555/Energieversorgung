@@ -1234,5 +1234,7 @@
     0.1
    ]
   }
- }
+ },
+ "fehler": "ValueError: Abschnitt nicht gefunden: Gasförderung in Deutschland in GWh/Tag",
+ "fehler_stand": "2026-12-31T21:05:07Z"
 }
