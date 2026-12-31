@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-31T20:05:06Z",
+ "stand": "2026-12-31T23:05:12Z",
  "quelle": "Energy-Charts (Fraunhofer ISE), CC BY 4.0, Messpunkt Freiburg",
  "tage": [
   "2026-12-24",
@@ -12,10 +12,8 @@
   "2026-12-31"
  ],
  "letzter": {
-  "t": 1798747494,
-  "hz": 49.9947
+  "t": 1798758352,
+  "hz": 49.9983
  },
- "hinweis": "2026-12-30: HTTPError: HTTP Error 504: Gateway Time-out",
- "fehler": "RuntimeError: 2026-12-30: HTTPError: HTTP Error 504: Gateway Time-out; 2026-12-31: HTTPError: HTTP Error 504: Gateway Time-out",
- "fehler_stand": "2026-12-31T22:05:11Z"
+ "hinweis": "2026-12-30: HTTPError: HTTP Error 504: Gateway Time-out"
 }

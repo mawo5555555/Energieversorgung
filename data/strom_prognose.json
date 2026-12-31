@@ -398,5 +398,7 @@
  },
  "hinweis": "Prognose ab jetzt (laufende Stunde) bis Ende des letzten veröffentlichten Tags (morgen erst nach der Day-Ahead-Meldung, meist ab Mittag). Anteil = Wind+PV-Prognose / Verbrauchsprognose; residual_prognose_mw = Verbrauchsprognose minus Wind+PV-Prognose; residual_ist_mw = gemessene Residuallast (SMARD 4359, nachlaufend).",
  "quelle": "Bundesnetzagentur | SMARD.de",
- "lizenz": "CC BY 4.0"
+ "lizenz": "CC BY 4.0",
+ "fehler": "ValueError: SMARD-Prognosen leer",
+ "fehler_stand": "2026-12-31T23:05:12Z"
 }
