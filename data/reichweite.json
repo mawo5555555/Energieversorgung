@@ -1,71 +1,71 @@
 {
- "stand": "2026-12-31T18:05:07Z",
+ "stand": "2026-12-31T18:41:24Z",
  "annahmen": "Reine Schätzung nur für die Gasspeicher, ohne Importe, LNG und Verbrauchsänderungen. Grundlage: mittlere Ein- und Ausspeicherung der letzten 7 Tage. Mit Wetter: Die Ausspeicherung folgt dem Heizbedarf (Heizgradtage, Basis 15 °C) der Temperaturvorhersage.",
  "deutschland": {
   "name": "Deutschland",
-  "inhalt_twh": 113.985,
+  "inhalt_twh": 114.514,
   "kapazitaet_twh": 247.356,
-  "fuellstand_prozent": 46.1,
-  "ausspeicherung_7t_gwh": 96.3,
-  "einspeicherung_7t_gwh": 740.2,
-  "netto_7t_gwh": -643.9,
+  "fuellstand_prozent": 46.3,
+  "ausspeicherung_7t_gwh": 84.6,
+  "einspeicherung_7t_gwh": 788.1,
+  "netto_7t_gwh": -703.5,
   "tage_aktuell": null,
   "projektion": [
    [
     "2026-12-31",
-    46.3
-   ],
-   [
-    "2027-01-01",
     46.6
    ],
    [
-    "2027-01-02",
+    "2027-01-01",
     46.8
    ],
    [
+    "2027-01-02",
+    47.1
+   ],
+   [
     "2027-01-03",
-    47.0
+    47.4
    ],
    [
     "2027-01-04",
-    47.3
+    47.6
    ],
    [
     "2027-01-05",
-    47.5
+    47.9
    ],
    [
     "2027-01-06",
-    47.7
+    48.1
    ],
    [
     "2027-01-07",
-    48.0
+    48.4
    ],
    [
     "2027-01-08",
-    48.2
-   ],
-   [
-    "2027-01-09",
-    48.5
-   ],
-   [
-    "2027-01-10",
     48.7
    ],
    [
-    "2027-01-11",
+    "2027-01-09",
     48.9
    ],
    [
-    "2027-01-12",
+    "2027-01-10",
     49.2
    ],
    [
+    "2027-01-11",
+    49.5
+   ],
+   [
+    "2027-01-12",
+    49.7
+   ],
+   [
     "2027-01-13",
-    49.4
+    50.0
    ]
   ],
   "tage_wetter": null,
@@ -79,29 +79,29 @@
  "brandenburg": [
   {
    "name": "Rüdersdorf H (EWE)",
-   "inhalt_twh": 0.565,
+   "inhalt_twh": 0.56,
    "kapazitaet_twh": 0.999,
-   "fuellstand_prozent": 56.6,
-   "ausspeicherung_7t_gwh": 8.7,
+   "fuellstand_prozent": 56.1,
+   "ausspeicherung_7t_gwh": 8.1,
    "einspeicherung_7t_gwh": 0.0,
-   "netto_7t_gwh": 8.7,
-   "tage_aktuell": 65,
+   "netto_7t_gwh": 8.1,
+   "tage_aktuell": 69,
    "projektion": [
     [
      "2026-12-31",
-     55.6
+     55.2
     ],
     [
      "2027-01-01",
-     54.3
+     54.0
     ],
     [
      "2027-01-02",
-     52.9
+     52.6
     ],
     [
      "2027-01-03",
-     51.4
+     51.3
     ],
     [
      "2027-01-04",
@@ -109,42 +109,42 @@
     ],
     [
      "2027-01-05",
-     48.3
+     48.4
     ],
     [
      "2027-01-06",
-     47.3
+     47.4
     ],
     [
      "2027-01-07",
-     45.7
+     46.0
     ],
     [
      "2027-01-08",
-     44.5
+     44.8
     ],
     [
      "2027-01-09",
-     43.5
+     43.9
     ],
     [
      "2027-01-10",
-     42.0
+     42.5
     ],
     [
      "2027-01-11",
-     40.7
+     41.3
     ],
     [
      "2027-01-12",
-     39.0
+     39.7
     ],
     [
      "2027-01-13",
-     37.6
+     38.4
     ]
    ],
-   "tage_wetter": 41
+   "tage_wetter": 44
   }
  ]
 }
