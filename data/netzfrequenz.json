@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-31T18:41:24Z",
+ "stand": "2026-12-31T20:05:06Z",
  "quelle": "Energy-Charts (Fraunhofer ISE), CC BY 4.0, Messpunkt Freiburg",
  "tage": [
   "2026-12-24",
@@ -12,8 +12,8 @@
   "2026-12-31"
  ],
  "letzter": {
-  "t": 1798742393,
-  "hz": 50.0175
+  "t": 1798747494,
+  "hz": 49.9947
  },
  "hinweis": "2026-12-30: HTTPError: HTTP Error 504: Gateway Time-out"
 }
