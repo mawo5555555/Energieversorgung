@@ -68,5 +68,5 @@
  },
  "hinweis": "Flüsse: HTTPError: HTTP Error 504: Gateway Time-out",
  "fehler": "RuntimeError: Flüsse: HTTPError: HTTP Error 504: Gateway Time-out; Installierte Leistung: HTTPError: HTTP Error 504: Gateway Time-out",
- "fehler_stand": "2027-01-01T00:28:06Z"
+ "fehler_stand": "2027-01-01T18:05:06Z"
 }

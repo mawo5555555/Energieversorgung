@@ -1,8 +1,8 @@
 {
- "stand": "2027-01-01T00:28:06Z",
+ "stand": "2027-01-01T18:05:06Z",
  "datum": "2026-12-31",
- "preis": 66.62,
- "aenderung_prozent": 4.25,
+ "preis": 66.65,
+ "aenderung_prozent": 4.29,
  "verlauf": [
   [
    "2026-10-07",
@@ -242,7 +242,7 @@
   ],
   [
    "2026-12-31",
-   66.62
+   66.65
   ]
  ],
  "quelle": "Yahoo Finance (TTF Erdgas-Future, Euro je MWh, verzögert)"
