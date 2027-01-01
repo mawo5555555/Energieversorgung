@@ -1,24 +1,33 @@
 {
- "geprueft": "2026-12-15",
- "kurz": "Vorhersagen lagen im Dezember weiter nah am Ist-Füllstand. Das neue Netto-Modell (seit 10.12.) hat erst 9 Vergleichswerte, die Band-Trefferquote ist dort noch zu schwach belegt. Das Modell wurde nicht verändert.",
+ "geprueft": "2027-01-01",
+ "kurz": "Das Netto-Modell rechnete Ende Dezember zu niedrig: die Speicher stiegen über Weihnachten, statt zu sinken. Nach 7 Tagen liegt der Fehler bei 1,4 Prozentpunkten, knapp unter der Schwelle von 1,5. Das Modell wurde nicht verändert.",
  "gegenprobe": {
-  "bis3": 0.2,
-  "bis7": 0.5,
-  "neu_bis3": 0.4,
+  "bis3": 0.5,
+  "bis7": 1.4,
+  "neu_bis3": 0.5,
   "neu_bis7": 1.4
  },
- "richtung": "Altes Modell (Prognosen vor 10.12.): im Mittel kein Vorzeichen (+0,05 nach 3, −0,02 nach 7 Tagen). Netto-Modell: bisher leicht zu niedrig gerechnet (−0,41 nach 3 Tagen, 8 Werte; Füllstand sank langsamer als gerechnet) – noch keine belastbare Richtung.",
+ "richtung": "Netto-Modell (Prognosen ab 10.12.): zu niedrig, −0,48 nach 3 Tagen (19 Werte) und −1,40 nach 7 Tagen (15 Werte). Gleiches Vorzeichen wie am 15.12.",
  "aenderungen": [
-  "Keine. Altes Modell: 47 Werte nach 7 Tagen (Zieltage 20.11.–9.12.), MAE 0,52 Prozentpunkte. Netto-Modell: nur 8 Werte nach 3 Tagen (MAE 0,41) und 1 Wert nach 7 Tagen (−1,35) – weniger als 14 Vergleichswerte und weniger als 2 Wochen Daten, Bedingung (a) nicht erfüllt. Zum Vergleich Rückrechnung LOWO (Netto): MAE 0,65 nach 7 und 1,34 nach 14 Tagen; die gemessenen Fehler liegen im selben Rahmen. Pruefschleife läuft (Stand 15.12., nächste Prüfung 23.12.), Kalibrierung unverändert sigma 0,1, Faktor 1,0."
+  "Keine. Bedingung (a) ist erfüllt (15 Werte nach 7 Tagen, 3 Wochen Daten) und (b) auch (zweimal zu niedrig), aber (c) nicht: mittlerer absoluter Fehler nach 7 Tagen 1,40, nötig sind über 1,5. Zum Vergleich Rückrechnung LOWO (Netto): 0,65 nach 7 und 1,30 nach 14 Tagen; gemessen 1,40 und (9–15 Tage) 3,42 – derzeit etwa doppelt so hoch. Die Prüfschleife läuft (letzte Prüfung 23.12., nächste 06.01.), hat wegen erst 7 von 14 unabhängigen Vergleichen nichts geändert; Sigma 0,1 und Faktor 1,0 liegen in den Grenzen."
  ],
  "band_trefferquote": {
   "netto_3_tage": {
-   "treffer": 0,
-   "n": 3,
-   "hinweis": "Ist-Werte lagen 0,6 bis 0,8 Prozentpunkte über p90 – das 3-Tage-Band (±0,3) ist sehr schmal; mit n=3 nicht belastbar, Soll ca. 80 %. Die Prüfschleife justiert die Bandbreite selbst und wird beobachtet."
+   "treffer": 5,
+   "n": 19
   },
-  "alt": "nicht auswertbar (Bänder in den gespeicherten Einträgen vor 10.12. fehlen)"
+  "netto_7_tage": {
+   "treffer": 0,
+   "n": 15
+  },
+  "netto_14_tage": {
+   "treffer": 0,
+   "n": 8
+  },
+  "gesamt_prozent": 12,
+  "soll_prozent": 80,
+  "hinweis": "Fast alle Fehlschläge lagen über p90. Die Werte überschneiden sich zeitlich und stammen aus einer Feiertagsphase, sind also weniger aussagekräftig als die Anzahl vermuten lässt. Die Bandbreite justiert die Prüfschleife selbst."
  },
- "technik": "Verglichen wurden die Zwei-Tages-Punkte der gespeicherten Vorhersagen (prognose_verlauf.json, pfad14) mit den GIE-Tageswerten (agsi_historie.json) für Zieltage nach dem 19.11.2026. Altes Modell: 3 Tage MAE 0,21 (40 Werte), 7 Tage 0,52 (47), 9–15 Tage 0,74 (80, Bias 0,0). Netto-Modell (Version 11, ab 10.12.): 3 Tage MAE 0,41, Bias −0,41 (8), 7 Tage −1,35 (1). Der Winter mit hoher Heizlast hat erst begonnen, Fehler können wachsen. Die Prüfung wurde von Claude selbst durchgeführt, nicht unabhängig.",
- "naechste": "Ende Dezember 2026 (um den 29.12.), dann mit mehr Netto-Modell-Werten"
+ "technik": "Zwei-Tages-Punkte aus prognose_verlauf.json gegen agsi_historie.json (bis 31.12.). Netto-Modell ab Prognose 10.12.: 3 Tage MAE 0,49 (19), 7 Tage 1,40 (15), 9–15 Tage 3,42 (40). Altes Modell (Prognosen vor 10.12., Zieltage ab 14.12.): 7 Tage 1,97 (nur 3 Werte), 9–15 Tage 3,24 (32); wegen Überschneidung nicht mit der Vorprüfung vergleichbar. Auffälligkeit: prognose_verlauf.json enthält 5 fehlerhafte Einträge mit Datenstand Februar 2026 (erzeugt 12.–24.12.). Sie wurden hier ausgeschlossen, zählen aber in pruefschleife.json mit (auch bei den unabhängigen Vergleichen). Die Prüfung wurde von Claude selbst durchgeführt, nicht unabhängig.",
+ "naechste": "Um den 15.01.2027"
 }
