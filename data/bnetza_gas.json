@@ -1234,5 +1234,7 @@
     0.1
    ]
   }
- }
+ },
+ "fehler": "ValueError: Verbrauch gesamt_w: Reihe 2027 fehlt",
+ "fehler_stand": "2027-01-01T00:28:06Z"
 }

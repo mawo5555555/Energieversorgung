@@ -1,31 +1,31 @@
 {
- "stand": "2026-12-31T02:49:03Z",
- "datum": "2026-12-31",
+ "stand": "2027-01-01T00:42:20Z",
+ "datum": "2027-01-01",
  "einheit": "Prozentpunkte Füllstand, Vorhersage minus Ist (plus = zu optimistisch)",
  "alle": {
   "3": {
-   "n": 53,
+   "n": 54,
    "mae": 0.42,
-   "bias": -0.2,
-   "unabhaengig": 20,
-   "trefferquote": 0.36,
-   "treffer_n": 25
+   "bias": -0.21,
+   "unabhaengig": 21,
+   "trefferquote": 0.346,
+   "treffer_n": 26
   },
   "7": {
-   "n": 49,
+   "n": 50,
    "mae": 1.04,
-   "bias": -0.68,
+   "bias": -0.69,
    "unabhaengig": 9,
-   "trefferquote": 0.19,
-   "treffer_n": 21
+   "trefferquote": 0.182,
+   "treffer_n": 22
   },
   "14": {
-   "n": 42,
-   "mae": 2.38,
-   "bias": -2.0,
+   "n": 43,
+   "mae": 2.43,
+   "bias": -2.06,
    "unabhaengig": 4,
-   "trefferquote": 0.214,
-   "treffer_n": 14
+   "trefferquote": 0.2,
+   "treffer_n": 15
   },
   "30": {
    "n": 5,
@@ -38,28 +38,28 @@
  },
  "seit_modell_11": {
   "3": {
-   "n": 25,
+   "n": 26,
    "mae": 0.52,
-   "bias": -0.39,
+   "bias": -0.4,
    "unabhaengig": 11,
-   "trefferquote": 0.36,
-   "treffer_n": 25
+   "trefferquote": 0.346,
+   "treffer_n": 26
   },
   "7": {
-   "n": 21,
-   "mae": 1.44,
-   "bias": -1.21,
+   "n": 22,
+   "mae": 1.41,
+   "bias": -1.2,
    "unabhaengig": 5,
-   "trefferquote": 0.19,
-   "treffer_n": 21
+   "trefferquote": 0.182,
+   "treffer_n": 22
   },
   "14": {
-   "n": 14,
-   "mae": 3.98,
-   "bias": -3.98,
+   "n": 15,
+   "mae": 4.03,
+   "bias": -4.03,
    "unabhaengig": 2,
-   "trefferquote": 0.214,
-   "treffer_n": 14
+   "trefferquote": 0.2,
+   "treffer_n": 15
   },
   "30": {
    "n": 5,
@@ -71,8 +71,8 @@
   }
  },
  "band": {
-  "trefferquote": 0.246,
-  "n": 65,
+  "trefferquote": 0.235,
+  "n": 68,
   "soll": 0.8
  },
  "unabhaengig": 11,
@@ -262,6 +262,14 @@
    "bias7": -1.21,
    "trefferquote": 0.246,
    "n": 65
+  },
+  {
+   "datum": "2027-01-01",
+   "mae3": 0.52,
+   "mae7": 1.41,
+   "bias7": -1.2,
+   "trefferquote": 0.235,
+   "n": 68
   }
  ]
 }
